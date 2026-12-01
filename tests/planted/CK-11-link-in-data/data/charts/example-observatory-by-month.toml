@@ -1,0 +1,9 @@
+# Invented example. A second made-up chart, drawn as bars, with a note.
+# Planted bad example for CK-11 (address-only-in-sources). It is a copy of tests/fixtures/good with one thing broken: the chart's title holds a link, which may stand only in a text of a file under pages/.
+key = "example-observatory-by-month"
+kind = "chart"
+form = "bars"
+title = "Agent-led incidents listed by the [Example Observatory List](observatory.example), by month"
+register = "example-observatory"
+series = ["agent-led"]
+note = "Invented note: the list counts an incident in the month its staff confirmed it, not the month it happened."

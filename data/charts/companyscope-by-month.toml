@@ -1,0 +1,9 @@
+# A chart of a register used for data. The owner asked for the charts on 2026-11-23, in the words "Start the charts".
+# An AI builder session (Claude) wrote this file in step E6. It chose the form `bars`: each count is the number of entries in one calendar month, and in many months the register lists none. A bar for each month shows a month with none as no bar, where a line would draw slopes through those months.
+# The owner approves this file. Until then it is a session's draft.
+key = "companyscope-by-month"
+kind = "chart"
+form = "bars"
+title = "Entries listed by the AI Agent Incident Register, by month"
+register = "companyscope"
+series = ["all"]

@@ -1,0 +1,2 @@
+Invented example.
+Planted bad page for S-01 (every-page-present). It is the preview build of tests/fixtures/good with one thing broken: the build did not write the updates page.

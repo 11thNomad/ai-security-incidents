@@ -1,0 +1,38 @@
+# Invented example. Every line here is made up for the tests. None of it is the owner's wording, and step E7 drafts the real lines.
+# Planted bad example for CK-16 (standing-lines). It is a copy of tests/fixtures/good with one thing broken: the line `ai_help` is given the id `ai-help`, with a hyphen, so the file lacks the line `ai_help`.
+title = "Notices"
+
+[[sections]]
+id = "not_real_time"
+heading = "Not real-time"
+paragraphs = ["Invented standing line: the study is updated in batches, and is not real-time."]
+
+[[sections]]
+id = "not_security_advice"
+heading = "Not security advice"
+paragraphs = ["Invented standing line: nothing here is security advice."]
+
+[[sections]]
+id = "no_attribution"
+heading = "No attribution of its own"
+paragraphs = ["Invented standing line: the study reports what sources say, and makes no attribution of its own."]
+
+[[sections]]
+id = "ai-help"
+heading = "AI help"
+paragraphs = ["Invented standing line: AI agents help compile the study, and the owner reviews every entry."]
+
+[[sections]]
+id = "untested"
+heading = "Untested"
+paragraphs = ["Invented standing line: no sign in the methods guide has been tested."]
+
+[[sections]]
+id = "maker_named"
+heading = "The maker is named"
+paragraphs = ["Invented standing line: this entry names the company that makes the AI system the study is compiled with."]
+
+[[sections]]
+id = "preview"
+heading = "Preview"
+paragraphs = ["Invented preview banner: this page is a preview. It is not published and not reviewed."]

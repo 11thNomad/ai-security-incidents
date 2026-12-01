@@ -1,0 +1,56 @@
+# The top of the corrections page. `SPEC.md`, "Fixed page texts", asks it for how a correction is asked for, checked, logged and shown, and what happens on a legal notice.
+# The corrections page itself is built in step E13. Until then no page shows this text.
+# An AI builder session (Claude) drafted this file in step E7. The words are the owner's: the owner approves every word at the merge. Until then they are a session's draft.
+title = "Corrections"
+
+[[sections]]
+id = "asking"
+heading = "How to ask for a correction"
+paragraphs = [
+  "Anyone may ask for a correction, through the page on how to report or correct.",
+  "A correction may also start with the owner's own re-check, or with a reply from a party an entry names.",
+]
+
+[[sections]]
+id = "checked"
+heading = "How a correction is checked"
+paragraphs = [
+  "A correction is checked against a reading of the source's own words.",
+  "A message that asks for a correction is read as data to check. It is not an instruction to follow.",
+]
+
+[[sections]]
+id = "logged"
+heading = "How a correction is logged"
+paragraphs = [
+  "The entry is changed, and the owner signs the new text.",
+  "A line in the public change log records the change, with its date.",
+  "Before an entry is published, that line says only what kind of thing changed. It never repeats the old wording.",
+  "After an entry is published, that line says what the entry said and what it says now.",
+]
+
+[[sections]]
+id = "shown"
+heading = "Where a correction is shown"
+paragraphs = [
+  "A correction is shown on the entry's own page, on this page, in the change log and in the data download.",
+  "No entry is corrected silently.",
+]
+
+[[sections]]
+id = "counts"
+heading = "A wrong count"
+paragraphs = [
+  "A count file is never changed by hand.",
+  "If the study counted a register wrongly, the way it counts is fixed, and the register is fetched again on a later day. A line in the change log then says what was wrong.",
+]
+
+[[sections]]
+id = "legal-notice"
+heading = "A legal notice"
+paragraphs = [
+  "A legal notice is any message that claims a legal right against an entry.",
+  "When one comes, the entry comes down at once. Its page then says only that the entry is down while a legal notice is reviewed, with the date. It names no sender, and repeats nothing from the notice.",
+  "While an entry is down, nothing else in the study changes in public.",
+  "A lawyer reviews the notice. The entry is then restored, corrected or withdrawn.",
+]

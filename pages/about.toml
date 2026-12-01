@@ -1,0 +1,148 @@
+# The about page. `SPEC.md`, "What the about page must say", lists its sections, each with a fixed `id`. CK-21 refuses a page without one of them.
+# An AI builder session (Claude) drafted it in step E7. The words are the owner's: the owner approves every word at the merge. Until then they are a session's draft.
+# The section `owner` follows the owner's decisions of open questions 16 and 3: the handle alone, as the owner chose at the merge of step E7 on 2026-11-26, and that the study is a trial and may stop, as the owner decided on 2026-11-25.
+# On 2026-12-01 the owner asked for the home page's wording to be fixed: the site opens with the charts alone. An AI builder session (Claude) reworded the section `the-study`, whose paragraphs the home page shows, so that it names only what the site publishes.
+# The same day it reworded the sections `what-it-is`, `not-security-advice`, `compiled-with` and `corrections`, so that none says an entry, or a page of entries, is there while none is published. A rule on how entries are handled stays as it was.
+# The same day it reworded the first paragraph of the section `registers`, so that it agrees with the line beside each chart, "Counted by month by this study from the register's data."
+title = "About this study"
+
+[[sections]]
+id = "the-study"
+heading = "The study"
+paragraphs = [
+  "This study looks at AI's part in security incidents over time.",
+  "It publishes charts of counts from public registers, and a page that shows where the registers disagree.",
+  "It is for people who defend systems, and for students of security.",
+]
+
+[[sections]]
+id = "what-it-is"
+heading = "Sightings, fleets and entries"
+paragraphs = [
+  "No entry is published yet.",
+  "A sighting is a publicly reported case of AI agents acting on the open internet in a way their operator had not announced.",
+  "The operator is whoever runs the agents.",
+  "A fleet is a group of agents that the published reports treat as one body of activity. The registry follows each fleet over time, under one ID that never changes.",
+  "A fleet record covers one fleet.",
+  "An adjacent record covers a case that sits next to fleets and is not one, such as a single agent. It says why it is not a fleet record.",
+  "An attack entry covers one claimed AI-agent attack.",
+  "A method says what the agents in these records were seen to do, for the people who run the services they touched. The methods make up the methods guide.",
+  "An ID is never reused. A gap in the numbering is an ID given to a case that was not published.",
+]
+
+[[sections]]
+id = "not-real-time"
+heading = "Not real-time"
+paragraphs = [
+  "This study is not real-time. It is updated in batches.",
+  "Every entry shows the date it was last checked against its sources.",
+  "Every chart shows the date its data was fetched.",
+]
+
+[[sections]]
+id = "not-security-advice"
+heading = "Not security advice"
+paragraphs = [
+  "Nothing in this study is security advice.",
+  "The methods guide is not published yet.",
+  "The methods guide describes what others report having seen. No sign in it has been tested against real traffic. None is ready to use as a detection rule.",
+]
+
+[[sections]]
+id = "no-attribution"
+heading = "No attribution of its own"
+paragraphs = [
+  "This study makes no attribution of its own.",
+  "It names an operator only when the operator has confirmed it, or in the finders' own words, with their hedge kept.",
+  "It does not call anything an attack, a breach or a crime in its own voice. Such words appear only as a source's words.",
+  "Its charts name no operator.",
+]
+
+[[sections]]
+id = "out-of-scope"
+heading = "Out of scope"
+paragraphs = ["Attacks directed by a person who uses AI agents as tools are out of scope."]
+
+[[sections]]
+id = "ai-help"
+heading = "AI help"
+paragraphs = [
+  "AI agents help compile this study. They read sources, draft entries and re-check them.",
+  "AI sessions also wrote the study's code, drafted the words of its pages, and fetched the registers' data.",
+]
+
+[[sections]]
+id = "how-sources-are-read"
+heading = "How sources are read"
+paragraphs = [
+  "AI agents do the reading of sources.",
+  "A reading is of the whole text, of extracts around search terms the reader chose, or of a summarising tool's account of the page.",
+  "Some sources are not opened at all.",
+  "Every entry shows, for each source, which kind of reading it had, or that nobody opened it.",
+]
+
+[[sections]]
+id = "registers"
+heading = "Registers"
+paragraphs = [
+  "Every count in this study is the number of items one register lists for one month, as the register stood on the day its data was fetched. This study counts them by month from the register's data.",
+  "Each count is credited to its register, under that register's own licence.",
+  "Counts from different registers are never added together, averaged or merged.",
+  "A register that asks to be left out is left out.",
+]
+
+[[sections]]
+id = "owner-reviews"
+heading = "The owner's review"
+paragraphs = [
+  "The owner reviews every entry before it is published. The owner reads each entry against its sources, and signs it off.",
+  "The owner also approves every register, chart and page text before it is published.",
+]
+
+[[sections]]
+id = "compiled-with"
+heading = "The AI system this study is compiled with"
+paragraphs = [
+  "This study is compiled with Claude, an AI system made by Anthropic.",
+  "Anthropic may appear in this study's entries. No entry is published yet. An entry that names Anthropic is treated like any other.",
+  "Every entry page that names Anthropic says so, and links to this page.",
+]
+
+[[sections]]
+id = "statuses"
+heading = "Statuses"
+paragraphs = [
+  "Each claim in an entry has one of four statuses.",
+  "Confirmed: the operator or the affected platform has confirmed it on the record.",
+  "Reported: a named group has published evidence that others can inspect, and nobody has confirmed it.",
+  "Disputed: a credible published challenge to the claim exists.",
+  "Unconfirmed: the claim rests on press reports, anonymous sources or a single find that cannot be checked.",
+  "An entry's core claims are the ones it would not be in the study without.",
+  "If any core claim is disputed, the entry's headline status is disputed. Otherwise it is the weakest status among the core claims.",
+  "Where the core claims differ, a note says which part has which status.",
+]
+
+[[sections]]
+id = "corrections"
+heading = "Corrections"
+paragraphs = [
+  "To ask for a correction, use the page on how to report or correct.",
+  "Every correction is logged in public, with its date, in the change log. The corrections page and the change-log page are not published yet.",
+]
+
+[[sections]]
+id = "owner"
+heading = "Who runs this study"
+paragraphs = [
+  "The owner of this study is 11thNomad.",
+  "The study is a trial. It may stop.",
+]
+
+[[sections]]
+id = "nothing-sold"
+heading = "Nothing sold"
+paragraphs = [
+  "This study sells nothing.",
+  "Its pages and its email carry no offer, price or advertisement.",
+  "It writes no private reports for anyone.",
+]

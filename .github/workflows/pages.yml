@@ -1,0 +1,58 @@
+# Build the study's site from the public tree, and deploy it to GitHub Pages.
+#
+# SPEC.md, "The site", says what this does. An AI builder session (Claude) wrote
+# it in step E8. It runs only in the public repository, on a push to `main`.
+# The working repository has no remote, so it never runs there.
+#
+# It runs the three commands that README.md gives under "Publishing the public
+# tree", with the standard library alone. It installs no package and fetches
+# no register. If a command exits non-zero, nothing is deployed.
+#
+# Each action is pinned to a full commit, with its version beside it. The
+# orchestrator session read each commit from GitHub's API on 2026-11-28.
+name: Build and deploy the site
+
+on:
+  push:
+    branches: [main]
+
+# No job gets a permission it is not given below.
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # The build reads the repository and nothing more. It runs the study's
+    # own code, so it holds no right to write anywhere.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m fleetrecord validate --release
+      - run: python -m fleetrecord build --out _site
+      - run: python -m fleetrecord sitecheck _site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    # A Pages deployment needs these two: `pages: write` to deploy to GitHub
+    # Pages, and `id-token: write` so that GitHub can tell the deployment
+    # comes from this workflow. This job runs none of the study's code.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

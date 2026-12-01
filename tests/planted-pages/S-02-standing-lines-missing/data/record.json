@@ -1,0 +1,171 @@
+{
+ "last_changed": null,
+ "name": "Example Study",
+ "registers": [
+  {
+   "count_files": [
+    {
+     "bucket": "month",
+     "complete_through": "2031-04",
+     "copy_bytes": 48213,
+     "copy_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+     "fetched": "2031-05-02",
+     "file": "counts/example-incidents/2031-05-02.toml",
+     "register": "example-incidents",
+     "series": {
+      "ai-agent": {
+       "2031-01": 0,
+       "2031-02": 2,
+       "2031-03": 1,
+       "2031-04": 3,
+       "2031-05": 0
+      },
+      "all": {
+       "2031-01": 14,
+       "2031-02": 9,
+       "2031-03": 17,
+       "2031-04": 12,
+       "2031-05": 1
+      }
+     }
+    }
+   ],
+   "credit": "Contains data from the Example Incident Register, Example Institute, under the Example Open Data Licence 1.0.",
+   "data_urls": [
+    "https://register.example/data/incidents.csv"
+   ],
+   "fetch_allowed": true,
+   "format": "csv",
+   "key": "example-incidents",
+   "kind": "register",
+   "licence": "Example Open Data Licence 1.0",
+   "licence_url": "https://register.example/licence",
+   "name": "Example Incident Register",
+   "open_licence": true,
+   "publisher": "Example Institute",
+   "readings": [
+    {
+     "by": "ai-compiler",
+     "covered": "the whole licence text",
+     "how": "full_text",
+     "key": "rd1",
+     "of": "licence",
+     "on": "2031-04-20"
+    },
+    {
+     "by": "ai-compiler",
+     "covered": "the whole terms page, including what it says about automated access",
+     "how": "full_text",
+     "key": "rd2",
+     "of": "terms",
+     "on": "2031-04-20"
+    }
+   ],
+   "records": "Security incidents reported to the Example Institute, one row for each incident.",
+   "series": [
+    {
+     "date_field": "reported",
+     "definition": "Every incident the register lists, dated by the day it was reported to the register.",
+     "key": "all",
+     "label": "All incidents",
+     "where": []
+    },
+    {
+     "date_field": "reported",
+     "definition": "Incidents that the register's own editors tagged as involving an AI agent.",
+     "key": "ai-agent",
+     "label": "Incidents tagged AI agent",
+     "where": [
+      {
+       "equals": "AI agent",
+       "field": "tags"
+      }
+     ]
+    }
+   ],
+   "terms_url": "https://register.example/terms",
+   "url": "https://register.example/",
+   "use": "data"
+  },
+  {
+   "count_files": [
+    {
+     "bucket": "month",
+     "complete_through": "2031-04",
+     "copy_bytes": 9120,
+     "copy_sha256": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+     "fetched": "2031-05-03",
+     "file": "counts/example-observatory/2031-05-03.toml",
+     "register": "example-observatory",
+     "series": {
+      "agent-led": {
+       "2031-01": 1,
+       "2031-02": 2,
+       "2031-03": 4,
+       "2031-04": 3,
+       "2031-05": 0
+      }
+     }
+    }
+   ],
+   "credit": "Source: Example Observatory List, Example Observatory, Example Attribution Licence 2.0.",
+   "data_urls": [
+    "https://data.observatory.example/list.json"
+   ],
+   "fetch_allowed": true,
+   "format": "json",
+   "key": "example-observatory",
+   "kind": "register",
+   "licence": "Example Attribution Licence 2.0",
+   "licence_url": "https://observatory.example/licence",
+   "name": "Example Observatory List",
+   "open_licence": true,
+   "publisher": "Example Observatory",
+   "readings": [
+    {
+     "by": "ai-compiler",
+     "covered": "the whole licence text",
+     "how": "full_text",
+     "key": "rd1",
+     "of": "licence",
+     "on": "2031-04-21"
+    }
+   ],
+   "records": "Incidents that the Example Observatory's staff confirm, one entry for each.",
+   "series": [
+    {
+     "date_field": "confirmed_on",
+     "definition": "Incidents in which the Observatory's staff judge that an AI agent carried out the main steps.",
+     "key": "agent-led",
+     "label": "Agent-led incidents",
+     "where": [
+      {
+       "equals": "agent-led",
+       "field": "category"
+      }
+     ]
+    }
+   ],
+   "terms_url": "none",
+   "url": "https://observatory.example/",
+   "use": "data"
+  },
+  {
+   "credit": "",
+   "fetch_allowed": true,
+   "key": "example-watch",
+   "kind": "register",
+   "left_out_on": "2031-05-10",
+   "licence": "Example Watch Licence 1.0",
+   "licence_url": "https://watch.example/licence",
+   "name": "Example Watch List",
+   "open_licence": true,
+   "publisher": "Example Watch",
+   "readings": [],
+   "records": "Incidents that the Example Watch's members report, one entry for each.",
+   "terms_url": "none",
+   "url": "https://watch.example/",
+   "use": "left_out"
+  }
+ ]
+}

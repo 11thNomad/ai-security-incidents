@@ -1,0 +1,18 @@
+# The record file. An AI builder session (Claude) wrote it in step E4, as `SPEC.md`, "The record format", describes it.
+# Its `fetch_agent` is the user agent the owner chose on 2026-11-23, in the words "Start with these". An AI builder session (Claude) wrote it in step E5.
+# Its `name` is the study's name, which the owner chose on 2026-11-28 (open question 1). An AI builder session (Claude) wrote it in step E8, and changed the product token of `fetch_agent` to the repository's name to match. The rest of that line is as the owner chose it.
+# Its `site_url` is the site's address. The owner chose the host on 2026-11-28: GitHub Pages on its free address under the owner's handle, for the repository `ai-security-incidents`. An AI builder session (Claude) wrote it in step E8.
+# The owner approves this file. Until then it is a session's draft.
+name = "AI's part in security incidents"
+owner = "11thNomad"
+site_url = "https://11thnomad.github.io/ai-security-incidents/"
+fetch_agent = "ai-security-incidents/0.1 (fetches public registers for a study of AI in security incidents, about once a fortnight; contact: GitHub user 11thNomad)"
+
+[compiled_with]
+system = "Claude"
+maker = "Anthropic"
+
+[[readers]]
+key = "ai-builder-e4"
+kind = "ai"
+label = "an AI builder session that read the registers' licences and terms in step E4"

@@ -1,0 +1,8 @@
+# Invented example. The chart that SPEC.md gives, drawn as a line.
+# Planted bad example for CK-53 (chart-one-register). It is a copy of tests/fixtures/good with one thing broken: the chart draws on `agent-led`, a series of another register.
+key = "example-incidents-by-month"
+kind = "chart"
+form = "line"
+title = "Incidents listed by the Example Incident Register, by month"
+register = "example-incidents"
+series = ["all", "agent-led"]

@@ -1,0 +1,48 @@
+# Invented example. The register, its publisher, its licence and its addresses are made up.
+# Planted bad example for CK-27 (schema). It is a copy of tests/fixtures/good with one thing broken: the file has a field `notes`, which the format of a register's file does not name.
+key = "example-incidents"
+kind = "register"
+name = "Example Incident Register"
+publisher = "Example Institute"
+url = "https://register.example/"
+records = "Security incidents reported to the Example Institute, one row for each incident."
+use = "data"
+licence = "Example Open Data Licence 1.0"
+licence_url = "https://register.example/licence"
+open_licence = true
+terms_url = "https://register.example/terms"
+credit = "Contains data from the Example Incident Register, Example Institute, under the Example Open Data Licence 1.0."
+fetch_allowed = true
+data_urls = ["https://register.example/data/incidents.csv"]
+format = "csv"
+notes = "An invented note."
+
+[[readings]]
+key = "rd1"
+of = "licence"
+by = "ai-compiler"
+on = 2031-04-20
+how = "full_text"
+covered = "the whole licence text"
+
+[[readings]]
+key = "rd2"
+of = "terms"
+by = "ai-compiler"
+on = 2031-04-20
+how = "full_text"
+covered = "the whole terms page, including what it says about automated access"
+
+[[series]]
+key = "all"
+label = "All incidents"
+definition = "Every incident the register lists, dated by the day it was reported to the register."
+date_field = "reported"
+where = []
+
+[[series]]
+key = "ai-agent"
+label = "Incidents tagged AI agent"
+definition = "Incidents that the register's own editors tagged as involving an AI agent."
+date_field = "reported"
+where = [{ field = "tags", equals = "AI agent" }]

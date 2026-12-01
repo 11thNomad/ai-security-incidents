@@ -1,0 +1,9 @@
+# The updates page. `SPEC.md`, "Fixed page texts", asks it to say whether a sign-up is open and, if so, where it leads. Until the owner opens a sign-up, the page says there is none yet.
+# The build writes the date of the last update above this text, from data/updates.toml.
+# An AI builder session (Claude) drafted this file in step E7. The words are the owner's: the owner approves every word at the merge. Until then they are a session's draft.
+title = "Updates"
+
+[[sections]]
+id = "sign-up"
+heading = "Email"
+paragraphs = ["There is no email sign-up yet."]

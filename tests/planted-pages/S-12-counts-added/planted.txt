@@ -1,0 +1,2 @@
+Invented example.
+Planted bad page for S-12 (disagreement-shown). It is the preview build of tests/fixtures/good with one thing broken: the comparison's table adds a column that adds the two registers' counts.

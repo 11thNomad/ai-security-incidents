@@ -1,0 +1,68 @@
+# A register the owner chose on 2026-11-23, under open question 17, for use as data.
+# The owner chose it as a backdrop. It is not about AI, and every page that shows it must say so.
+# An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# The data address is the agency's own mirror on GitHub, which step E4 proposed. The owner approves this file. Until then it is a session's draft.
+# The note was added in the correction after step E6, so that every page that names this register says it is not about AI. An AI builder session (Claude) drafted its words. The owner approves them.
+key = "cisa-kev"
+kind = "register"
+name = "Known Exploited Vulnerabilities (KEV) catalog"
+publisher = "Cybersecurity and Infrastructure Security Agency (CISA)"
+url = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+records = "Known exploited vulnerabilities that carry significant risk to the federal enterprise, one entry for each vulnerability."
+use = "data"
+licence = "CC0 1.0 Universal"
+licence_url = "https://www.cisa.gov/sites/default/files/licenses/kev/license.txt"
+open_licence = true
+terms_url = "https://www.cisa.gov/terms-use"
+credit = "Known Exploited Vulnerabilities (KEV) catalog, Cybersecurity and Infrastructure Security Agency (CISA). The KEV database is distributed under the Creative Commons 0 1.0 License."
+note = "This catalog is not about AI. The study shows it as a backdrop. It lists known exploited vulnerabilities, and its counts say nothing about AI's part in them."
+fetch_allowed = true
+data_urls = ["https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.csv"]
+format = "csv"
+
+[[readings]]
+key = "rd1"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole licence file on the agency's site: its notice on the KEV database, and the CC0 1.0 Universal legal code that it holds in full"
+
+[[readings]]
+key = "rd2"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole README of the agency's own mirror of the data on GitHub, which says the mirror is under CC0, identical to the licence file, and kept in step with the agency's site"
+
+[[readings]]
+key = "rd3"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole terms of use page of the agency's websites"
+
+[[readings]]
+key = "rd4"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "GitHub's Terms of Service, effective 27 April 2026, in full: the terms of the host of the mirror that the data address names"
+
+[[readings]]
+key = "rd5"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "GitHub's Acceptable Use Policies in full, including section 4 on automated bulk activity and section 7 on information usage and scraping"
+
+[[series]]
+key = "all"
+label = "Vulnerabilities added to the catalog"
+definition = "Every vulnerability the catalog lists, dated by the date it was added to the catalog."
+date_field = "dateAdded"
+where = []

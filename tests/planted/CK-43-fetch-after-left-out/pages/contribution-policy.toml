@@ -1,0 +1,16 @@
+# Invented example. Every word here is made up for the tests. None of it is the owner's wording, and step E7 drafted the real contribution policy.
+# The section `contact` holds one invented email address on a host kept for examples, so that the tests can show it stands there and nowhere else. Added for the quiet launch.
+title = "How to report or correct"
+
+[[sections]]
+id = "corrections"
+heading = "Corrections"
+paragraphs = ["Invented text: the study takes corrections to what it says, and takes no first-hand reports."]
+
+[[sections]]
+id = "contact"
+heading = "Where to send a correction"
+paragraphs = [
+  "Invented text: send a correction to the owner through study.example.",
+  "Invented text: or by email to corrections@study.example, an address made up for the tests on a host kept for examples.",
+]

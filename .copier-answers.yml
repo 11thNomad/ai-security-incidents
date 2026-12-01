@@ -1,0 +1,9 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.1.0
+_src_path: agent-project-template
+gated_paths: CLAUDE.md, SPEC.md, data/, pages/
+github_handle: 11thNomad
+project_name: AI's part in security incidents
+purpose: 'A study of AI''s part in security incidents over time: charts of counts
+    from public registers, pages on claimed AI-agent attacks, and a registry of fleet
+    sightings.'

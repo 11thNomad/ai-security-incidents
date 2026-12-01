@@ -1,0 +1,32 @@
+# Invented example. A second made-up register. It publishes no terms of use, and its data is on another host than its page.
+# Planted bad example for CK-40 (licence-read-first). It is a copy of tests/fixtures/good with one thing broken: the register's licence was first read in full on 2031-05-10, and the second line of the fetch log is dated 2031-05-03.
+key = "example-observatory"
+kind = "register"
+name = "Example Observatory List"
+publisher = "Example Observatory"
+url = "https://observatory.example/"
+records = "Incidents that the Example Observatory's staff confirm, one entry for each."
+use = "data"
+licence = "Example Attribution Licence 2.0"
+licence_url = "https://observatory.example/licence"
+open_licence = true
+terms_url = "none"
+credit = "Source: Example Observatory List, Example Observatory, Example Attribution Licence 2.0."
+fetch_allowed = true
+data_urls = ["https://data.observatory.example/list.json"]
+format = "json"
+
+[[readings]]
+key = "rd1"
+of = "licence"
+by = "ai-compiler"
+on = 2031-05-10
+how = "full_text"
+covered = "the whole licence text"
+
+[[series]]
+key = "agent-led"
+label = "Agent-led incidents"
+definition = "Incidents in which the Observatory's staff judge that an AI agent carried out the main steps."
+date_field = "confirmed_on"
+where = [{ field = "category", equals = "agent-led" }]

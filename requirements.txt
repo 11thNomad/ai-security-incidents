@@ -1,0 +1,11 @@
+# Pinned versions, as installed with Python 3.13.1 on Windows 11.
+
+# Direct dependency
+pytest==9.2.0
+
+# Its dependencies, as resolved by pip
+colorama==0.4.6
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0

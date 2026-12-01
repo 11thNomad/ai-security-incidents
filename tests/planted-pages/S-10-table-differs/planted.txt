@@ -1,0 +1,2 @@
+Invented example.
+Planted bad page for S-10 (chart-has-table). It is the preview build of tests/fixtures/good with one thing broken: a chart's table gives 18 for a month whose count file gives 17.

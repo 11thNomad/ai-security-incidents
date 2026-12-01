@@ -1,0 +1,57 @@
+# A register the owner chose on 2026-11-23, under open question 17, for use as data.
+# An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# The owner approves this file. Until then it is a session's draft.
+key = "orca"
+kind = "register"
+name = "Orca AI Incident Archive"
+publisher = "Orca AI Incident Archive contributors"
+url = "https://github.com/Continuum-AI-Corp/Orca-AI-Incident-Archive"
+records = "Real-world AI agent incidents, in an open database with one record for each event, each record of the kind incident, vulnerability, research, report or policy."
+use = "data"
+licence = "CC BY 4.0"
+licence_url = "https://creativecommons.org/licenses/by/4.0/"
+open_licence = true
+terms_url = "none"
+credit = "Orca AI Incident Archive (2026). An open database of real-world AI agent incidents. Licensed under CC BY 4.0."
+fetch_allowed = true
+data_urls = ["https://raw.githubusercontent.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/HEAD/dist/incidents.csv"]
+format = "csv"
+
+[[readings]]
+key = "rd1"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole LICENSE file of the archive's repository, at commit a0d118c: the licence it names, its two notices and its suggested attribution"
+
+[[readings]]
+key = "rd2"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole legal code of CC BY 4.0, in English, on the Creative Commons site"
+
+[[readings]]
+key = "rd3"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "GitHub's Terms of Service, effective 27 April 2026, in full: the terms of the host that serves the data. The archive's pages that were opened publish no terms of their own"
+
+[[readings]]
+key = "rd4"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "GitHub's Acceptable Use Policies in full, including section 4 on automated bulk activity and section 7 on information usage and scraping"
+
+[[series]]
+key = "incident"
+label = "Records of the kind incident"
+definition = "Records whose kind the archive gives as incident, and not vulnerability, research, report or policy, each dated by the day the event happened and not the day it was disclosed. Where the archive knows the date less precisely, it fills in the first of the month."
+date_field = "date"
+where = [{ field = "kind", equals = "incident" }]

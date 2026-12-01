@@ -1,0 +1,23 @@
+# A register the owner chose on 2026-11-23, under open question 17, to name and link only.
+# An AI builder session (Claude) wrote this file in step E4, from the page its reading records.
+# The owner approves this file. Until then it is a session's draft.
+key = "enkrypt-air"
+kind = "register"
+name = "Agent Incident Registry (AIR)"
+publisher = "Enkrypt AI"
+url = "https://air.enkryptai.com/"
+records = "Disclosed events in which AI agents were actors, targets or consequential sources, one numbered, permanent record for each event."
+use = "linked_only"
+licence = "none stated"
+licence_url = "none"
+open_licence = false
+terms_url = "https://air.enkryptai.com/about/"
+credit = ""
+
+[[readings]]
+key = "rd1"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole about page, whose terms section reserves all rights and asks that Enkrypt AI be contacted before the dataset is reused; every link on the page, none of them to a separate terms page"

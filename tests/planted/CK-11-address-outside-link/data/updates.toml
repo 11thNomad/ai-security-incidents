@@ -1,0 +1,6 @@
+# Invented example. It is the invented update that `SPEC.md` gives under "The email". Step E7 added it.
+[[update]]
+n = 1
+date = 2031-05-05
+chart = "example-incidents-by-month"
+sent = 2031-05-05

@@ -1,0 +1,38 @@
+# The lines every page carries, as `SPEC.md`, "Fixed page texts", asks: seven lines, each a section whose `id` is the line's key.
+# An AI builder session (Claude) drafted them in step E7. The words are the owner's: the owner approves every word at the merge. Until then they are a session's draft.
+title = "Notices"
+
+[[sections]]
+id = "not_real_time"
+heading = "Not real-time"
+paragraphs = ["This study is not real-time. It is updated in batches."]
+
+[[sections]]
+id = "not_security_advice"
+heading = "Not security advice"
+paragraphs = ["Nothing in this study is security advice."]
+
+[[sections]]
+id = "no_attribution"
+heading = "No attribution of its own"
+paragraphs = ["This study reports what its sources say. It makes no attribution of its own."]
+
+[[sections]]
+id = "ai_help"
+heading = "AI help"
+paragraphs = ["AI agents help compile this study. The owner reviews every entry before it is published."]
+
+[[sections]]
+id = "untested"
+heading = "Untested"
+paragraphs = ["No sign in this guide has been tested against real traffic. None is ready to use as a detection rule."]
+
+[[sections]]
+id = "maker_named"
+heading = "The maker of the study's AI system is named"
+paragraphs = ["This entry names the company that makes the AI system this study is compiled with. Its entries are treated like any other."]
+
+[[sections]]
+id = "preview"
+heading = "Preview"
+paragraphs = ["Preview. This page is not published, and it is not reviewed."]

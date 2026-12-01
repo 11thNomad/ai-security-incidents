@@ -1,0 +1,12 @@
+# A chart of a register used for data. The owner asked for the charts on 2026-11-23, in the words "Start the charts".
+# The owner chose this register as a backdrop. It is not about AI, and every page that shows it must say so. The register's own note says so, and every page that names the register shows that note.
+# In step E7 an AI builder session (Claude) cut this chart's note to its last sentence, on how each vulnerability is counted, so that the chart's page does not say twice that the catalog is not about AI. The owner approves the cut. Until then it is a session's draft.
+# An AI builder session (Claude) wrote this file in step E6. It chose the form `bars`, as for the other two charts: each count is the number of vulnerabilities added in one calendar month, and the same form lets the backdrop be read the same way.
+# The owner approves this file. Until then it is a session's draft.
+key = "cisa-kev-by-month"
+kind = "chart"
+form = "bars"
+title = "Vulnerabilities added to the Known Exploited Vulnerabilities (KEV) catalog, by month"
+register = "cisa-kev"
+series = ["all"]
+note = "Each vulnerability is counted in the month it was added to the catalog."

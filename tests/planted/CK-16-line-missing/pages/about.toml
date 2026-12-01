@@ -1,0 +1,81 @@
+# Invented example. Every word here is made up for the tests. None of it is the owner's wording, and step E7 drafted the real about page.
+# Step E7 gave it every section that CK-21 asks for, each with invented words.
+title = "About the Example Study"
+
+[[sections]]
+id = "the-study"
+heading = "The study"
+paragraphs = [
+  "Invented text: the Example Study charts counts that public registers publish.",
+  "Invented text: each count is one register's count, and the study keeps none of its own.",
+]
+
+[[sections]]
+id = "what-it-is"
+heading = "What it is"
+paragraphs = ["Invented text: what a sighting is, what a fleet is, and the kinds of entry."]
+
+[[sections]]
+id = "not-real-time"
+heading = "Not real-time"
+paragraphs = ["Invented text: the study is updated in batches."]
+
+[[sections]]
+id = "not-security-advice"
+heading = "Not security advice"
+paragraphs = ["Invented text: nothing here is security advice."]
+
+[[sections]]
+id = "no-attribution"
+heading = "No attribution of its own"
+paragraphs = ["Invented text: the study makes no attribution of its own."]
+
+[[sections]]
+id = "out-of-scope"
+heading = "Out of scope"
+paragraphs = ["Invented text: attacks directed by a person who uses AI agents are out of scope."]
+
+[[sections]]
+id = "ai-help"
+heading = "AI help"
+paragraphs = ["Invented text: AI agents help compile the study."]
+
+[[sections]]
+id = "how-sources-are-read"
+heading = "How sources are read"
+paragraphs = ["Invented text: how each source was read, or that nobody opened it."]
+
+[[sections]]
+id = "registers"
+heading = "Registers"
+paragraphs = ["Invented text: every count is credited to its register under the register's own licence."]
+
+[[sections]]
+id = "owner-reviews"
+heading = "The owner's review"
+paragraphs = ["Invented text: the owner reviews every entry before it is published."]
+
+[[sections]]
+id = "compiled-with"
+heading = "Compiled with"
+paragraphs = ["Invented text: the study is compiled with Example Assistant, made by Example AI Company."]
+
+[[sections]]
+id = "statuses"
+heading = "Statuses"
+paragraphs = ["Invented text: the four statuses and the headline status."]
+
+[[sections]]
+id = "corrections"
+heading = "Corrections"
+paragraphs = ["Invented text: how to ask for a correction."]
+
+[[sections]]
+id = "owner"
+heading = "The owner"
+paragraphs = ["Invented text: the study is run by example-owner."]
+
+[[sections]]
+id = "nothing-sold"
+heading = "Nothing sold"
+paragraphs = ["Invented text: the study sells nothing."]

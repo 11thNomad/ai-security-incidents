@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="502" viewBox="0 0 480 502" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title>Example Incident Register: Incidents tagged AI agent</title>
+<desc>Bar chart of counts by month from the Example Incident Register, as the register stood on 2031-05-02. The page that shows this image gives every number in a table.</desc>
+<rect x="0" y="0" width="480" height="502" fill="#fcfcfb"/>
+<text x="16" y="30" font-size="16" fill="#0b0b0b" font-weight="600">Example Incident Register: Incidents tagged AI</text>
+<text x="16" y="52" font-size="16" fill="#0b0b0b" font-weight="600">agent</text>
+<text x="16" y="74" font-size="12" fill="#52514e">Example Incident Register</text>
+<text x="16" y="91" font-size="12" fill="#52514e">Counts by month as the register stood on 2031-05-02. Open months</text>
+<text x="16" y="108" font-size="12" fill="#52514e">after 2031-04 are left out.</text>
+<text x="56" y="143" font-size="11" fill="#52514e">Incidents tagged AI agent</text>
+<line x1="56" y1="395" x2="456" y2="395" stroke="#a9a8a3" stroke-width="1"/>
+<text x="48" y="399" font-size="11" fill="#52514e" text-anchor="end">0</text>
+<line x1="56" y1="315" x2="456" y2="315" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="319" font-size="11" fill="#52514e" text-anchor="end">1</text>
+<line x1="56" y1="235" x2="456" y2="235" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="239" font-size="11" fill="#52514e" text-anchor="end">2</text>
+<line x1="56" y1="155" x2="456" y2="155" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="159" font-size="11" fill="#52514e" text-anchor="end">3</text>
+<text x="106" y="411" font-size="11" fill="#52514e" text-anchor="middle">2031-01</text>
+<text x="206" y="411" font-size="11" fill="#52514e" text-anchor="middle">2031-02</text>
+<text x="306" y="411" font-size="11" fill="#52514e" text-anchor="middle">2031-03</text>
+<text x="406" y="411" font-size="11" fill="#52514e" text-anchor="middle">2031-04</text>
+<path d="M94,395H118" fill="#2a78d6" data-period="2031-01" data-series="ai-agent" data-count="0"/>
+<path d="M194,395V239Q194,235 198,235H214Q218,235 218,239V395Z" fill="#2a78d6" data-period="2031-02" data-series="ai-agent" data-count="2"/>
+<path d="M294,395V319Q294,315 298,315H314Q318,315 318,319V395Z" fill="#2a78d6" data-period="2031-03" data-series="ai-agent" data-count="1"/>
+<path d="M394,395V159Q394,155 398,155H414Q418,155 418,159V395Z" fill="#2a78d6" data-period="2031-04" data-series="ai-agent" data-count="3"/>
+<text x="16" y="439" font-size="11" fill="#52514e">Contains data from the Example Incident Register, Example Institute, under</text>
+<text x="16" y="454" font-size="11" fill="#52514e">the Example Open Data Licence 1.0.</text>
+<text x="16" y="469" font-size="11" fill="#52514e">Counted by month by this study from the register&#x27;s data.</text>
+<text x="16" y="484" font-size="11" fill="#52514e">https://register.example/</text>
+</svg>

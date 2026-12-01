@@ -1,0 +1,2 @@
+Invented example.
+Planted bad page for S-07 (no-hidden-text). It is the preview build of tests/fixtures/good with one thing broken: the about page holds an element with the `hidden` attribute.

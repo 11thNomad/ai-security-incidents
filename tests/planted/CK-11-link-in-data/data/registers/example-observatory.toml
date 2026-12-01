@@ -1,0 +1,31 @@
+# Invented example. A second made-up register. It publishes no terms of use, and its data is on another host than its page.
+key = "example-observatory"
+kind = "register"
+name = "Example Observatory List"
+publisher = "Example Observatory"
+url = "https://observatory.example/"
+records = "Incidents that the Example Observatory's staff confirm, one entry for each."
+use = "data"
+licence = "Example Attribution Licence 2.0"
+licence_url = "https://observatory.example/licence"
+open_licence = true
+terms_url = "none"
+credit = "Source: Example Observatory List, Example Observatory, Example Attribution Licence 2.0."
+fetch_allowed = true
+data_urls = ["https://data.observatory.example/list.json"]
+format = "json"
+
+[[readings]]
+key = "rd1"
+of = "licence"
+by = "ai-compiler"
+on = 2031-04-21
+how = "full_text"
+covered = "the whole licence text"
+
+[[series]]
+key = "agent-led"
+label = "Agent-led incidents"
+definition = "Incidents in which the Observatory's staff judge that an AI agent carried out the main steps."
+date_field = "confirmed_on"
+where = [{ field = "category", equals = "agent-led" }]

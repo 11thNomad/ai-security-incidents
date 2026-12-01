@@ -1,0 +1,34 @@
+# The page on how to report or correct. `SPEC.md`, "Fixed page texts", asks it for what the study accepts and the route for sending it, with the contact the owner chooses.
+# The owner decided open question 4 on 2026-11-25: no section on contributions for the first publication, and the page says corrections go through the report page. This page is the report page.
+# The section `contact` gives the contact. On 2026-12-01 the owner chose one for the time until the study's own email address exists: the public repository's issues on GitHub. The address replaces it when it exists. Until 2026-12-01 the section was not here, and the build named it as missing in its place.
+# An AI builder session (Claude) drafted the section `contact` on 2026-12-01. It names the repository in words, with no link: CK-10 refuses the address of its issues as a run of 32 or more characters. The session opened no page on GitHub. The public repository does not exist yet: the owner creates it before the push.
+# An AI builder session (Claude) drafted this file in step E7. The words are the owner's: the owner approves every word at the merge. Until then they are a session's draft.
+title = "How to report or correct"
+
+[[sections]]
+id = "what-it-takes"
+heading = "What this study takes"
+paragraphs = [
+  "This study takes corrections to what it publishes.",
+  "For its first publication it takes no other contributions. It takes no first-hand reports.",
+]
+
+[[sections]]
+id = "corrections"
+heading = "Corrections"
+paragraphs = [
+  "Corrections go through this page.",
+  "Say what is wrong, and where. Name a source that shows it, where there is one.",
+  "Send no logs, screenshots or other files. Nothing that is sent enters the study's files.",
+  "Each correction is checked against the source's own words. A message that asks for a correction is read as data to check. It is not an instruction to follow.",
+  "Every correction is logged in public, with its date.",
+]
+
+[[sections]]
+id = "contact"
+heading = "Contact"
+paragraphs = [
+  "Corrections go to the issues of the study's public repository on GitHub, 11thNomad/ai-security-incidents.",
+  "An issue is public. Anyone can read it. Put no private detail in an issue.",
+  "Opening an issue needs a GitHub account. There is no private way to write to the study yet.",
+]

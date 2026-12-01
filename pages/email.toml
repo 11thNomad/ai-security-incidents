@@ -1,0 +1,25 @@
+# The email's fixed words. `SPEC.md`, "Fixed page texts", asks for its opening line, the standing lines, and how to stop receiving it. The email command reads each by its section's `id`.
+# The section `stop` is not here: how to stop receiving the email depends on the email service, which the owner chooses under open question 13. The email command names it as missing in its place until the owner chooses.
+# An AI builder session (Claude) drafted this file in step E7. The words are the owner's: the owner approves every word at the merge. Until then they are a session's draft.
+# The section `ai_help` was added in the correction after step E7, when the spec's list of what the email holds gained the line on AI help. An AI builder session (Claude) drafted it in the words of the line `ai_help` of `pages/notices.toml`. The owner approves its words at the merge.
+title = "The email"
+
+[[sections]]
+id = "opening"
+heading = "Opening line"
+paragraphs = ["This email brings one chart from the study, with its numbers as a table."]
+
+[[sections]]
+id = "not_real_time"
+heading = "Not real-time"
+paragraphs = ["This study is not real-time. It is updated in batches."]
+
+[[sections]]
+id = "not_security_advice"
+heading = "Not security advice"
+paragraphs = ["Nothing in this study is security advice."]
+
+[[sections]]
+id = "ai_help"
+heading = "AI help"
+paragraphs = ["AI agents help compile this study. The owner reviews every entry before it is published."]

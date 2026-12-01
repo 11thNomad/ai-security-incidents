@@ -1,0 +1,13 @@
+# Invented example. The study's name, the owner's handle, the user agent and its contact, the AI system, its maker and the reader are made up.
+name = "Example Study"
+owner = "example-owner"
+fetch_agent = "example-study-fetch/1 (the fetch command of the Example Study; contact: the owner, through study.example)"
+
+[compiled_with]
+system = "Example Assistant"
+maker = "Example AI Company"
+
+[[readers]]
+key = "ai-compiler"
+kind = "ai"
+label = "an AI session that compiles the record"

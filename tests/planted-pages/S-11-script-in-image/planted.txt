@@ -1,0 +1,2 @@
+Invented example.
+Planted bad page for S-11 (chart-is-still). It is the preview build of tests/fixtures/good with one thing broken: a chart's image holds a script element.

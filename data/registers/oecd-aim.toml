@@ -1,0 +1,31 @@
+# A register the owner chose on 2026-11-23, under open question 17, to name and link only.
+# An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# The owner approves this file. Until then it is a session's draft.
+key = "oecd-aim"
+kind = "register"
+name = "AI Incidents and Hazards Monitor (AIM)"
+publisher = "OECD"
+url = "https://oecd.ai/en/incidents"
+records = "AI incidents and hazards that the monitor detects in reports from international news outlets."
+use = "linked_only"
+licence = "none stated"
+licence_url = "none"
+open_licence = false
+terms_url = "https://www.oecd.org/en/about/terms-conditions.html"
+credit = ""
+
+[[readings]]
+key = "rd1"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "extracts"
+covered = "passages of the monitor's methodology page around the search terms terms, licence, copyright, reuse, attribution and cite, and around the name of its data provider: the passage that puts the monitor under the OECD's terms and conditions, and the passages on where its data comes from"
+
+[[readings]]
+key = "rd2"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "extracts"
+covered = "the OECD's terms and conditions, last updated 1 July 2024: the whole of the page's visible text, and the whole of section 3 on data, with its parts on permitted use, availability and APIs. The hidden parts of sections 1 and 2 were not read"

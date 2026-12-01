@@ -1,0 +1,23 @@
+# A register the owner chose on 2026-11-23, under open question 17, to name and link only.
+# An AI builder session (Claude) wrote this file in step E4, from the page its reading records.
+# The owner approves this file. Until then it is a session's draft.
+key = "aiid"
+kind = "register"
+name = "Artificial Intelligence Incident Database"
+publisher = "Responsible AI Collaborative"
+url = "https://incidentdatabase.ai/"
+records = "AI incidents, in the database's main incident collection, which links each incident to the reports about it."
+use = "linked_only"
+licence = "Creative Commons attribution share-alike license"
+licence_url = "https://incidentdatabase.ai/terms-of-use/"
+open_licence = true
+terms_url = "https://incidentdatabase.ai/terms-of-use/"
+credit = ""
+
+[[readings]]
+key = "rd1"
+of = "terms"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole terms of use, effective 7 August 2025, including the Data License section, which names the licence without a version or an address, and lists what it covers and what it excludes. The licence's own legal code was not opened"

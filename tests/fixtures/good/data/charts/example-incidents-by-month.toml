@@ -1,0 +1,7 @@
+# Invented example. The chart that SPEC.md gives, drawn as a line.
+key = "example-incidents-by-month"
+kind = "chart"
+form = "line"
+title = "Incidents listed by the Example Incident Register, by month"
+register = "example-incidents"
+series = ["all", "ai-agent"]

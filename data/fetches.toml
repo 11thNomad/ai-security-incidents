@@ -1,0 +1,45 @@
+# Written by the fetch command, one line for each fetch, and never by hand.
+[[fetch]]
+n = 1
+register = "orca"
+at = 2026-11-23T08:19:44Z
+robots_at = 2026-11-23T08:19:44Z
+robots_hosts = ["raw.githubusercontent.com"]
+robots_unread = []
+robots_absent = ["raw.githubusercontent.com"]
+robots_allows = true
+addresses = ["https://raw.githubusercontent.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/HEAD/dist/incidents.csv"]
+copy_bytes = 2167383
+copy_sha256 = "79132c3bc976c1e4741aa92c2d25020aad9ed342ffec2c106679b5b50266fba4"
+counts_file = "counts/orca/2026-11-23.toml"
+counts_sha256 = "37f3e26120b2f95378d79d549699b2227cff91900163c2bf6a4d4c6a28fd7108"
+
+[[fetch]]
+n = 2
+register = "cisa-kev"
+at = 2026-11-23T08:20:36Z
+robots_at = 2026-11-23T08:20:36Z
+robots_hosts = ["raw.githubusercontent.com"]
+robots_unread = []
+robots_absent = ["raw.githubusercontent.com"]
+robots_allows = true
+addresses = ["https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.csv"]
+copy_bytes = 1122340
+copy_sha256 = "b530a56f491fb6555e910feab5f67e4f79c774fc28aa60a0341808c1b3c749db"
+counts_file = "counts/cisa-kev/2026-11-23.toml"
+counts_sha256 = "966b59f74574cebd61c70135e7b4cc4e63616cdcab1bcdc1c9c2ccdfea589cd0"
+
+[[fetch]]
+n = 3
+register = "companyscope"
+at = 2026-11-23T09:54:20Z
+robots_at = 2026-11-23T09:54:20Z
+robots_hosts = ["companyscope.io"]
+robots_unread = []
+robots_absent = []
+robots_allows = true
+addresses = ["https://companyscope.io/api/register"]
+copy_bytes = 57294
+copy_sha256 = "c479329da5e220beceabd7a18fbe67c04a525f719ebb49aa65050c2fbfb4516c"
+counts_file = "counts/companyscope/2026-11-23.toml"
+counts_sha256 = "2260a5e3cf17aad6ae26c3aad0a8091953ab68e5a93be7f565356fb074a31c39"

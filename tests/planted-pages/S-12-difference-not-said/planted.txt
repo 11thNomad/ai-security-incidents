@@ -1,0 +1,2 @@
+Invented example.
+Planted bad page for S-12 (disagreement-shown). It is the preview build of tests/fixtures/good with one thing broken: a month in which the counts differ does not say so.

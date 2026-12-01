@@ -1,0 +1,10 @@
+# Invented example. The comparison that SPEC.md gives.
+# Planted bad example for CK-51 (comparison-has-two). It is a copy of tests/fixtures/good with one thing broken: the comparison holds one series.
+key = "incidents-tied-to-ai-agents"
+kind = "comparison"
+title = "Incidents that two registers tie to AI agents, by month"
+note = "The two registers do not count the same thing. The Example Incident Register counts incidents that its editors tagged. The Example Observatory List counts incidents that its staff confirmed as led by an agent."
+
+[[series]]
+register = "example-incidents"
+series = "ai-agent"

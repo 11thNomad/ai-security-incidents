@@ -1,0 +1,53 @@
+# Invented example. The addresses and the copies' hashes are made up. Each count file's hash is the real content hash of this fixture's count file.
+# Planted bad example for CK-43 (no-data-from-unused). It is a copy of tests/fixtures/good with one thing broken: the third line is a fetch of `example-watch`, dated after the day that register asked to be left out.
+[[fetch]]
+n = 1
+register = "example-incidents"
+at = 2031-05-02T06:10:00Z
+robots_at = 2031-05-02T06:09:58Z
+robots_hosts = ["register.example"]
+robots_unread = []
+robots_absent = []
+robots_allows = true
+addresses = ["https://register.example/data/incidents.csv"]
+copy_bytes = 48213
+copy_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+counts_file = "counts/example-incidents/2031-05-02.toml"
+counts_sha256 = "2f10cb5fb496cf6a2803e790df45cab3944408ecccbd166118b40b56d21f5677"
+
+[[fetch]]
+n = 2
+register = "example-observatory"
+at = 2031-05-03T06:10:00Z
+robots_at = 2031-05-03T06:09:59Z
+robots_hosts = ["data.observatory.example"]
+robots_unread = []
+robots_absent = []
+robots_allows = true
+addresses = ["https://data.observatory.example/list.json"]
+copy_bytes = 9120
+copy_sha256 = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+counts_file = "counts/example-observatory/2031-05-03.toml"
+counts_sha256 = "a3cec8d73d779f5ee9529b5652d43157328c53438a80d5fc7fb7f5629b9546a7"
+
+[[fetch]]
+n = 3
+register = "example-watch"
+at = 2031-05-16T06:10:00Z
+robots_at = 2031-05-16T06:09:57Z
+robots_hosts = ["register.example"]
+robots_unread = []
+robots_absent = []
+robots_allows = false
+addresses = []
+
+[[fetch]]
+n = 4
+register = "example-observatory"
+at = 2031-05-17T06:10:00Z
+robots_at = 2031-05-17T06:09:58Z
+robots_hosts = ["data.observatory.example"]
+robots_unread = ["data.observatory.example"]
+robots_absent = []
+robots_allows = false
+addresses = []

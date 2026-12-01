@@ -1,0 +1,22 @@
+# Invented example. The counts and the copy's hash are made up.
+# Planted bad example for CK-47 (counts-as-fetched). It is a copy of tests/fixtures/good with one thing broken: one count of the series `all` is changed by hand, from 17 to 71, so the file's content hash is no longer the one the fetch log records.
+register = "example-incidents"
+fetched = 2031-05-02
+bucket = "month"
+complete_through = "2031-04"
+copy_bytes = 48213
+copy_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+[series.all]
+"2031-01" = 14
+"2031-02" = 9
+"2031-03" = 71
+"2031-04" = 12
+"2031-05" = 1
+
+[series.ai-agent]
+"2031-01" = 0
+"2031-02" = 2
+"2031-03" = 1
+"2031-04" = 3
+"2031-05" = 0

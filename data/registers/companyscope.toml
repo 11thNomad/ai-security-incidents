@@ -1,0 +1,52 @@
+# A register the owner chose on 2026-11-23, under open question 17, for use as data.
+# An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# Its series comes from the feed's field names, read in one request for the feed on 2026-11-23, with the owner's leave.
+# The feed holds its entries in a list named `entries`, inside a table. So this file names that key as `items_key`, a field added by the correction after step E4.
+# The owner approves this file. Until then it is a session's draft.
+key = "companyscope"
+kind = "register"
+name = "AI Agent Incident Register"
+publisher = "CompanyScope"
+url = "https://companyscope.io/register"
+records = "AI agent incidents in which an agent caused or nearly caused real-world harm, each analysed legally in a numbered entry that rests on at least two independent public sources."
+use = "data"
+licence = "CC BY 4.0"
+licence_url = "https://creativecommons.org/licenses/by/4.0/"
+open_licence = true
+terms_url = "none"
+credit = "Michael K. Onyekwere, AI Agent Incident Register. The feed is licensed CC BY 4.0."
+fetch_allowed = true
+data_urls = ["https://companyscope.io/api/register"]
+format = "json"
+items_key = "entries"
+
+[[readings]]
+key = "rd1"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole methodology page, whose licence passage puts the feed under CC BY 4.0 with attribution to the author and keeps the entry prose under the author's copyright; every link on the page, none of them to terms of use"
+
+[[readings]]
+key = "rd2"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole of the site's llms.txt file, which repeats the feed's licence and the attribution it asks for"
+
+[[readings]]
+key = "rd3"
+of = "licence"
+by = "ai-builder-e4"
+on = 2026-11-23
+how = "full_text"
+covered = "the whole legal code of CC BY 4.0, in English, on the Creative Commons site"
+
+[[series]]
+key = "all"
+label = "All entries"
+definition = "Every entry the register lists, in each of its classes, dated by the date of the incident. An entry is an AI agent incident that caused or nearly caused real-world harm. Demonstrated vulnerabilities and near misses are entries too, labelled as demonstrations."
+date_field = "incident_date"
+where = []
