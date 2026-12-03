@@ -869,6 +869,9 @@ def test_spec_says_who_drafted_it_and_how_the_owner_approved_it() -> None:
         # The decisions of 2026-11-29, for the quiet launch, which are not merged yet.
         "Decided by the owner on 2026-11-29, and written in the same day by an AI builder "
         "session. They reach the main branch only by a merge that the owner approves",
+        # The decisions of 2026-12-01, for the design step, which are not merged yet.
+        "Decided by the owner on 2026-12-01, and written in the same day by an AI builder "
+        "session. They reach the main branch only by a merge that the owner approves",
     ]
     # What is known is an approval. The spec does not say the owner reviewed or
     # read the second revision.
@@ -2458,8 +2461,15 @@ def test_the_spec_says_what_is_built_now_that_step_e8_and_the_step_before_the_qu
         "study from the register's data.\" after the register's credit on the pages, in each "
         "chart's image and in the email, and the scan of the public tree, in the tests, that "
         "lets one email address stand in the section `contact` of "
-        "`pages/contribution-policy.toml` and nowhere else. Nothing else the spec describes is "
-        "built yet."
+        "`pages/contribution-policy.toml` and nowhere else; and what the design step of "
+        "2026-12-01 built: the look with its dark scheme, the four images of each chart, the "
+        "chart's small image in each card of the page of charts, the grid of the home page's "
+        "parts, each page's description and preview-card tags, the home page's title, and the tab "
+        "icon. Nothing else the spec describes is built yet."
+    ) in top
+    assert (
+        "The second was brought up to date again on 2026-12-01, for the design step. Until then it "
+        "did not name what the design step built."
     ) in top
     assert (
         f"Both were brought up to date again on {E7_MARK}. Until then the first said that six "
@@ -4673,10 +4683,11 @@ def test_the_status_says_who_drafted_the_correction_after_step_e7_and_the_table_
     }
     assert places[E7_DECISIONS_MARK] < places["Correction after step E7,"] < places["| Part"]
     rows = table_with_header(top, ["Part of this spec", "Standing"])
-    # Since the decisions of 2026-11-28 a row follows it, and since those of
-    # 2026-11-29 one more, so it is third from last. The owner's words are as
-    # the message of the merge, `7b83875`, gives them.
-    assert rows[-3] == [
+    # Since the decisions of 2026-11-28 a row follows it, since those of
+    # 2026-11-29 one more, and since those of 2026-12-01 one more, so it is
+    # fourth from last. The owner's words are as the message of the merge,
+    # `7b83875`, gives them.
+    assert rows[-4] == [
         'The correction after step E7, wherever it is, each change marked in place with the '
         'words "after step E7"',
         "Drafted on 2026-11-26 by an AI builder session. Approved by the owner on 2026-11-28, "
@@ -5787,3 +5798,134 @@ def test_readme_claims_no_review_the_owner_has_not_made() -> None:
         "entries have been reviewed",
     ):
         assert claim not in readme.lower(), claim
+
+
+# SPEC.md: the decisions of 2026-12-01, for the design step
+#
+# The owner asked for a modern look and the gaps against the web guidance to
+# be closed. Asked "Start a design step for a modern look and Google's web
+# guidance?", the owner answered "Start the design step" on 2026-12-01. An AI
+# builder session wrote the decisions in, and each change is marked in place.
+
+DESIGN_MARK = "Decisions of 2026-12-01, for the design step."
+DESIGN_QUESTION = "\"Start a design step for a modern look and Google's web guidance?\""
+DESIGN_OPTIONS = "the options \"Start the design step\" and \"Not now\""
+DESIGN_ANSWER = "\"Start the design step\""
+DESIGN_ASKED = "\"this ui is very plain how cn we make it modern? did we use google web guidance?\""
+DESIGN_OPTION_WORDS = (
+    "\"a builder makes the modern look real and closes Google's gaps — the new style with dark mode; "
+    "chart images that read well on phones; chart pictures in the cards; a description for every "
+    "page, a fixed home title, a tab icon and preview-card tags; one PageSpeed Insights run on the "
+    "live site, with its scores reported. The owner approves the look at the merge. Publishing it is "
+    "one more push, on the owner's word.\""
+)
+
+
+def test_the_top_gives_the_decisions_for_the_design_step_in_the_owners_words() -> None:
+    top = read("SPEC.md").split("## ")[0]
+    parts = top.split("\n\n")
+    (paragraph,) = [one_line(part) for part in parts if part.startswith(DESIGN_MARK)]
+    for words in (
+        f"The owner asked {DESIGN_ASKED}.",
+        f"Asked {DESIGN_QUESTION}, with {DESIGN_OPTIONS}, the owner answered {DESIGN_ANSWER} on 2026-12-01.",
+        f"The option, as offered, said that {DESIGN_OPTION_WORDS}",
+        "The six gaps are the orchestrator session's list.",
+        "No page of that guidance was opened for this step.",
+        "So the style now stands in the head of each page.",
+        "The decisions change no rule and add no check.",
+        'Each change to this file is marked in place with the words "for the design step".',
+        "The other changes are in `README.md`, and in the code and the tests.",
+        "An AI builder session (Claude) wrote the decisions in from the orchestrator session's "
+        "account of them.",
+        "They reach the main branch only by a merge that the owner approves. They publish nothing.",
+        "Pushing and publishing are the owner's acts.",
+    ):
+        assert words in paragraph, words
+    # It was written while it was a draft, and does not say the owner approved it.
+    for word in ("approved", "reviewed", "has read"):
+        assert word not in paragraph, word
+    # The name of the guidance's maker stands only inside the words quoted.
+    unquoted = re.sub(r'"[^"]*"', "", paragraph)
+    assert "google" not in unquoted.lower()
+    # It stands after the decisions for the quiet launch, and before the table.
+    places = {
+        name: next(place for place, part in enumerate(parts) if part.startswith(name))
+        for name in (QUIET_MARK, DESIGN_MARK, "| Part")
+    }
+    assert places[QUIET_MARK] < places[DESIGN_MARK] < places["| Part"]
+    rows = table_with_header(top, ["Part of this spec", "Standing"])
+    assert rows[-1] == [
+        "The decisions of 2026-12-01, for the design step, wherever they are, each marked in place, "
+        "and the sentences brought up to date with them",
+        "Decided by the owner on 2026-12-01, and written in the same day by an AI builder session. "
+        "They reach the main branch only by a merge that the owner approves",
+    ]
+
+
+def test_the_decisions_for_the_design_step_are_marked_in_each_place_the_top_names() -> None:
+    from fleetrecord import build, chart
+
+    site_part = one_line(position_body(POSITIONS["the site"]))
+    # Two lines of what every page carries.
+    assert (
+        "In its head, a description and the tags a site reads to show the page in a preview card, "
+        "as the paragraph on the look below says. New on 2026-12-01, for the design step."
+    ) in site_part
+    assert "A link to the site's tab icon, `icon.svg`. New on 2026-12-01, for the design step." in site_part
+    # The paragraph on the look: dark mode, the cards, the description and
+    # where its words come from, the preview tags, and the tab icon.
+    (look,) = [
+        one_line(part)
+        for part in position_body(POSITIONS["the site"]).split("\n\n")
+        if part.startswith("The look, for the design step.")
+    ]
+    for words in (
+        "A page takes the dark ones when the reader's system asks for a dark scheme.",
+        "The style stands in a `style` element in the head of each page, and there is no style sheet file.",
+        "Each colour of its text has a contrast of at least 4.5 to 1 with its background, in both schemes.",
+        "The page of charts shows each chart's small image in its card, linked to the chart's page, "
+        "with the register's credit beside it, as every chart has.",
+        "The home page's title gives the study's name once.",
+        "On the home page it is the paragraphs of the about page's section `the-study`.",
+        "On a chart's page it is the chart's title, then the register's note where its file gives one, "
+        "then the first words of its credit, which name the register and its publisher.",
+        "The note stands before the credit, so that a search result that cuts the description short "
+        "still says it, such as that a register is not about AI.",
+        "The note was added to the description on 2026-12-02. Asked whether to add one register's note, "
+        "that it is not about AI, to the description of its chart's page, the owner answered \"Yes, add it\".",
+        "Where the record file gives `site_url`, it gives `og:url`: the page's full address under it, "
+        "as the email gives it.",
+        "No card has an image.",
+        "Every page links a small tab icon, `icon.svg`, a still image of the site.",
+        "No site check does: open question 29 asks whether one should.",
+        "This paragraph was added on 2026-12-01, for the design step.",
+    ):
+        assert words in look, words
+    # The site checks: three read the four images, and no check is new.
+    assert (
+        "Since 2026-12-01, for the design step, three site checks read the four images of each chart "
+        "as they read the first."
+    ) in site_part
+    assert "No check is new. This paragraph was added on 2026-12-01, for the design step." in site_part
+    # The four images of each chart.
+    charts = one_line(position_body(POSITIONS["charts and comparisons"]))
+    assert (
+        "Since 2026-12-01, for the design step, the build draws each chart as four such images: wide "
+        "and small, each in a light look and a dark one."
+    ) in charts
+    assert "The email attaches the wide image in the light look." in charts
+    # Open question 29, and the opening of "Open questions".
+    questions = numbered_items(section_body(read("SPEC.md"), "Open questions"))
+    assert questions[29].startswith("**Does a site check hold the parts that the design step added?**")
+    assert "Added on 2026-12-01, for the design step." in questions[29]
+    opening = one_line(section_body(read("SPEC.md"), "Open questions").split("\n1. ")[0])
+    assert "Question 29 was added on 2026-12-01, for the design step." in opening
+    # What the spec names is what the build does.
+    assert build.ICON == "icon.svg"
+    assert build.chart_images("x").paths() == (
+        "charts/x/chart.svg", "charts/x/chart-dark.svg", "charts/x/chart-small.svg", "charts/x/chart-small-dark.svg"
+    )
+    assert chart.DARK.surface != chart.LIGHT.surface
+    # No rule changed: the publishing rules and the site checks keep their rows.
+    assert "S-13" in site_part and "S-14" in site_part
+    assert "| S-15" not in read("SPEC.md")

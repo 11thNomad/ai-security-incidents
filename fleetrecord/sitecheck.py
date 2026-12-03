@@ -32,7 +32,20 @@ each is listed in the report of step E6:
   series, because the page sets the series side by side and computes
   nothing from them.
 
-Written by an AI builder session (Claude) in step E6.
+Since the design step of 2026-12-01 a chart is drawn as four images: wide
+and small, light and dark. A page chooses among them with a `picture` and its
+`source` elements. No check is new, and no check refuses anything new. Each
+reads the new parts as it read the old:
+
+- S-01 reads the file a `source` names, as it reads an `img`'s.
+- S-09 holds each of the four images to the register's name, credit,
+  address and date, and holds a page that shows any of them to the credit.
+- S-10 holds each of a chart's four images to the table on its page.
+- S-11 already read every SVG file the build writes, the tab icon too.
+
+Written by an AI builder session (Claude) in step E6. An AI builder session
+(Claude) let the checks read the four images in the design step of
+2026-12-01.
 """
 
 from __future__ import annotations
@@ -225,6 +238,10 @@ LOADING = {
     "a": ("href",),
     "link": ("href",),
     "img": ("src",),
+    # Since the design step of 2026-12-01, an image may be chosen from the
+    # sources of a `picture`. A source names its image's file as an `img`
+    # does, in `srcset`, with nothing more.
+    "source": ("srcset",),
 }
 
 
@@ -235,7 +252,10 @@ def every_page_present(built: Built, site: sitedata.Site) -> Iterator[Refusal]:
     for name, page in built.pages.items():
         for node in page.root.walk():
             for attribute in LOADING.get(node.tag, ()):
-                target = resolve(name, node.attributes.get(attribute) or "")
+                value = node.attributes.get(attribute) or ""
+                if attribute == "srcset":
+                    value = value.strip().split(" ")[0]
+                target = resolve(name, value)
                 if target is not None and target not in built.files:
                     yield Refusal(
                         name,
@@ -442,20 +462,36 @@ def _svg_text(data: bytes) -> str | None:
     return _plain(" ".join(words))
 
 
+def _images(site: sitedata.Site) -> dict[str, str]:
+    """Every image the build draws of a register's counts, by its path, with
+    the register's key. Since the design step of 2026-12-01 a chart has four
+    images, wide and small, light and dark, and the checks hold each."""
+    images: dict[str, str] = {}
+    for one in site.charts:
+        images.update(dict.fromkeys(build.chart_images(one.key).paths(), one.register.key))
+    for one in site.comparisons:
+        for item in one.items:
+            images.update(dict.fromkeys(build.compare_images(one.key, item.register.key).paths(), item.register.key))
+    return images
+
+
 def _shown_registers(built: Built, site: sitedata.Site) -> dict[str, set[str]]:
     """Each page that shows counts, and the registers whose counts it shows."""
     shown: dict[str, set[str]] = {}
-    images = {build.chart_image(one.key): one.register.key for one in site.charts}
-    for one in site.comparisons:
-        for item in one.items:
-            images[build.compare_image(one.key, item.register.key)] = item.register.key
+    images = _images(site)
     for one in site.charts:
         shown.setdefault(build.chart_page(one.key), set()).add(one.register.key)
     for one in site.comparisons:
         shown.setdefault(build.COMPARE, set()).update(item.register.key for item in one.items)
     for name, page in built.pages.items():
-        for node in page.root.find("img"):
-            target = resolve(name, node.attributes.get("src") or "")
+        for node in page.root.walk():
+            if node.tag == "img":
+                value = node.attributes.get("src") or ""
+            elif node.tag == "source":
+                value = (node.attributes.get("srcset") or "").strip().split(" ")[0]
+            else:
+                continue
+            target = resolve(name, value)
             if target in images:
                 shown.setdefault(name, set()).add(images[target])
     return shown
@@ -487,10 +523,7 @@ def credit_shown(built: Built, site: sitedata.Site) -> Iterator[Refusal]:
                     "-",
                     f"shows counts of the register `{key}` without " + ", ".join(lacking),
                 )
-    images = {build.chart_image(one.key): one.register.key for one in site.charts}
-    for one in site.comparisons:
-        for item in one.items:
-            images[build.compare_image(one.key, item.register.key)] = item.register.key
+    images = _images(site)
     for name, key in sorted(images.items()):
         if name not in built.files:
             continue
@@ -636,23 +669,26 @@ def chart_has_table(built: Built, site: sitedata.Site) -> Iterator[Refusal]:
                         f"table row {place + 1}",
                         "is not the count file's: its counts, or whether the month is charted, differ",
                     )
-        image = built.files.get(build.chart_image(one.key))
-        marks = _marks(image) if image is not None else None
-        if marks is None:
-            continue
         charted = sorted(
             (period, key, str(one.counts.count(key, period)))
             for key in one.series
             for period in one.counts.complete(key)
         )
-        if marks != charted:
-            yield Refusal(
-                build.chart_image(one.key),
-                "S-10",
-                "-",
-                "does not show the same numbers as the table on its page: it gives other "
-                "counts, or charts a month that was still open",
-            )
+        # Each of the chart's images, wide and small, light and dark, must
+        # show the same numbers as the table.
+        for path in build.chart_images(one.key).paths():
+            image = built.files.get(path)
+            marks = _marks(image) if image is not None else None
+            if marks is None:
+                continue
+            if marks != charted:
+                yield Refusal(
+                    path,
+                    "S-10",
+                    "-",
+                    "does not show the same numbers as the table on its page: it gives other "
+                    "counts, or charts a month that was still open",
+                )
 
 
 # S-11

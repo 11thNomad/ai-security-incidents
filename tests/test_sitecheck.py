@@ -427,9 +427,22 @@ def test_a_page_that_loads_or_runs_something_is_refused(
 
 
 def test_a_style_sheet_that_imports_from_another_host_is_refused(preview: Path) -> None:
+    # Since the design step of 2026-12-01 the build writes its style into
+    # each page's head, and no style sheet file. The check still reads every
+    # style sheet a folder holds.
     path = preview / "style.css"
-    path.write_text('@import url("https://fonts.example/f.css");\n' + path.read_text(encoding="utf-8"), encoding="utf-8")
+    path.write_text('@import url("https://fonts.example/f.css");\nbody { margin: 0; }\n', encoding="utf-8")
     assert refusing(preview) == [("S-04", "style.css", "-")]
+
+
+def test_a_pages_style_that_loads_a_font_from_another_host_is_refused(preview: Path) -> None:
+    edit(
+        preview,
+        "registers/index.html",
+        "<style>\n",
+        '<style>\n@font-face { font-family: "Invented"; src: url(https://fonts.example/invented.woff2); }\n',
+    )
+    assert refusing(preview) == [("S-04", "registers/index.html", "style")]
 
 
 def test_a_link_to_a_registers_own_page_is_not_a_load(good_preview: Path) -> None:
@@ -461,8 +474,13 @@ def test_text_hidden_from_a_reader_is_refused(preview: Path, old: str, new: str,
 
 def test_a_style_sheet_rule_that_hides_text_is_refused(preview: Path) -> None:
     path = preview / "style.css"
-    path.write_text(path.read_text(encoding="utf-8") + ".gone { display: none; }\n", encoding="utf-8")
+    path.write_text("body { margin: 0; }\n.gone { display: none; }\n", encoding="utf-8")
     assert refusing(preview) == [("S-07", "style.css", "-")]
+
+
+def test_a_rule_that_hides_text_in_the_style_in_a_pages_head_is_refused(preview: Path) -> None:
+    edit(preview, "about/index.html", "<style>\n", "<style>\n.gone { visibility: hidden; }\n")
+    assert refusing(preview) == [("S-07", "about/index.html", "style")]
 
 
 def test_the_build_writes_no_comment_and_no_rule_that_hides(good_preview: Path) -> None:
@@ -556,6 +574,72 @@ def test_an_open_month_charted_in_the_image_is_refused(preview: Path) -> None:
         'data-series="agent-led" data-count="0"/>\n</svg>',
     )
     assert refusing(preview) == [("S-10", BARS_IMAGE, "-")]
+
+
+# Since the design step of 2026-12-01 each chart is drawn as four images:
+# wide and small, light and dark. The checks hold each as they hold the first.
+
+BARS_DRAWN = site.chart_images("example-observatory-by-month")
+
+
+def test_a_missing_dark_image_is_refused_on_each_page_whose_picture_names_it(preview: Path) -> None:
+    (preview / BARS_DRAWN.wide_dark).unlink()
+    assert refusing(preview) == [("S-01", BARS_PAGE, "source srcset"), ("S-01", "index.html", "source srcset")]
+
+
+def test_a_missing_small_image_is_refused_on_the_page_of_charts_too(preview: Path) -> None:
+    (preview / BARS_DRAWN.small).unlink()
+    assert refusing(preview) == [
+        ("S-01", BARS_PAGE, "source srcset"),
+        ("S-01", "charts/index.html", "img src"),
+        ("S-01", "index.html", "source srcset"),
+    ]
+
+
+@pytest.mark.parametrize("which", ["wide_dark", "small", "small_dark"])
+def test_a_dark_or_small_image_whose_count_is_not_the_tables_is_refused(preview: Path, which: str) -> None:
+    image = getattr(BARS_DRAWN, which)
+    edit(preview, image, 'data-period="2031-03" data-series="agent-led" data-count="4"', 'data-period="2031-03" data-series="agent-led" data-count="5"')
+    assert refusing(preview) == [("S-10", image, "-")]
+
+
+@pytest.mark.parametrize("which", ["wide_dark", "small", "small_dark"])
+def test_a_dark_or_small_image_without_its_credit_is_refused(preview: Path, which: str) -> None:
+    image = getattr(BARS_DRAWN, which)
+    path = preview / image
+    text = path.read_text(encoding="utf-8")
+    assert "Example Attribution Licence 2.0." in text
+    path.write_text(text.replace("Example Attribution Licence 2.0.", "Invented words."), encoding="utf-8")
+    assert [refusal.line() for refusal in check_site(preview, GOOD)] == [
+        f"S-09 {image} -: shows counts of the register `example-observatory` without its credit"
+    ]
+
+
+def test_a_card_that_shows_a_charts_image_without_the_registers_credit_is_refused(preview: Path) -> None:
+    edit(
+        preview,
+        "charts/index.html",
+        "<p>Source: Example Observatory List, Example Observatory, Example Attribution Licence 2.0.</p>\n",
+        "",
+    )
+    assert [refusal.line() for refusal in check_site(preview, GOOD)] == [
+        "S-09 charts/index.html -: shows counts of the register `example-observatory` without its credit"
+    ]
+
+
+def test_a_tab_icon_that_holds_a_script_is_refused(preview: Path) -> None:
+    edit(preview, site.ICON, "</svg>", "<script>/* Invented. */</script>\n</svg>")
+    assert refusing(preview) == [("S-11", site.ICON, "script")]
+
+
+def test_a_source_that_loads_from_another_host_is_refused(preview: Path) -> None:
+    edit(
+        preview,
+        "registers/index.html",
+        "<main>",
+        '<main><picture><source srcset="https://img.example/x.svg"><img src="../icon.svg" alt="Invented"></picture>',
+    )
+    assert refusing(preview) == [("S-04", "registers/index.html", "source srcset")]
 
 
 def test_an_image_whose_count_is_not_the_tables_is_refused(preview: Path) -> None:

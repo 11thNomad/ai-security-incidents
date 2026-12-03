@@ -53,12 +53,22 @@ PAGES_OF_STEP_E6 = [
     "report/index.html",
     "updates/index.html",
 ]
-IMAGES = [
-    "charts/example-incidents-by-month/chart.svg",
-    "charts/example-observatory-by-month/chart.svg",
-    "compare/incidents-tied-to-ai-agents/example-incidents.svg",
-    "compare/incidents-tied-to-ai-agents/example-observatory.svg",
-]
+# Since the design step of 2026-12-01 each chart is drawn as four images:
+# wide and small, light and dark.
+IMAGES = sorted(
+    f"{base}{variant}.svg"
+    for base in (
+        "charts/example-incidents-by-month/chart",
+        "charts/example-observatory-by-month/chart",
+        "compare/incidents-tied-to-ai-agents/example-incidents",
+        "compare/incidents-tied-to-ai-agents/example-observatory",
+    )
+    for variant in ("", "-dark", "-small", "-small-dark")
+)
+# Since the design step the style stands in each page's head, and the site
+# has a tab icon.
+ICON = "icon.svg"
+LINE_PAGE = "charts/example-incidents-by-month/index.html"
 
 
 def files_of(folder: Path) -> dict[str, bytes]:
@@ -89,7 +99,7 @@ def test_the_build_writes_every_page_of_step_e6_and_nothing_else(tmp_path: Path,
     outcome = site.build(GOOD, tmp_path / "out", preview=preview)
     assert outcome.code == 0, outcome.lines
     names = sorted(files_of(tmp_path / "out"))
-    assert names == sorted([*PAGES_OF_STEP_E6, *IMAGES, "style.css"])
+    assert names == sorted([*PAGES_OF_STEP_E6, *IMAGES, ICON])
     assert expected_pages(sitedata.load(GOOD)) == PAGES_OF_STEP_E6
 
 
@@ -107,8 +117,8 @@ def test_the_command_builds_with_the_network_blocked_and_checks_its_own_bytes(tm
     ran = run_command("build", "--preview", "--check", "--out", str(tmp_path / "out"), "--root", str(GOOD))
     assert ran.returncode == 0, ran.stdout
     assert ran.stdout.splitlines() == [
-        "build: wrote 16 files, a preview build",
-        "build --check: a second build gave the same bytes in all 16 files",
+        "build: wrote 28 files, a preview build",
+        "build --check: a second build gave the same bytes in all 28 files",
     ]
     ran = run_command("sitecheck", str(tmp_path / "out"), "--root", str(GOOD))
     assert ran.returncode == 0, ran.stdout
@@ -132,13 +142,13 @@ def test_check_says_which_file_differs_on_a_second_build(tmp_path: Path, monkeyp
     def changing(loaded, preview):
         rendered = real(loaded, preview)
         calls.append(1)
-        rendered.files["style.css"] += f"/* {len(calls)} */\n"
+        rendered.files[ICON] += f"<!-- {len(calls)} -->\n"
         return rendered
 
     monkeypatch.setattr(site, "render", changing)
     outcome = site.build(GOOD, tmp_path / "out", preview=True, check=True)
     assert outcome.code == 1
-    assert "build --check: differs on a second build: style.css" in outcome.lines
+    assert f"build --check: differs on a second build: {ICON}" in outcome.lines
 
 
 # What the build refuses
@@ -198,7 +208,7 @@ def test_with_no_page_texts_every_page_is_written_and_says_what_is_missing(tmp_p
     outcome = site.build(root, tmp_path / "preview", preview=True)
     assert outcome.code == 1
     assert outcome.lines == [
-        "build: wrote 16 files, a preview build",
+        "build: wrote 28 files, a preview build",
         "build: missing page text: the section `the-study` of pages/about.toml",
         "build: missing page text: the line `preview` of pages/notices.toml",
         "build: missing page text: the line `not_real_time` of pages/notices.toml",
@@ -211,7 +221,7 @@ def test_with_no_page_texts_every_page_is_written_and_says_what_is_missing(tmp_p
         "build: every page was written, and a page that needs a missing text says so in its place",
     ]
     names = sorted(files_of(tmp_path / "preview"))
-    assert names == sorted([*PAGES_OF_STEP_E6, *IMAGES, "style.css"])
+    assert names == sorted([*PAGES_OF_STEP_E6, *IMAGES, ICON])
     about = text_of(tmp_path / "preview", "about/index.html")
     assert '<p class="missing">Missing text: pages/about.toml.</p>' in about
     # The site check refuses every page, for the standing lines and the banner.
@@ -495,7 +505,14 @@ def test_a_registers_note_is_escaped(tmp_path: Path) -> None:
 
 def test_beside_every_chart_and_table_the_counts_stay_under_the_registers_licence(built: Path) -> None:
     site_data = sitedata.load(GOOD)
-    pages = ["index.html", "compare/index.html", *(site.chart_page(one.key) for one in site_data.charts)]
+    # Since the design step of 2026-12-01 the page of charts shows each chart's
+    # image in its card, with the credit beside it.
+    pages = [
+        "index.html",
+        "charts/index.html",
+        "compare/index.html",
+        *(site.chart_page(one.key) for one in site_data.charts),
+    ]
     for name in pages:
         page = read_page(name, text_of(built, name))
         credits = [node for node in page.root.walk() if "credit" in node.classes()]
@@ -526,6 +543,7 @@ def test_beside_every_chart_and_table_the_credit_says_this_study_counted_the_dat
     site_data = sitedata.load(GOOD)
     credits_by_page = {
         "index.html": 1,
+        "charts/index.html": len(site_data.charts),
         "compare/index.html": sum(len(one.items) for one in site_data.comparisons),
         **{site.chart_page(one.key): 1 for one in site_data.charts},
     }
@@ -663,3 +681,381 @@ def test_the_report_page_names_the_contact_as_missing_until_the_owner_chooses_it
     # The other sections stand as they were, and the site checks refuse nothing.
     assert '<section id="corrections">' in page
     assert check_site(tmp_path / "out", root) == []
+
+
+# The design step of 2026-12-01
+#
+# Asked "Start a design step for a modern look and Google's web guidance?",
+# with the options "Start the design step" and "Not now", the owner answered
+# "Start the design step" on 2026-12-01. The option, as offered: a builder
+# makes the modern look real and closes Google's gaps: the new style with dark
+# mode; chart images that read well on phones; chart pictures in the cards; a
+# description for every page, a fixed home title, a tab icon and preview-card
+# tags. These tests hold each part. The words of every description are words
+# the site already holds, and each comment says where they come from.
+
+# Each page's description in a build of the good fixture.
+DESCRIPTIONS = {
+    # The paragraphs of the about page's section `the-study`, which the home
+    # page shows above everything else.
+    "index.html": (
+        "Invented text: the Example Study charts counts that public registers publish. "
+        "Invented text: each count is one register's count, and the study keeps none of its own."
+    ),
+    # The page's heading, then each chart's title.
+    "charts/index.html": (
+        "Charts: Incidents listed by the Example Incident Register, by month. "
+        "Agent-led incidents listed by the Example Observatory List, by month."
+    ),
+    # The chart's title, then the register's note where its file gives one,
+    # then the first words of its credit. No register of the good fixture
+    # gives a note.
+    "charts/example-incidents-by-month/index.html": (
+        "Incidents listed by the Example Incident Register, by month. "
+        "Counts from the Example Incident Register, published by Example Institute."
+    ),
+    "charts/example-observatory-by-month/index.html": (
+        "Agent-led incidents listed by the Example Observatory List, by month. "
+        "Counts from the Example Observatory List, published by Example Observatory."
+    ),
+    # The page's heading, then each comparison's title.
+    "compare/index.html": (
+        "Where the registers disagree: Incidents that two registers tie to AI agents, by month."
+    ),
+    # The page's heading, then each register's name.
+    "registers/index.html": (
+        "Registers: Example Incident Register, Example Observatory List, Example Watch List."
+    ),
+    # The page's first paragraph.
+    "data/index.html": (
+        "The download holds every register's file, with its credit, and the count files of "
+        "every register used for data."
+    ),
+    # A fixed page text's title, then the first paragraph of its first section.
+    "about/index.html": (
+        "About the Example Study: Invented text: the Example Study charts counts that public "
+        "registers publish."
+    ),
+    "report/index.html": (
+        "How to report or correct: Invented text: the study takes corrections to what it says, "
+        "and takes no first-hand reports."
+    ),
+    "updates/index.html": "Updates: Invented text: there is no email sign-up yet.",
+}
+
+ALL_IMAGES = sorted(
+    path
+    for drawn in (
+        site.chart_images("example-incidents-by-month"),
+        site.chart_images("example-observatory-by-month"),
+        site.compare_images("incidents-tied-to-ai-agents", "example-incidents"),
+        site.compare_images("incidents-tied-to-ai-agents", "example-observatory"),
+    )
+    for path in drawn.paths()
+)
+
+
+def html_pages(folder: Path) -> dict[str, Node]:
+    return {
+        name: read_page(name, data.decode("utf-8")).root
+        for name, data in files_of(folder).items()
+        if name.endswith(".html")
+    }
+
+
+def head_of(root: Node) -> Node:
+    (head,) = root.find("head")
+    return head
+
+
+def meta(head: Node, attribute: str, key: str) -> list[str]:
+    return [
+        node.attributes.get("content") or ""
+        for node in head.find("meta")
+        if node.attributes.get(attribute) == key
+    ]
+
+
+def test_the_build_draws_four_images_of_each_chart_and_writes_the_icon(built: Path) -> None:
+    names = files_of(built)
+    assert sorted(name for name in names if name.endswith(".svg")) == sorted([*ALL_IMAGES, ICON])
+    assert ALL_IMAGES == IMAGES
+    # The style stands in each page's head, so there is no style sheet file.
+    assert not [name for name in names if name.endswith(".css")]
+
+
+def test_every_page_has_one_description_in_words_the_site_already_holds(built: Path) -> None:
+    pages = html_pages(built)
+    assert sorted(pages) == sorted(DESCRIPTIONS)
+    for name, root in pages.items():
+        assert meta(head_of(root), "name", "description") == [DESCRIPTIONS[name]], name
+    # No two pages share a description.
+    assert len(set(DESCRIPTIONS.values())) == len(DESCRIPTIONS)
+
+
+def test_a_chart_pages_description_gives_its_registers_note_before_the_credit(tmp_path: Path) -> None:
+    # Added after the design step, on the owner's word: a register's note,
+    # such as that a register is not about AI, stands in the description of
+    # its chart's page. It comes before the credit, so that a search result
+    # that cuts the description short still says it. The page shows the note
+    # beside the register's name, so its words are words the page shows.
+    root, out = with_notes(tmp_path, [INCIDENTS, OBSERVATORY])
+    noted = {
+        "charts/example-incidents-by-month/index.html": INCIDENTS,
+        "charts/example-observatory-by-month/index.html": OBSERVATORY,
+    }
+    for name, root_node in html_pages(out).items():
+        head = head_of(root_node)
+        if name in noted:
+            title, credit = DESCRIPTIONS[name].split(". Counts from the ")
+            expected = f"{title}. {REGISTER_NOTES[noted[name]]} Counts from the {credit}"
+            assert REGISTER_NOTES[noted[name]] in text_of(out, name), name
+        else:
+            # Every other page's description is as it was.
+            expected = DESCRIPTIONS[name]
+        assert meta(head, "name", "description") == [expected], name
+        assert meta(head, "property", "og:description") == [expected], name
+        assert meta(head, "name", "twitter:description") == [expected], name
+    assert check_site(out, root) == []
+
+
+def test_a_description_gives_a_links_words_and_not_its_address(tmp_path: Path) -> None:
+    root = copy_good(tmp_path)
+    change(
+        root,
+        "pages/updates.toml",
+        'paragraphs = ["Invented text: there is no email sign-up yet."]',
+        'paragraphs = ["Invented text: see [the about page](../about/index.html)  for more."]',
+    )
+    assert site.build(root, tmp_path / "out", preview=True).code == 0
+    head = head_of(read_page("updates/index.html", text_of(tmp_path / "out", "updates/index.html")).root)
+    assert meta(head, "name", "description") == ["Updates: Invented text: see the about page for more."]
+
+
+def test_the_home_pages_title_gives_the_name_once_and_every_other_page_its_own_title_first(built: Path) -> None:
+    for name, root in html_pages(built).items():
+        (title,) = head_of(root).find("title")
+        (heading,) = root.find("h1")
+        if name == "index.html":
+            # Until the design step the home page's title gave the name twice:
+            # its heading, which is the name, then the name.
+            assert title.text() == heading.text() == "Example Study"
+        else:
+            assert title.text() == f"{heading.text()} | Example Study", name
+
+
+def test_every_page_carries_the_preview_card_tags_with_its_title_and_description(built: Path) -> None:
+    for name, root in html_pages(built).items():
+        head = head_of(root)
+        (title,) = head.find("title")
+        description = DESCRIPTIONS[name]
+        assert meta(head, "property", "og:title") == [title.text()], name
+        assert meta(head, "property", "og:description") == [description], name
+        assert meta(head, "property", "og:type") == ["website"], name
+        assert meta(head, "name", "twitter:card") == ["summary"], name
+        assert meta(head, "name", "twitter:title") == [title.text()], name
+        assert meta(head, "name", "twitter:description") == [description], name
+        # No card has an image: the standard library draws no text into a
+        # PNG, and a picture of counts without its credit would break S-09.
+        assert meta(head, "property", "og:image") == [] and meta(head, "name", "twitter:image") == [], name
+        # The good fixture's record file gives no `site_url`, so no card
+        # gives an address.
+        assert meta(head, "property", "og:url") == [], name
+
+
+def test_with_a_site_url_each_card_gives_the_pages_full_address_as_the_email_does(tmp_path: Path) -> None:
+    root = copy_good(tmp_path)
+    change(root, "data/record.toml", 'owner = "example-owner"\n', 'owner = "example-owner"\nsite_url = "https://study.example/"\n')
+    assert site.build(root, tmp_path / "out", preview=True).code == 0
+    addresses = {
+        name: meta(head_of(node), "property", "og:url") for name, node in html_pages(tmp_path / "out").items()
+    }
+    assert addresses == {
+        "index.html": ["https://study.example/"],
+        "about/index.html": ["https://study.example/about/"],
+        "charts/index.html": ["https://study.example/charts/"],
+        "charts/example-incidents-by-month/index.html": ["https://study.example/charts/example-incidents-by-month/"],
+        "charts/example-observatory-by-month/index.html": ["https://study.example/charts/example-observatory-by-month/"],
+        "compare/index.html": ["https://study.example/compare/"],
+        "data/index.html": ["https://study.example/data/"],
+        "registers/index.html": ["https://study.example/registers/"],
+        "report/index.html": ["https://study.example/report/"],
+        "updates/index.html": ["https://study.example/updates/"],
+    }
+    # A chart's card address is the address the email gives for its page.
+    from fleetrecord import mail
+
+    assert addresses["charts/example-incidents-by-month/index.html"] == [
+        mail.chart_page_address("example-incidents-by-month", "https://study.example/")
+    ]
+    assert check_site(tmp_path / "out", root) == []
+
+
+def test_every_page_links_the_tab_icon_a_still_image_of_the_site(built: Path) -> None:
+    for name, root in html_pages(built).items():
+        icons = [node for node in head_of(root).find("link") if node.attributes.get("rel") == "icon"]
+        assert len(icons) == 1, name
+        assert icons[0].attributes.get("type") == "image/svg+xml"
+        assert resolve(name, icons[0].attributes["href"]) == site.ICON, name
+    icon = ElementTree.fromstring((built / site.ICON).read_bytes())
+    assert {node.tag.rsplit("}", 1)[-1] for node in icon.iter()} == {"svg", "rect"}
+    for node in icon.iter():
+        for value in node.attrib.values():
+            assert "url(" not in value and "//" not in value
+    assert check_site(built, GOOD) == []
+
+
+def pictures(root: Node) -> list[Node]:
+    return root.find("picture")
+
+
+def sources_of(picture: Node) -> list[tuple[str | None, str | None]]:
+    return [(node.attributes.get("media"), node.attributes.get("srcset")) for node in picture.find("source")]
+
+
+def test_a_charts_page_shows_the_small_image_on_a_narrow_screen_and_the_dark_one_in_a_dark_scheme(built: Path) -> None:
+    root = read_page(LINE_PAGE, text_of(built, LINE_PAGE)).root
+    (picture,) = pictures(root)
+    assert sources_of(picture) == [
+        ("(max-width: 40em) and (prefers-color-scheme: dark)", "../../charts/example-incidents-by-month/chart-small-dark.svg"),
+        ("(max-width: 40em)", "../../charts/example-incidents-by-month/chart-small.svg"),
+        ("(prefers-color-scheme: dark)", "../../charts/example-incidents-by-month/chart-dark.svg"),
+    ]
+    (image,) = picture.find("img")
+    assert image.attributes["src"] == "../../charts/example-incidents-by-month/chart.svg"
+    # Each choice gives its own image's size, so the page keeps its place.
+    for node in [*picture.find("source"), image]:
+        target = resolve(LINE_PAGE, node.attributes.get("srcset") or node.attributes.get("src"))
+        width, height = chart_module.size_of(text_of(built, target))
+        assert (node.attributes["width"], node.attributes["height"]) == (str(width), str(height))
+
+
+def test_the_page_of_charts_shows_each_charts_small_image_in_its_card_linked_to_its_page(built: Path) -> None:
+    root = read_page("charts/index.html", text_of(built, "charts/index.html")).root
+    (listed,) = [node for node in root.find("ul") if "charts" in node.classes()]
+    cards = [node for node in listed.children if isinstance(node, Node) and node.tag == "li"]
+    loaded = sitedata.load(GOOD)
+    assert len(cards) == len(loaded.charts) == 2
+    for card, one in zip(cards, loaded.charts):
+        (thumb,) = [node for node in card.find("a") if "thumb" in node.classes()]
+        assert thumb.attributes["href"] == f"{one.key}/index.html"
+        (picture,) = pictures(thumb)
+        drawn = site.chart_images(one.key)
+        assert [(media, resolve("charts/index.html", path)) for media, path in sources_of(picture)] == [
+            ("(prefers-color-scheme: dark)", drawn.small_dark)
+        ]
+        (image,) = picture.find("img")
+        assert resolve("charts/index.html", image.attributes["src"]) == drawn.small
+        assert image.attributes["alt"] == f"Chart: {one.title}."
+        # The image shows the register's counts, so the card carries the
+        # register's credit beside it, with the line of the quiet launch.
+        (credit,) = [node for node in card.walk() if "credit" in node.classes()]
+        assert one.register.credit in credit.text()
+        assert site.COUNTED in credit.text()
+        assert f"Register: {one.register.name}. Data fetched on {one.counts.fetched}." in card.text()
+
+
+def test_every_dark_or_small_image_has_the_marks_and_the_text_of_its_wide_light_one(built: Path) -> None:
+    def marks(name: str) -> list[tuple[str | None, ...]]:
+        root = ElementTree.fromstring((built / name).read_bytes())
+        return [
+            (node.get("data-period"), node.get("data-series"), node.get("data-count"))
+            for node in root.iter()
+            if node.get("data-period")
+        ]
+
+    def words(name: str) -> list[str]:
+        root = ElementTree.fromstring((built / name).read_bytes())
+        return [
+            "".join(node.itertext())
+            for node in root.iter()
+            if node.tag.rsplit("}", 1)[-1] == "text" and not node.get("text-anchor")
+        ]
+
+    for drawn in (
+        site.chart_images("example-incidents-by-month"),
+        site.chart_images("example-observatory-by-month"),
+        site.compare_images("incidents-tied-to-ai-agents", "example-incidents"),
+        site.compare_images("incidents-tied-to-ai-agents", "example-observatory"),
+    ):
+        for other in (drawn.wide_dark, drawn.small, drawn.small_dark):
+            assert marks(other) == marks(drawn.wide) != [], other
+            assert words(other) == words(drawn.wide), other
+        assert chart_module.size_of(text_of(built, drawn.small))[0] == chart_module.SMALL
+
+
+def test_the_home_page_shows_its_parts_as_a_grid_of_cards_with_the_same_words(built: Path) -> None:
+    root = read_page("index.html", text_of(built, "index.html")).root
+    (parts,) = [node for node in root.find("ul") if "parts" in node.classes()]
+    links = [(node.text(), node.attributes["href"]) for node in parts.find("a")]
+    assert links == [(words, target) for words, target in site.NAVIGATION[1:]]
+
+
+# The style sheet
+
+
+def css_colours(block: str) -> dict[str, str]:
+    return dict(re.findall(r"--([a-z0-9-]+):\s*(#[0-9a-f]{6})", block))
+
+
+def test_the_style_sheet_loads_nothing_hides_nothing_and_has_a_dark_scheme(built: Path) -> None:
+    css = site.STYLESHEET
+    lowered = css.lower()
+    # No font, image or other style sheet from anywhere, and nothing that
+    # moves.
+    for word in ("url(", "@import", "@font-face", "http", "//", "expression(", "behavior", "@keyframes", "animation", "transition"):
+        assert word not in lowered, word
+    # No comment: a comment could hold words that no reader sees.
+    assert "/*" not in css
+    # A dark scheme of its own, chosen by the reader's system.
+    assert lowered.count("@media (prefers-color-scheme: dark)") == 1
+    assert "color-scheme: light dark;" in css
+    assert check_site(built, GOOD) == []
+
+
+def contrast(one: str, two: str) -> float:
+    def luminance(colour: str) -> float:
+        parts = [int(colour[place : place + 2], 16) / 255 for place in (1, 3, 5)]
+        linear = [part / 12.92 if part <= 0.03928 else ((part + 0.055) / 1.055) ** 2.4 for part in parts]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+    high, low = sorted((luminance(one), luminance(two)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_every_text_colour_of_the_style_sheet_stands_out_from_its_background(scheme: str) -> None:
+    light_part, dark_part = site.STYLESHEET.split("@media (prefers-color-scheme: dark)", 1)
+    colours = css_colours(light_part)
+    if scheme == "dark":
+        colours = {**colours, **css_colours(dark_part.split("\n}\n", 1)[0])}
+    pairs = [
+        ("ink", "bg"), ("ink", "surface"), ("ink", "chart"), ("ink", "note-soft"), ("ink", "accent-soft"),
+        ("ink-2", "bg"), ("ink-2", "surface"), ("ink-2", "accent-soft"),
+        ("ink-3", "bg"), ("ink-3", "surface"),
+        ("accent", "bg"), ("accent", "surface"), ("accent", "chart"), ("accent", "note-soft"),
+        ("surface", "ink"), ("missing-ink", "missing"),
+    ]
+    for text, background in pairs:
+        assert contrast(colours[text], colours[background]) >= 4.5, (scheme, text, background)
+    # Behind a chart stands the chart's own surface, so the image sits flush.
+    look = chart_module.DARK if scheme == "dark" else chart_module.LIGHT
+    assert colours["chart"] == look.surface
+
+
+def test_every_page_carries_the_one_style_sheet_in_its_head_and_reads_without_it(built: Path) -> None:
+    # Every look comes from the one style sheet, which stands in a `style`
+    # element in each page's head. A PageSpeed Insights run on the live site
+    # found that a separate file held up the first drawing of each page. No
+    # element holds a style of its own, so a page without the style sheet is
+    # plain HTML in its order.
+    for name, root in html_pages(built).items():
+        styles = root.find("style")
+        assert len(styles) == 1 and styles[0] in head_of(root).children, name
+        assert styles[0].text() == " ".join(site.STYLESHEET.split()), name
+        assert not [node for node in root.walk() if "style" in node.attributes], name
+        assert not root.find("script"), name
+        assert not [node for node in root.find("link") if node.attributes.get("rel") == "stylesheet"], name
+    # The style is the build's own text, written as it stands, with no
+    # markup of its own to close the element early.
+    assert "</" not in site.STYLESHEET and "<" not in site.STYLESHEET

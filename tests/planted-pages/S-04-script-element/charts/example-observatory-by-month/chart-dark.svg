@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="482" viewBox="0 0 720 482" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title>Agent-led incidents listed by the Example Observatory List, by month</title>
+<desc>Bar chart of counts by month from the Example Observatory List, as the register stood on 2031-05-03. The page that shows this image gives every number in a table.</desc>
+<rect x="0" y="0" width="720" height="482" fill="#1a1a19"/>
+<text font-size="17" fill="#f0efec" font-weight="600"><tspan x="16" y="33">Agent-led incidents listed by the Example Observatory List, by </tspan><tspan x="16" y="56">month</tspan></text>
+<text x="16" y="79" font-size="13" fill="#c3c2b7">Example Observatory List</text>
+<text x="16" y="97" font-size="13" fill="#c3c2b7">Counts by month as the register stood on 2031-05-03. Open months after 2031-04 are left out.</text>
+<text x="16" y="129" font-size="12" fill="#c3c2b7">Agent-led incidents</text>
+<line x1="56" y1="385" x2="696" y2="385" stroke="#6e6d67" stroke-width="1"/>
+<text x="48" y="389" font-size="12" fill="#c3c2b7" text-anchor="end">0</text>
+<line x1="56" y1="325" x2="696" y2="325" stroke="#2c2c2a" stroke-width="1"/>
+<text x="48" y="329" font-size="12" fill="#c3c2b7" text-anchor="end">1</text>
+<line x1="56" y1="265" x2="696" y2="265" stroke="#2c2c2a" stroke-width="1"/>
+<text x="48" y="269" font-size="12" fill="#c3c2b7" text-anchor="end">2</text>
+<line x1="56" y1="205" x2="696" y2="205" stroke="#2c2c2a" stroke-width="1"/>
+<text x="48" y="209" font-size="12" fill="#c3c2b7" text-anchor="end">3</text>
+<line x1="56" y1="145" x2="696" y2="145" stroke="#2c2c2a" stroke-width="1"/>
+<text x="48" y="149" font-size="12" fill="#c3c2b7" text-anchor="end">4</text>
+<text x="136" y="402" font-size="12" fill="#c3c2b7" text-anchor="middle">2031-01</text>
+<text x="296" y="402" font-size="12" fill="#c3c2b7" text-anchor="middle">2031-02</text>
+<text x="456" y="402" font-size="12" fill="#c3c2b7" text-anchor="middle">2031-03</text>
+<text x="616" y="402" font-size="12" fill="#c3c2b7" text-anchor="middle">2031-04</text>
+<path d="M124,385V329Q124,325 128,325H144Q148,325 148,329V385Z" fill="#3987e5" data-period="2031-01" data-series="agent-led" data-count="1"/>
+<path d="M284,385V269Q284,265 288,265H304Q308,265 308,269V385Z" fill="#3987e5" data-period="2031-02" data-series="agent-led" data-count="2"/>
+<path d="M444,385V149Q444,145 448,145H464Q468,145 468,149V385Z" fill="#3987e5" data-period="2031-03" data-series="agent-led" data-count="4"/>
+<path d="M604,385V209Q604,205 608,205H624Q628,205 628,209V385Z" fill="#3987e5" data-period="2031-04" data-series="agent-led" data-count="3"/>
+<text x="16" y="430" font-size="12" fill="#c3c2b7">Source: Example Observatory List, Example Observatory, Example Attribution Licence 2.0.</text>
+<text x="16" y="446" font-size="12" fill="#c3c2b7">Counted by month by this study from the register&#x27;s data.</text>
+<text x="16" y="462" font-size="12" fill="#c3c2b7">https://observatory.example/</text>
+</svg>

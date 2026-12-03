@@ -1,41 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="468" viewBox="0 0 720 468" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="495" viewBox="0 0 720 495" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
 <title>Incidents listed by the Example Incident Register, by month</title>
 <desc>Line chart of counts by month from the Example Incident Register, as the register stood on 2031-05-02. The page that shows this image gives every number in a table.</desc>
-<rect x="0" y="0" width="720" height="468" fill="#fcfcfb"/>
-<text x="16" y="30" font-size="16" fill="#0b0b0b" font-weight="600">Incidents listed by the Example Incident Register, by month</text>
-<text x="16" y="52" font-size="12" fill="#52514e">Example Incident Register</text>
-<text x="16" y="69" font-size="12" fill="#52514e">Counts by month as the register stood on 2031-05-02. Open months after 2031-04 are left out.</text>
-<line x1="16" y1="88" x2="30" y2="88" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
-<text x="36" y="92" font-size="12" fill="#0b0b0b">All incidents</text>
-<line x1="145" y1="88" x2="159" y2="88" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
-<text x="165" y="92" font-size="12" fill="#0b0b0b">Incidents tagged AI agent</text>
-<text x="56" y="124" font-size="11" fill="#52514e">Count by month</text>
-<line x1="56" y1="376" x2="696" y2="376" stroke="#a9a8a3" stroke-width="1"/>
-<text x="48" y="380" font-size="11" fill="#52514e" text-anchor="end">0</text>
-<line x1="56" y1="316" x2="696" y2="316" stroke="#e4e3df" stroke-width="1"/>
-<text x="48" y="320" font-size="11" fill="#52514e" text-anchor="end">5</text>
-<line x1="56" y1="256" x2="696" y2="256" stroke="#e4e3df" stroke-width="1"/>
-<text x="48" y="260" font-size="11" fill="#52514e" text-anchor="end">10</text>
-<line x1="56" y1="196" x2="696" y2="196" stroke="#e4e3df" stroke-width="1"/>
-<text x="48" y="200" font-size="11" fill="#52514e" text-anchor="end">15</text>
-<line x1="56" y1="136" x2="696" y2="136" stroke="#e4e3df" stroke-width="1"/>
-<text x="48" y="140" font-size="11" fill="#52514e" text-anchor="end">20</text>
-<text x="136" y="392" font-size="11" fill="#52514e" text-anchor="middle">2031-01</text>
-<text x="296" y="392" font-size="11" fill="#52514e" text-anchor="middle">2031-02</text>
-<text x="456" y="392" font-size="11" fill="#52514e" text-anchor="middle">2031-03</text>
-<text x="616" y="392" font-size="11" fill="#52514e" text-anchor="middle">2031-04</text>
-<polyline points="136,208 296,268 456,172 616,232" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="136" cy="208" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-01" data-series="all" data-count="14"/>
-<circle cx="296" cy="268" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-02" data-series="all" data-count="9"/>
-<circle cx="456" cy="172" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-03" data-series="all" data-count="17"/>
-<circle cx="616" cy="232" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-04" data-series="all" data-count="12"/>
-<polyline points="136,376 296,352 456,364 616,340" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="136" cy="376" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-01" data-series="ai-agent" data-count="0"/>
-<circle cx="296" cy="352" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-02" data-series="ai-agent" data-count="2"/>
-<circle cx="456" cy="364" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-03" data-series="ai-agent" data-count="1"/>
-<circle cx="616" cy="340" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-04" data-series="ai-agent" data-count="3"/>
-<text x="16" y="420" font-size="11" fill="#52514e">Contains data from the Example Incident Register, Example Institute, under the Example Open Data Licence 1.0.</text>
-<text x="16" y="435" font-size="11" fill="#52514e">Counted by month by this study from the register&#x27;s data.</text>
-<text x="16" y="450" font-size="11" fill="#52514e">https://register.example/</text>
+<rect x="0" y="0" width="720" height="495" fill="#fcfcfb"/>
+<text x="16" y="33" font-size="17" fill="#0b0b0b" font-weight="600">Incidents listed by the Example Incident Register, by month</text>
+<text x="16" y="56" font-size="13" fill="#52514e">Example Incident Register</text>
+<text x="16" y="74" font-size="13" fill="#52514e">Counts by month as the register stood on 2031-05-02. Open months after 2031-04 are left out.</text>
+<line x1="16" y1="94" x2="30" y2="94" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
+<text x="36" y="98" font-size="13" fill="#0b0b0b">All incidents</text>
+<line x1="148.6" y1="94" x2="162.6" y2="94" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<text x="168.6" y="98" font-size="13" fill="#0b0b0b">Incidents tagged AI agent</text>
+<text x="16" y="126" font-size="12" fill="#52514e">Count by month</text>
+<line x1="56" y1="382" x2="696" y2="382" stroke="#a9a8a3" stroke-width="1"/>
+<text x="48" y="386" font-size="12" fill="#52514e" text-anchor="end">0</text>
+<line x1="56" y1="322" x2="696" y2="322" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="326" font-size="12" fill="#52514e" text-anchor="end">5</text>
+<line x1="56" y1="262" x2="696" y2="262" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="266" font-size="12" fill="#52514e" text-anchor="end">10</text>
+<line x1="56" y1="202" x2="696" y2="202" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="206" font-size="12" fill="#52514e" text-anchor="end">15</text>
+<line x1="56" y1="142" x2="696" y2="142" stroke="#e4e3df" stroke-width="1"/>
+<text x="48" y="146" font-size="12" fill="#52514e" text-anchor="end">20</text>
+<text x="136" y="399" font-size="12" fill="#52514e" text-anchor="middle">2031-01</text>
+<text x="296" y="399" font-size="12" fill="#52514e" text-anchor="middle">2031-02</text>
+<text x="456" y="399" font-size="12" fill="#52514e" text-anchor="middle">2031-03</text>
+<text x="616" y="399" font-size="12" fill="#52514e" text-anchor="middle">2031-04</text>
+<polyline points="136,214 296,274 456,178 616,238" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="136" cy="214" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-01" data-series="all" data-count="14"/>
+<circle cx="296" cy="274" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-02" data-series="all" data-count="9"/>
+<circle cx="456" cy="178" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-03" data-series="all" data-count="17"/>
+<circle cx="616" cy="238" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" data-period="2031-04" data-series="all" data-count="12"/>
+<polyline points="136,382 296,358 456,370 616,346" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="136" cy="382" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-01" data-series="ai-agent" data-count="0"/>
+<circle cx="296" cy="358" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-02" data-series="ai-agent" data-count="2"/>
+<circle cx="456" cy="370" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-03" data-series="ai-agent" data-count="1"/>
+<circle cx="616" cy="346" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2" data-period="2031-04" data-series="ai-agent" data-count="3"/>
+<text font-size="12" fill="#52514e"><tspan x="16" y="427">Contains data from the Example Incident Register, Example Institute, under the Example Open Data </tspan><tspan x="16" y="443">Licence 1.0.</tspan></text>
+<text x="16" y="459" font-size="12" fill="#52514e">Counted by month by this study from the register&#x27;s data.</text>
+<text x="16" y="475" font-size="12" fill="#52514e">https://register.example/</text>
 <script>/* Invented example. */</script>
 </svg>

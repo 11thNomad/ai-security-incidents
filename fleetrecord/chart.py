@@ -28,13 +28,31 @@ The look follows the data-visualisation guidance the build step read: thin
 marks, bars at most 24 pixels wide with a 4 pixel rounded end away from the
 baseline, 2 pixel lines, markers 8 pixels across with a 2 pixel ring in the
 surface colour, hairline gridlines, a legend only for two or more series, and
-text in text colours, never in a series colour. The two series colours used
-first passed that guidance's palette check for colour blindness and contrast
-on the light surface. The image has its own light surface, so it reads the
-same on any page.
+text in text colours, never in a series colour.
+
+Since the design step of 2026-12-01, one chart is drawn in two looks and at
+two widths. Each image is complete on its own: the same marks, the same text
+and the same credit.
+
+- The two looks are `LIGHT` and `DARK`. Each has its own surface. The dark
+  one is not the light one turned over: its series colours are the same hues
+  stepped for the dark surface, as the guidance's reference palette gives
+  them, and its text colours are that palette's inks for a dark surface. A
+  page shows the dark image when the reader's system asks for a dark scheme.
+- The widths are `WIDTH` (or `NARROW` beside another image) and `SMALL`. A
+  page shows the small image on a narrow screen and in a card. It is drawn
+  for a phone's width, with larger text for its size, so that its text reads
+  at about its own size on a phone.
+
+Each paragraph of the image's text is one `text` element. Where it runs over
+more than one line, each line is a `tspan`, and the space between two words
+stays at the end of the first line. So the text of the element is the
+paragraph, word for word. A word too long for a line, such as an address, is
+broken after a `/` or a `-`, with nothing added.
 
 Written by an AI builder session (Claude) in step E6. An AI builder session
-(Claude) added the line `COUNTED` for the quiet launch.
+(Claude) added the line `COUNTED` for the quiet launch, and the dark look and
+the small width in the design step of 2026-12-01.
 """
 
 from __future__ import annotations
@@ -42,15 +60,15 @@ from __future__ import annotations
 import html
 from dataclasses import dataclass
 
-# The width of an image on a chart's own page, and of each of the images set
-# side by side on the page where the registers disagree.
+# The width of an image on a chart's own page, of each of the images set side
+# by side on the page where the registers disagree, and of the small image
+# that a narrow screen and a card show.
 WIDTH = 720
 NARROW = 480
-LEFT = 56
-RIGHT = 24
-PLOT_HEIGHT = 240
+SMALL = 360
 FONT = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif"
 
+# The light look's colours. The names stay as step E6 gave them.
 SURFACE = "#fcfcfb"
 TEXT = "#0b0b0b"
 MUTED = "#52514e"
@@ -59,6 +77,30 @@ AXIS = "#a9a8a3"
 # The categorical colours, in a fixed order. A colour follows a series by its
 # place in the chart file, never by its rank.
 COLOURS = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948")
+# The same eight hues, stepped for the dark surface, in the same order. They
+# are the dark column of the guidance's reference palette.
+DARK_COLOURS = ("#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767")
+
+
+@dataclass(frozen=True)
+class Look:
+    """The colours of one look: its surface, its two inks, its gridlines,
+    its baseline and its series colours."""
+
+    name: str
+    surface: str
+    text: str
+    muted: str
+    grid: str
+    axis: str
+    colours: tuple[str, ...]
+
+
+LIGHT = Look("light", SURFACE, TEXT, MUTED, GRID, AXIS, COLOURS)
+# The dark surface and inks are the guidance's reference palette for a dark
+# chart surface. The baseline is a step lighter than its gridline, as the
+# light look's is a step darker.
+DARK = Look("dark", "#1a1a19", "#f0efec", "#c3c2b7", "#2c2c2a", "#6e6d67", DARK_COLOURS)
 
 # The line that stands beside a register's credit wherever the study shows
 # its counts: on the pages, in each image and in the email. Asked "Before the
@@ -73,11 +115,38 @@ BAR_MOST = 24.0
 GAP = 2.0
 RADIUS = 4.0
 
-# How many characters a line of text may hold before it wraps, by its size, in
-# an image of the full width. A narrower image wraps sooner.
-TITLE_WRAP = 76
-TEXT_WRAP = 104
-SMALL_WRAP = 114
+# How wide a character is, as a share of the font size, for the sums that
+# decide where a line wraps. A bold character is taken as wider. The sums err
+# towards a shorter line.
+CHARACTER = 0.56
+BOLD_CHARACTER = 0.6
+
+
+@dataclass(frozen=True)
+class Sizes:
+    """The sizes of one width of image: the margin round it, the room left of
+    the plot for the counts and right of it, the plot's height, and each kind
+    of text's size."""
+
+    pad: int
+    left: int
+    right: int
+    plot: int
+    title: int
+    text: int
+    small: int
+    tick: int
+
+
+# A wide image is seen at about its own size on a wide screen, and at about
+# four fifths of it on the narrowest screen that shows it. A small image is
+# seen at about its own size on a phone.
+WIDE_SIZES = Sizes(pad=16, left=56, right=24, plot=240, title=17, text=13, small=12, tick=12)
+SMALL_SIZES = Sizes(pad=14, left=44, right=14, plot=200, title=16, text=13, small=12, tick=12)
+
+
+def sizes_for(width: int) -> Sizes:
+    return SMALL_SIZES if width <= SMALL else WIDE_SIZES
 
 
 @dataclass(frozen=True)
@@ -137,6 +206,76 @@ def wrap(text: str, width: int) -> list[str]:
     return lines
 
 
+def _broken(word: str, width: int) -> list[str]:
+    """A word longer than a line, in pieces of at most `width` characters.
+    Each piece but the last ends after a `/` where one falls in its second
+    half, else after a `/` or a `-`, and is cut at the width where none does.
+    Nothing is added or lost."""
+    pieces: list[str] = []
+    while len(word) > width:
+        room = word[:width]
+        cut = room.rfind("/")
+        if cut < width // 2:
+            cut = max(cut, room.rfind("-"))
+        end = cut + 1 if cut > 0 else width
+        pieces.append(word[:end])
+        word = word[end:]
+    pieces.append(word)
+    return pieces
+
+
+def lines_of(text: str, width: int) -> list[str]:
+    """A paragraph in lines of at most `width` characters, so that the lines
+    put together are the paragraph again: the space between two words stays
+    at the end of the first line, and a word too long for a line is broken
+    with nothing added."""
+    # Each line, and whether it ends at the end of a word. `wrap` runs a line
+    # over the width only when the line is one word, and that word is broken.
+    pieces: list[tuple[str, bool]] = []
+    for line in wrap(text, width):
+        if len(line) <= width:
+            pieces.append((line, True))
+        else:
+            broken = _broken(line, width)
+            pieces.extend((piece, False) for piece in broken[:-1])
+            pieces.append((broken[-1], True))
+    last = len(pieces) - 1
+    return [piece + (" " if word_ends and place < last else "") for place, (piece, word_ends) in enumerate(pieces)]
+
+
+def characters(room: float, size: int, bold: bool = False) -> int:
+    """How many characters of a size fit in a room of so many pixels."""
+    return max(int(room / (size * (BOLD_CHARACTER if bold else CHARACTER))), 8)
+
+
+def _text(x: float, y: float, words: str, size: int, colour: str, **extra: str) -> str:
+    attributes = "".join(f' {name.replace("_", "-")}="{_x(value)}"' for name, value in extra.items())
+    return (
+        f'<text x="{_n(x)}" y="{_n(y)}" font-size="{size}" fill="{colour}"{attributes}>'
+        f"{_x(words)}</text>"
+    )
+
+
+def _paragraph(
+    x: float, y: float, words: str, size: int, colour: str, width: int, step: float, **extra: str
+) -> tuple[str, float]:
+    """One paragraph as one `text` element, and the place of the line after
+    it. A paragraph of one line is a plain `text`. A longer one gives each
+    line a `tspan` of its own, so the element's text is the paragraph."""
+    lines = lines_of(words, width)
+    if len(lines) == 1:
+        return _text(x, y, lines[0], size, colour, **extra), y + step
+    attributes = "".join(f' {name.replace("_", "-")}="{_x(value)}"' for name, value in extra.items())
+    spans = "".join(
+        f'<tspan x="{_n(x)}" y="{_n(y + step * place)}">{_x(line)}</tspan>'
+        for place, line in enumerate(lines)
+    )
+    return (
+        f'<text font-size="{size}" fill="{colour}"{attributes}>{spans}</text>',
+        y + step * len(lines),
+    )
+
+
 def step_for(top: int) -> int:
     """The step between ticks on the count axis: 1, 2 or 5 times a power of
     ten, with at most five steps from zero to the top."""
@@ -148,21 +287,13 @@ def step_for(top: int) -> int:
         step *= 10
 
 
-def label_every(slot: float) -> int:
+def label_every(slot: float, room: float = 60) -> int:
     """How many periods apart the period labels stand, so that they do not run
-    into each other."""
+    into each other. `room` is the space one label needs."""
     for every in (1, 2, 3, 4, 6, 12, 24, 60, 120):
-        if slot * every >= 60:
+        if slot * every >= room:
             return every
     return 240
-
-
-def _text(x: float, y: float, words: str, size: int, colour: str = TEXT, **extra: str) -> str:
-    attributes = "".join(f' {name.replace("_", "-")}="{_x(value)}"' for name, value in extra.items())
-    return (
-        f'<text x="{_n(x)}" y="{_n(y)}" font-size="{size}" fill="{colour}"{attributes}>'
-        f"{_x(words)}</text>"
-    )
 
 
 def _bar(x: float, width: float, base: float, top: float) -> str:
@@ -181,35 +312,43 @@ def _bar(x: float, width: float, base: float, top: float) -> str:
     )
 
 
-def svg(image: Image) -> str:
-    """The image as SVG text."""
+def svg(image: Image, look: Look = LIGHT) -> str:
+    """The image as SVG text, in one look."""
     if image.form not in ("line", "bars"):
         raise ValueError(f"a chart is drawn as `line` or `bars`, not {image.form!r}")
-    if len(image.series) > len(COLOURS):
+    if len(image.series) > len(look.colours):
         raise ValueError("a chart of more than eight series cannot be told apart by colour")
     width = image.width
-    title_wrap = TITLE_WRAP * width // WIDTH
-    text_wrap = TEXT_WRAP * width // WIDTH
-    small_wrap = SMALL_WRAP * width // WIDTH
+    size = sizes_for(width)
+    room = width - 2 * size.pad
     body: list[str] = []
-    y = 30.0
-    for line in wrap(image.title, title_wrap):
-        body.append(_text(16, y, line, 16, TEXT, font_weight="600"))
-        y += 22
-    body.append(_text(16, y, image.register_name, 12, MUTED))
-    y += 17
-    for line in wrap(
+    y = float(size.pad + size.title)
+
+    def paragraph(words: str, kind: int, colour: str, step: float, **extra: str) -> None:
+        nonlocal y
+        markup, y = _paragraph(
+            size.pad, y, words, kind, colour, characters(room, kind, "font_weight" in extra), step, **extra
+        )
+        body.append(markup)
+
+    paragraph(image.title, size.title, look.text, size.title + 6, font_weight="600")
+    paragraph(image.register_name, size.text, look.muted, size.text + 5)
+    paragraph(
         f"Counts by month as the register stood on {image.fetched}. Open months after "
         f"{image.complete_through} are left out.",
-        text_wrap,
-    ):
-        body.append(_text(16, y, line, 12, MUTED))
-        y += 17
+        size.text,
+        look.muted,
+        size.text + 5,
+    )
     if len(image.series) > 1:
         y += 6
-        x = 16.0
+        x = float(size.pad)
         for place, one in enumerate(image.series):
-            colour = COLOURS[place]
+            colour = look.colours[place]
+            wide = 20 + size.text * CHARACTER * len(one.label)
+            if x > size.pad and x + wide > width - size.pad:
+                x = float(size.pad)
+                y += size.text + 7
             if image.form == "bars":
                 body.append(
                     f'<rect x="{_n(x)}" y="{_n(y - 9)}" width="10" height="10" rx="2" '
@@ -220,60 +359,68 @@ def svg(image: Image) -> str:
                     f'<line x1="{_n(x)}" y1="{_n(y - 4)}" x2="{_n(x + 14)}" y2="{_n(y - 4)}" '
                     f'stroke="{colour}" stroke-width="2" stroke-linecap="round"/>'
                 )
-            body.append(_text(x + 20, y, one.label, 12, TEXT))
-            x += 20 + 7 * len(one.label) + 18
+            body.append(_text(x + 20, y, one.label, size.text, look.text))
+            x += wide + 18
         y += 14
-    y += 18
-    body.append(_text(LEFT, y, image.axis, 11, MUTED))
-    top_of_plot = y + 12
-    base = top_of_plot + PLOT_HEIGHT
-    right = width - RIGHT
+    y += 14
+    paragraph(image.axis, size.tick, look.muted, size.tick + 4)
+    top_of_plot = y - size.tick + 12
+    base = top_of_plot + size.plot
+    left = size.left
+    right = width - size.right
     counts = [one.counts[period] for one in image.series for period in image.periods]
     step = step_for(max(counts, default=0))
     top_value = step * -(-max(max(counts, default=0), 1) // step)
 
     def height_of(count: int) -> float:
-        return base - PLOT_HEIGHT * count / top_value
+        return base - size.plot * count / top_value
 
     for tick in range(0, top_value + 1, step):
         at = height_of(tick)
-        colour = AXIS if tick == 0 else GRID
+        colour = look.axis if tick == 0 else look.grid
         body.append(
-            f'<line x1="{_n(LEFT)}" y1="{_n(at)}" x2="{_n(right)}" y2="{_n(at)}" '
+            f'<line x1="{_n(left)}" y1="{_n(at)}" x2="{_n(right)}" y2="{_n(at)}" '
             f'stroke="{colour}" stroke-width="1"/>'
         )
-        body.append(_text(LEFT - 8, at + 4, f"{tick:,}", 11, MUTED, text_anchor="end"))
+        body.append(_text(left - 8, at + 4, f"{tick:,}", size.tick, look.muted, text_anchor="end"))
     if not image.periods:
-        body.append(
-            _text(LEFT + 12, top_of_plot + PLOT_HEIGHT / 2, "No month was complete when the data "
-                  "was fetched.", 12, MUTED)
+        paragraph_y = top_of_plot + size.plot / 2
+        markup, _ = _paragraph(
+            left + 12,
+            paragraph_y,
+            "No month was complete when the data was fetched.",
+            size.text,
+            look.muted,
+            characters(right - left - 24, size.text),
+            size.text + 5,
         )
-    slot = (right - LEFT) / max(len(image.periods), 1)
-    every = label_every(slot)
+        body.append(markup)
+    slot = (right - left) / max(len(image.periods), 1)
+    every = label_every(slot, size.tick * CHARACTER * 7 + 14)
     for place, period in enumerate(image.periods):
-        centre = LEFT + slot * (place + 0.5)
+        centre = left + slot * (place + 0.5)
         if place % every == 0:
-            body.append(_text(centre, base + 16, period, 11, MUTED, text_anchor="middle"))
+            body.append(_text(centre, base + size.tick + 5, period, size.tick, look.muted, text_anchor="middle"))
     marks: list[str] = []
     if image.form == "bars":
         k = len(image.series)
         bar = max(min(BAR_MOST, (slot - GAP * (k + 1)) / k), 1.0)
         group = k * bar + (k - 1) * GAP
         for place, period in enumerate(image.periods):
-            start = LEFT + slot * (place + 0.5) - group / 2
+            start = left + slot * (place + 0.5) - group / 2
             for position, one in enumerate(image.series):
                 count = one.counts[period]
                 x = start + position * (bar + GAP)
                 marks.append(
                     f'<path d="{_bar(x, bar, base, height_of(count))}" '
-                    f'fill="{COLOURS[position]}" data-period="{_x(period)}" '
+                    f'fill="{look.colours[position]}" data-period="{_x(period)}" '
                     f'data-series="{_x(one.key)}" data-count="{count}"/>'
                 )
     else:
         for position, one in enumerate(image.series):
-            colour = COLOURS[position]
+            colour = look.colours[position]
             points = [
-                (LEFT + slot * (place + 0.5), height_of(one.counts[period]))
+                (left + slot * (place + 0.5), height_of(one.counts[period]))
                 for place, period in enumerate(image.periods)
             ]
             if len(points) > 1:
@@ -283,19 +430,18 @@ def svg(image: Image) -> str:
                     + f'" fill="none" stroke="{colour}" stroke-width="2" '
                     f'stroke-linejoin="round" stroke-linecap="round"/>'
                 )
-            for (x, y), period in zip(points, image.periods):
+            for (x, y_mark), period in zip(points, image.periods):
                 marks.append(
-                    f'<circle cx="{_n(x)}" cy="{_n(y)}" r="4" fill="{colour}" '
-                    f'stroke="{SURFACE}" stroke-width="2" data-period="{_x(period)}" '
+                    f'<circle cx="{_n(x)}" cy="{_n(y_mark)}" r="4" fill="{colour}" '
+                    f'stroke="{look.surface}" stroke-width="2" data-period="{_x(period)}" '
                     f'data-series="{_x(one.key)}" data-count="{one.counts[period]}"/>'
                 )
     body.extend(marks)
-    y = base + 44
-    for line in wrap(image.credit, small_wrap) + wrap(COUNTED, small_wrap):
-        body.append(_text(16, y, line, 11, MUTED))
-        y += 15
-    body.append(_text(16, y, image.register_url, 11, MUTED))
-    height = y + 18
+    y = base + size.tick + 5 + 28
+    paragraph(image.credit, size.small, look.muted, size.small + 4)
+    paragraph(COUNTED, size.small, look.muted, size.small + 4)
+    paragraph(image.register_url, size.small, look.muted, size.small + 4)
+    height = y - size.small - 4 + size.pad + 4
     description = (
         f"{'Bar' if image.form == 'bars' else 'Line'} chart of counts by month from the "
         f"{image.register_name}, as the register stood on {image.fetched}. The page that "
@@ -309,7 +455,7 @@ def svg(image: Image) -> str:
         head,
         f"<title>{_x(image.title)}</title>",
         f"<desc>{_x(description)}</desc>",
-        f'<rect x="0" y="0" width="{width}" height="{_n(height)}" fill="{SURFACE}"/>',
+        f'<rect x="0" y="0" width="{width}" height="{_n(height)}" fill="{look.surface}"/>',
         *body,
         "</svg>",
     ]

@@ -331,7 +331,9 @@ def test_an_image_is_one_still_svg_with_nothing_that_moves_links_or_reaches_out(
     root = parsed(text)
     assert local(root) == "svg"
     tags = {local(node) for node in root.iter()}
-    assert tags <= {"svg", "title", "desc", "rect", "text", "line", "path", "polyline", "circle"}
+    # Since the design step of 2026-12-01 a line of a paragraph that runs over
+    # more than one line is a `tspan`. It holds text, and loads nothing.
+    assert tags <= {"svg", "title", "desc", "rect", "text", "tspan", "line", "path", "polyline", "circle"}
     for node in root.iter():
         for name, value in node.attrib.items():
             assert not name.rsplit("}", 1)[-1].startswith("on"), name
@@ -427,6 +429,177 @@ def test_a_month_with_no_complete_period_is_said_in_the_image() -> None:
     text = chart.svg(an_image(periods=[]))
     assert "No month was complete when the data was fetched." in text
     assert "data-period" not in text
+
+
+# The dark look and the small width, since the design step of 2026-12-01
+#
+# Asked "Start a design step for a modern look and Google's web guidance?",
+# the owner answered "Start the design step" on 2026-12-01. The option, as
+# offered, asked for chart images that read well on phones, and the step's
+# brief asked for charts that work in dark mode. Each image is complete on
+# its own, so each look and each width is held to what step E6 and the quiet
+# launch hold the first image to.
+
+LOOKS = [chart.LIGHT, chart.DARK]
+WIDTHS = [chart.WIDTH, chart.NARROW, chart.SMALL]
+TWO_SERIES = [
+    chart.Series("all", "All incidents", {"2031-01": 1, "2031-02": 2, "2031-03": 3, "2031-04": 4}),
+    chart.Series("ai-agent", "Incidents tagged AI agent", {"2031-01": 0, "2031-02": 1, "2031-03": 0, "2031-04": 2}),
+]
+# A long address, which no line of a small image can hold whole.
+LONG_ADDRESS = "https://register.example/registers/invented/a-long-path-for-the-example-incident-register"
+
+
+def text_lines(text: str) -> list[str]:
+    return ["".join(node.itertext()) for node in parsed(text).iter() if local(node) == "text"]
+
+
+def marks_of(text: str) -> list[tuple[str | None, str | None, str | None]]:
+    return [
+        (node.get("data-period"), node.get("data-series"), node.get("data-count"))
+        for node in parsed(text).iter()
+        if node.get("data-period")
+    ]
+
+
+@pytest.mark.parametrize("look", LOOKS, ids=lambda look: look.name)
+@pytest.mark.parametrize("width", WIDTHS)
+@pytest.mark.parametrize("form", ["bars", "line"])
+def test_each_look_and_width_carries_the_credit_and_the_change_notice_and_is_still(
+    form: str, width: int, look: chart.Look
+) -> None:
+    image = an_image(form=form, width=width, register_url=LONG_ADDRESS)
+    text = chart.svg(image, look)
+    lines = text_lines(text)
+    # Each paragraph is one element, whose text is the paragraph word for
+    # word, however many lines it runs over.
+    assert lines.count(chart.COUNTED) == 1
+    place = lines.index(chart.COUNTED)
+    assert lines[place - 1] == image.credit
+    assert lines[place + 1:] == [LONG_ADDRESS]
+    assert lines[0] == image.title
+    words = " ".join(" ".join(lines).split())
+    for wanted in (image.register_name, image.fetched):
+        assert wanted in words, wanted
+    # Nothing moves, links or reaches out.
+    root = parsed(text)
+    assert {local(node) for node in root.iter()} <= {
+        "svg", "title", "desc", "rect", "text", "tspan", "line", "path", "polyline", "circle"
+    }
+    for node in root.iter():
+        for name, value in node.attrib.items():
+            assert not name.rsplit("}", 1)[-1].startswith("on"), name
+            assert "url(" not in value and "href" not in name, (name, value)
+    assert "<!" not in text and "<script" not in text and "<style" not in text
+    # The same bytes every time.
+    assert chart.svg(image, look) == text
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+@pytest.mark.parametrize("form", ["bars", "line"])
+def test_the_dark_image_has_the_light_ones_marks_and_text_in_its_own_colours(form: str, width: int) -> None:
+    image = an_image(form=form, width=width, series=TWO_SERIES)
+    light, dark = chart.svg(image, chart.LIGHT), chart.svg(image, chart.DARK)
+    assert marks_of(dark) == marks_of(light) != []
+    assert text_lines(dark) == text_lines(light)
+    assert chart.size_of(dark) == chart.size_of(light)
+    # The dark image is drawn on its own surface, with its own inks and its
+    # own steps of the series colours, and none of the light look's.
+    surface = parsed(dark).find("{http://www.w3.org/2000/svg}rect")
+    assert surface.get("fill") == chart.DARK.surface
+    used = set(re.findall(r'(?:fill|stroke)="(#[0-9a-f]{6})"', dark))
+    assert used <= {chart.DARK.surface, chart.DARK.text, chart.DARK.muted, chart.DARK.grid, chart.DARK.axis, *chart.DARK.colours}
+    assert chart.DARK.colours[0] in used and chart.DARK.colours[1] in used
+    assert not used & {chart.LIGHT.surface, chart.LIGHT.text, chart.LIGHT.muted, *chart.LIGHT.colours}
+
+
+def test_the_dark_colours_are_the_reference_palettes_dark_steps_in_the_same_order() -> None:
+    # The guidance's reference palette gives each of the eight hues a step for
+    # a dark surface, and its own inks and surface for a dark chart.
+    assert chart.DARK.colours == ("#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767")
+    assert (chart.DARK.surface, chart.DARK.text, chart.DARK.muted) == ("#1a1a19", "#f0efec", "#c3c2b7")
+    assert chart.LIGHT.colours == chart.COLOURS and chart.LIGHT.surface == chart.SURFACE
+
+
+def contrast(one: str, two: str) -> float:
+    """The contrast of two colours, as WCAG 2 gives it."""
+
+    def luminance(colour: str) -> float:
+        parts = [int(colour[place : place + 2], 16) / 255 for place in (1, 3, 5)]
+        linear = [part / 12.92 if part <= 0.03928 else ((part + 0.055) / 1.055) ** 2.4 for part in parts]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+    high, low = sorted((luminance(one), luminance(two)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+@pytest.mark.parametrize("look", LOOKS, ids=lambda look: look.name)
+def test_the_text_of_each_look_stands_out_from_its_surface(look: chart.Look) -> None:
+    assert contrast(look.text, look.surface) >= 7
+    assert contrast(look.muted, look.surface) >= 4.5
+
+
+def test_the_small_image_is_drawn_for_a_phone_with_text_no_smaller_than_twelve_pixels() -> None:
+    small = chart.svg(an_image(width=chart.SMALL, register_url=LONG_ADDRESS))
+    assert chart.size_of(small)[0] == chart.SMALL == 360
+    sizes = {int(size) for size in re.findall(r'font-size="(\d+)"', small)}
+    assert min(sizes) >= 12
+    # The wide image's smallest text is twelve pixels too.
+    wide = chart.svg(an_image())
+    assert min(int(size) for size in re.findall(r'font-size="(\d+)"', wide)) >= 12
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+def test_no_line_of_text_runs_past_the_edge_of_its_image(width: int) -> None:
+    # The sums give each character a share of its size. Each line of a
+    # paragraph is held within the image's margins by that share.
+    image = an_image(width=width, register_url=LONG_ADDRESS, series=TWO_SERIES)
+    root = parsed(chart.svg(image))
+    sizes = chart.sizes_for(width)
+    for node in root.iter():
+        if local(node) != "text" or node.get("text-anchor"):
+            continue
+        size = int(node.get("font-size"))
+        share = chart.BOLD_CHARACTER if node.get("font-weight") else chart.CHARACTER
+        spans = [one for one in node if local(one) == "tspan"] or [node]
+        for span in spans:
+            left = float(span.get("x"))
+            words = "".join(span.itertext()).rstrip()
+            assert left + len(words) * size * share <= width - sizes.pad + 1, words
+
+
+def test_a_paragraph_breaks_into_lines_that_put_together_are_the_paragraph() -> None:
+    credit = an_image().credit
+    for width in (20, 49, 104):
+        lines = chart.lines_of(credit, width)
+        assert "".join(lines) == credit
+        assert all(len(line.rstrip()) <= width for line in lines)
+    # A word longer than a line is broken after a `/`, with nothing added.
+    assert chart.lines_of(LONG_ADDRESS, 49) == [
+        "https://register.example/registers/invented/",
+        "a-long-path-for-the-example-incident-register",
+    ]
+    assert chart.lines_of("short", 49) == ["short"]
+
+
+def test_two_series_get_a_legend_that_wraps_in_a_small_image() -> None:
+    small = chart.svg(an_image(width=chart.SMALL, series=TWO_SERIES))
+    root = parsed(small)
+    # The legend's labels are in the size of the image's text. The count
+    # axis's label, which may hold the same words, is smaller.
+    legend = [
+        node
+        for node in root.iter()
+        if local(node) == "text"
+        and node.get("font-size") == str(chart.SMALL_SIZES.text)
+        and "".join(node.itertext()) in ("All incidents", "Incidents tagged AI agent")
+    ]
+    assert len(legend) == 2
+    # The second label does not fit beside the first, so it stands below it.
+    assert float(legend[1].get("y")) > float(legend[0].get("y"))
+    for node in legend:
+        label = "".join(node.itertext())
+        assert float(node.get("x")) + len(label) * 13 * chart.CHARACTER <= chart.SMALL - 14
 
 
 # What the build reads: the latest count file, the comparison's rows
