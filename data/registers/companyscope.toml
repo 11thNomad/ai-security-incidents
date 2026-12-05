@@ -1,5 +1,7 @@
 # A register the owner chose on 2026-11-23, under open question 17, for use as data.
 # An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# Readings rd4 to rd7 are of 2026-12-03, after the fetch of that day and before the update is published. An AI builder session (Claude) read the pages again and wrote them in step u1a.
+# Readings rd8 and rd9 are of 2026-12-04. An AI builder session (Claude) read the method page and the register's own page again in step T2, on the owner's decision of 2026-12-04, and rewrote `records`, the series `definition` and the `note` from them, in the study's own words. Until then `records` and the series `definition` gave the register's scope as the method page stated it before its revision of 30 November 2026.
 # Its series comes from the feed's field names, read in one request for the feed on 2026-11-23, with the owner's leave.
 # The feed holds its entries in a list named `entries`, inside a table. So this file names that key as `items_key`, a field added by the correction after step E4.
 # The owner approves this file. Until then it is a session's draft.
@@ -8,13 +10,14 @@ kind = "register"
 name = "AI Agent Incident Register"
 publisher = "CompanyScope"
 url = "https://companyscope.io/register"
-records = "AI agent incidents in which an agent caused or nearly caused real-world harm, each analysed legally in a numbered entry that rests on at least two independent public sources."
+records = "Reported incidents, demonstrated vulnerabilities and legal proceedings that involve AI agents, and proceedings on legal duties that bear on the use of AI, each analysed legally in a numbered entry that lists its sources, with the word agent taken broadly to include chatbots, assistants and research tools whose output people rely on."
 use = "data"
 licence = "CC BY 4.0"
 licence_url = "https://creativecommons.org/licenses/by/4.0/"
 open_licence = true
 terms_url = "none"
 credit = "Michael K. Onyekwere, AI Agent Incident Register. The feed is licensed CC BY 4.0."
+note = "On 30 November 2026 this register widened what its method page says it lists. The page now names legal proceedings and regulatory actions as entries, beside incidents and demonstrated vulnerabilities, and takes the word agent broadly, to include chatbots, assistants and research tools whose output people rely on."
 fetch_allowed = true
 data_urls = ["https://companyscope.io/api/register"]
 format = "json"
@@ -44,9 +47,57 @@ on = 2026-11-23
 how = "full_text"
 covered = "the whole legal code of CC BY 4.0, in English, on the Creative Commons site"
 
+[[readings]]
+key = "rd4"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole methodology page, as revised on 30 November 2026, whose licence passage puts the feed under CC BY 4.0 with attribution to the author and keeps the entry prose under the author's copyright; every link on the page, none of them to terms of use"
+
+[[readings]]
+key = "rd5"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole of the site's llms.txt file, which repeats the feed's licence and the attribution it asks for"
+
+[[readings]]
+key = "rd6"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole legal code of CC BY 4.0, in English, on the Creative Commons site"
+
+[[readings]]
+key = "rd7"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the main text of the register's own page, in full, and every link on it, to look for terms of use: it publishes none and links none, and the only policy page it links is a privacy notice"
+
+[[readings]]
+key = "rd8"
+of = "licence"
+by = "ai-builder-t2"
+on = 2026-12-04
+how = "full_text"
+covered = "the whole methodology page, as revised on 30 November 2026: its passages on what counts as an entry, on its classes, on its sources and on the changes to the page, from which this file's records, series definition and note were rewritten; its licence passage, which still puts the feed under CC BY 4.0 with attribution to the author and keeps the entry prose under the author's copyright; and every link on the page, none of them to terms of use"
+
+[[readings]]
+key = "rd9"
+of = "terms"
+by = "ai-builder-t2"
+on = 2026-12-04
+how = "full_text"
+covered = "the main text of the register's own page, in full, and every link on it: it describes the register as numbered and analysed legally, lists 25 entries each with its class, publishes no terms of use and links none, and the only policy page it links is a privacy notice"
+
 [[series]]
 key = "all"
 label = "All entries"
-definition = "Every entry the register lists, in each of its classes, dated by the date of the incident. An entry is an AI agent incident that caused or nearly caused real-world harm. Demonstrated vulnerabilities and near misses are entries too, labelled as demonstrations."
+definition = "Every entry the register lists, in each of its classes, dated by the date the feed gives as the entry's incident date. An entry may be a reported incident, a demonstrated vulnerability or near miss, or a legal proceeding or regulatory action on an agent's conduct or on legal duties that bear on the use of AI, and the register takes the word agent broadly, to include chatbots, assistants and research tools whose output people rely on."
 date_field = "incident_date"
 where = []

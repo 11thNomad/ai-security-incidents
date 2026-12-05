@@ -1,5 +1,6 @@
 # A register the owner chose on 2026-11-23, under open question 17, for use as data.
 # An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# Readings rd5 to rd9 are of 2026-12-03, after the fetch of that day and before the update is published. An AI builder session (Claude) read the pages again and wrote them in step u1a.
 # The owner approves this file. Until then it is a session's draft.
 key = "orca"
 kind = "register"
@@ -48,6 +49,46 @@ by = "ai-builder-e4"
 on = 2026-11-23
 how = "full_text"
 covered = "GitHub's Acceptable Use Policies in full, including section 4 on automated bulk activity and section 7 on information usage and scraping"
+
+[[readings]]
+key = "rd5"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole LICENSE file of the archive's repository, at HEAD: the licence it names, its two notices and its suggested attribution"
+
+[[readings]]
+key = "rd6"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole legal code of CC BY 4.0, in English, on the Creative Commons site"
+
+[[readings]]
+key = "rd7"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "GitHub's Terms of Service, effective 27 April 2026, in full: the terms of the host that serves the data"
+
+[[readings]]
+key = "rd8"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "GitHub's Acceptable Use Policies in full, including section 4 on automated bulk activity and section 7 on information usage and scraping"
+
+[[readings]]
+key = "rd9"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the main text of the archive's own page on GitHub, in full, to look for terms of its own: it publishes none, and its section on licence and disclaimer puts the archive under CC BY 4.0 with attribution required"
 
 [[series]]
 key = "incident"

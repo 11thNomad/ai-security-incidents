@@ -4,7 +4,7 @@ A study of AI's part in security incidents over time: charts of counts from publ
 
 This file is the source of truth for the project. Builder sessions read it before changing anything and add nothing it does not name. `CLAUDE.md` holds the rules for sessions and any amendments the owner has made to this spec.
 
-Status: drafted on 2026-11-14 by an AI builder session (Claude). The owner approved it the same day with four changes, which an AI builder session wrote in from the orchestrator session's account of them: the public history starts clean, a correction made before publication never repeats the old wording, the lawyer's view comes before the right-of-reply notices, and the format says how each source was read. Open questions 5 and 8 were decided at that review and question 9 was answered; each is marked in place. Of the other open questions, 17, 18, 19, 20 and 27 were decided on 2026-11-23, 2, 3, 4, 16 and 22 were decided on 2026-11-25 with a part of question 6, and 1, 7 and 21 were decided on 2026-11-28, as this status says below. The rest are still open. The section headed "Proposed, not approved: contributions" is a proposal, and the rest of this file does not depend on it.
+Status: drafted on 2026-11-14 by an AI builder session (Claude). The owner approved it the same day with four changes, which an AI builder session wrote in from the orchestrator session's account of them: the public history starts clean, a correction made before publication never repeats the old wording, the lawyer's view comes before the right-of-reply notices, and the format says how each source was read. Open questions 5 and 8 were decided at that review and question 9 was answered; each is marked in place. Of the other open questions, 17, 18, 19, 20 and 27 were decided on 2026-11-23, 2, 3, 4, 16 and 22 were decided on 2026-11-25 with a part of question 6, and 1, 7 and 21 were decided on 2026-11-28, as this status says below. The rest are still open. The section headed "Proposed, not approved: contributions" is a proposal, and the rest of this file does not depend on it. The section headed "The timeline" was drafted on 2026-12-04 as a proposal, and the owner approved it the same day, as the decisions of 2026-12-04 below say. Until then this sentence said that it is a proposal too, and that the rest of this file does not depend on it either. That sentence is a correction of 2026-12-04, for the timeline.
 
 Second revision, 2026-11-22. The owner changed the project's terms on 2026-11-22. The project is now a study of AI's part in security incidents over time, and the registry of fleet sightings is one part of it. An AI builder session (Claude) wrote this revision the same day from the orchestrator session's account of those terms. **The owner approved the second revision on 2026-11-22.** An AI builder session wrote the approval in from the orchestrator session's account of it. The approval settles no open question, chooses no register and publishes nothing. One correction was made after it, to the robots file that the fetch command reads. It is marked in place under "Fetching and counts".
 
@@ -41,6 +41,36 @@ Decisions of 2026-11-29, for the quiet launch. Asked "Before the first push, law
 
 Decisions of 2026-12-01, for the design step. The owner asked "this ui is very plain how cn we make it modern? did we use google web guidance?". The orchestrator session answered that that guidance was not used as a checklist. It listed six gaps: no meta description, a home title that repeats the name, no favicon, no social-preview tags, no dark mode, and small text inside chart images on phones. It sent a mockup of the style alone, and said that three things need changes to the build: the chart images, chart pictures in the cards, and a clearer home "every part" section. Asked "Start a design step for a modern look and Google's web guidance?", with the options "Start the design step" and "Not now", the owner answered "Start the design step" on 2026-12-01. The option, as offered, said that "a builder makes the modern look real and closes Google's gaps — the new style with dark mode; chart images that read well on phones; chart pictures in the cards; a description for every page, a fixed home title, a tab icon and preview-card tags; one PageSpeed Insights run on the live site, with its scores reported. The owner approves the look at the merge. Publishing it is one more push, on the owner's word." The six gaps are the orchestrator session's list. No page of that guidance was opened for this step. By the orchestrator session's account, it ran PageSpeed Insights on the live home page on 2026-12-01, and the run found that the separate style sheet held up the first drawing of the page. So the style now stands in the head of each page. The decisions change no rule and add no check. They change how the pages look, and not what they say, except for the new parts that the option names. Each change to this file is marked in place with the words "for the design step". The changes are: a paragraph under "The site" on the look, dark mode, the cards, the description, the preview tags and the tab icon; two lines of what every page carries; the four images of each chart, under "Charts and the page where the registers disagree"; how three site checks read the four images; open question 29, and the opening of "Open questions"; and the sentence on what is built, with the table of standing. The other changes are in `README.md`, and in the code and the tests. An AI builder session (Claude) wrote the decisions in from the orchestrator session's account of them. They reach the main branch only by a merge that the owner approves. They publish nothing. Pushing and publishing are the owner's acts.
 
+Decisions of 2026-12-03, for the first update. Asked "Download November's data and update the live charts?", the owner answered "Update the data" on 2026-12-03. A builder session then fetched each of the three registers used for data once, the same day. Its final message asked three questions, each with its recommendation, and the owner answered "yes to all" the same day. The three questions, as that message gave them, each with its recommendation:
+
+1. "Should the two tests and the README sentence be updated?" "I recommend a small step that rewrites them to say that lines 1 to 3 of the fetch log are step E5's, and that names this update's fetches. It should come before this branch merges, or with it."
+2. "Should the home page be on the list of pages a data update changes?" "I recommend yes. It shows the chart that was fetched last, so it will change at every update."
+3. "Should a reader re-read each register's terms before every update?" "I recommend that the owner decides this. Until then, the reading of 2026-11-23 stands."
+
+The orchestrator session reads the yes to the third question as: each data register's licence and terms are read again in full before every update. This spec writes that reading in as one new rule, in three places. The owner fixed no wording. The fetches of 2026-12-03 came before the owner's answer. So for that update the readings came after the fetch and before the publication. The three register files record them, by the reader `ai-builder-u1a`. The yes to the first question changed two tests and one sentence of `README.md`, and nothing in this file. By the orchestrator session's account, the second question is about its own briefs, and it needs no change in the repository. Each change to this file is marked in place with the words "correction of 2026-12-03". The changes are: the rule "Licence and terms first" under "Registers"; step 1 under "How counts move"; and the row of step E18 in the build order. The table of standing has one new row for the decisions. The other changes are in `data/record.toml`, in three files under `data/registers/`, in `README.md` and in the tests. An AI builder session (Claude) wrote the decisions in from the orchestrator session's account of them. They reach the main branch only by a merge that the owner approves. They publish nothing. Pushing and publishing are the owner's acts.
+
+Decisions of 2026-12-04, for the timeline. Asked "Approve the timeline design with the builder's recommendations?", with the buttons "Approve as recommended" and "Change some answers", the owner answered "Approve as recommended" on 2026-12-04, in the orchestrator session's conversation. The option, as offered, in the message that asked the question:
+
+1. "A builder writes your answers into the spec and changes the rules those answers touch. You approve the wording when it is merged."
+2. "In the same step, the builder rewrites our CompanyScope description. November's counts can then go live."
+3. "Seven more steps build the timeline. Each step takes a few hours to a day of builder time, and each waits for your approval. No real event goes public before your sign-off."
+
+The message showed five of the section's questions, TQ-1, TQ-2, TQ-3, TQ-5 and TQ-7, each with the recommendation of the AI builder session that drafted the section. It said: "The builder's report lists 6 smaller questions, all with recommendations", and it linked that report. So the approval covers all 11 recommendations of the report: the eight questions that the section numbers, and three that it did not. Those three were the report's questions 4, 7 and 8. This spec numbers them TQ-9, TQ-10 and TQ-11, here for the first time. The answers taken, each with its recommendation's words:
+
+- TQ-1. "Is the timeline adopted as the study's main page, so that the study curates a list of its own?" Recommended: "yes, as a list that prints no count of its own."
+- TQ-2. "Which kinds may go public before the lawyer's view?" Recommended: "guidance or policy alone, after the owner's sign-off and before the announcement. Every other kind waits for all three gates."
+- TQ-3. "May the fields that "Timeline point 4" lists be kept and republished, which changes open question 19?" Recommended: "yes, from registers whose licence is open, with credit and a note of the change."
+- TQ-4. "Which date orders the timeline?" Recommended: "the disclosure date, with the date it happened beside it where a source gives one."
+- TQ-5. "What becomes of the second register?" Recommended: "as "Timeline point 5" says: its file rewritten in its new words, its counts kept with a note, and link only for the timeline."
+- TQ-6. "Does the timeline list attacks directed by a person who uses AI as a tool?" Recommended: "yes, with the AI line, and the registry stays as it is."
+- TQ-7. "Must the owner's own reading back each event that names the maker of the study's AI system?" Recommended: "yes."
+- TQ-8. "Does the email carry events?" Recommended: "not until events are public."
+- TQ-9, the report's question 4. "Should guidance on post-quantum migration that does not mention AI be on the timeline?" Recommended: inclusion rule 2 stands as drafted. Guidance on post-quantum migration that does not mention AI is shown only where a later event's source names it.
+- TQ-10, the report's question 7. "May an event belong to more than one wave?" Recommended: yes. An event may belong to more than one wave, and `wave` becomes a list.
+- TQ-11, the report's question 8. "Does the `maker_named` line pass down a chain?" Recommended: the line passes only to an event that names the maker's event directly, not further down a chain.
+
+The words of TQ-1 to TQ-8 are the section's. The report gave its questions 4, 7 and 8 with real examples, which this spec does not name. So the words of TQ-9 to TQ-11 are the orchestrator session's account of those recommendations, without the examples. Each answer is written into the point of the section that it settles, and the section's list of questions is now the list of what was decided. The section is part of the approved spec. Until 2026-12-04 it was headed "Proposed, not approved: the timeline". The rules that "Timeline point 7" names were changed in their places. TQ-5 was carried out in the same step: an AI builder session read the second register's method page and its own page again on 2026-12-04, and rewrote that register's description in the study's own words. The decisions settle no other open question. TQ-6 does not decide open question 25, which asks whether an attack entry may cover an attack directed by a person. Nothing of the timeline is built yet: no event, no wave, no page of it and no check of it. Each change to this file is marked in place with the words "correction of 2026-12-04, for the timeline", or, inside the section, with the date and the question it settles. The changes are: the status paragraph's pointer to the section; the paragraph on the registers this file names; the sentence on what is built; "What the study publishes", with an eighth thing and a line on the chart parts; "What the study is and is not"; two lines of "Out of scope"; the home page's row under "The site"; the paragraph on the copy under "Fetching and counts"; publishing rule 9; a paragraph on events under "Before the chart parts are published"; open questions 5 and 19, and the opening of "Open questions"; and the section itself, its heading, its opening, the points its answers settle and its list of questions. The table of standing has one new row for the decisions. The other changes are in `CLAUDE.md`, under "Owner decisions", in `data/record.toml`, in one file under `data/registers/`, in one file under `data/comparisons/`, and in the tests. An AI builder session (Claude) wrote the decisions in, in step T2, from the orchestrator session's account of them. They reach the main branch only by a merge that the owner approves, and the owner approves their wording then. They publish nothing. Pushing and publishing are the owner's acts.
+
 | Part of this spec | Standing |
 | --- | --- |
 | The registry of fleet sightings and its adjacent records, the methods guide, the record format, the statuses, the readings, corrections and the change log, the public tree, publishing rules 1 to 8 with checks CK-01 to CK-38, the three gates before publication, and site checks S-01 to S-08 | Approved by the owner on 2026-11-14 |
@@ -56,12 +86,14 @@ Decisions of 2026-12-01, for the design step. The owner asked "this ui is very p
 | The decisions of 2026-11-28, for step E8, wherever they are, each marked in place, and the sentences brought up to date with them | Decided by the owner on 2026-11-28, and written in the same day by an AI builder session. Approved by the owner on 2026-11-29, with the merge of step E8 that brought them to the main branch. The owner's words, as the merge's message gives them, were "Merge and approve". This cell was brought up to date on 2026-11-29, for the quiet launch |
 | The decisions of 2026-11-29, for the quiet launch, wherever they are, each marked in place, and the sentences brought up to date with them | Decided by the owner on 2026-11-29, and written in the same day by an AI builder session. They reach the main branch only by a merge that the owner approves |
 | The decisions of 2026-12-01, for the design step, wherever they are, each marked in place, and the sentences brought up to date with them | Decided by the owner on 2026-12-01, and written in the same day by an AI builder session. They reach the main branch only by a merge that the owner approves |
+| The decisions of 2026-12-03, for the first update, wherever they are, each marked in place | Decided by the owner on 2026-12-03, and written in the same day by an AI builder session. They reach the main branch only by a merge that the owner approves |
+| The decisions of 2026-12-04, for the timeline, wherever they are, each marked in place, and the section "The timeline" | Decided by the owner on 2026-12-04, and written in the same day by an AI builder session. They reach the main branch only by a merge that the owner approves |
 
-Eight steps of the build order are done: E1, E2, E3, E4, E5, E6, E7 and E8. What is built is this file, the rules in `CLAUDE.md` and the tests of their structure; the validator's frame, with the `validate` and `planted` commands and the checks marked for those steps; the `fetch` command; what step E4 wrote: the record file, `data/record.toml`, and one file under `data/registers/` for each of the six registers the owner chose; what step E5 wrote when it fetched the three registers used for data, once each, on 2026-11-23: the fetch log, `data/fetches.toml`, and one count file under `data/counts/` for each of those three registers; what step E6 built and wrote: the chart writer, the `build` and `sitecheck` commands with the site checks marked for that step, `validate --release`, one chart file under `data/charts/` for each register used for data, and one comparison file under `data/comparisons/`; what step E7 built and wrote: the `email` command, the checks marked for that step with the part of CK-11 that the page texts need, the six fixed page texts under `pages/`, and changes to the notes of one chart file and of the comparison file; what step E8 built and wrote: the `export` command, the record file's `site_url` with its value in `data/record.toml`, and the workflow `.github/workflows/pages.yml`; and what the step before the quiet launch built: the line "Counted by month by this study from the register's data." after the register's credit on the pages, in each chart's image and in the email, and the scan of the public tree, in the tests, that lets one email address stand in the section `contact` of `pages/contribution-policy.toml` and nowhere else; and what the design step of 2026-12-01 built: the look with its dark scheme, the four images of each chart, the chart's small image in each card of the page of charts, the grid of the home page's parts, each page's description and preview-card tags, the home page's title, and the tab icon. Nothing else the spec describes is built yet. The first two of those sentences were brought up to date on 2026-11-23, after step E4. The second was brought up to date again on 2026-11-23, after the fetches of step E5. Both were brought up to date again on 2026-11-24, after step E6. Until then the first said that four steps were done, and the second did not name what step E6 built. Both were brought up to date again on 2026-11-26, after step E7. Until then the first said that six steps were done, and the second did not name what step E7 built. Both were brought up to date again on 2026-12-01, after step E8 and the step before the quiet launch. Until then the first said that seven steps were done, and the second did not name what those two steps built. The second was brought up to date again on 2026-12-01, for the design step. Until then it did not name what the design step built. The title of this file and the line under it are the project's name and one-line purpose as the project template holds them. The purpose line was changed on 2026-11-22 to describe the study, through the template's answers and not by hand. An AI builder session chose its wording, and the owner approved it with the second revision. The name was changed on 2026-11-28, for step E8, when the owner decided open question 1. An AI builder session changed the template's `project_name` answer and the titles of this file, `CLAUDE.md` and `README.md` by hand, and did not run the template. Until then this sentence said that the name is still the working name, chosen when the registry was the whole project, and that it changes with open question 1 in the same way as the purpose line.
+Eight steps of the build order are done: E1, E2, E3, E4, E5, E6, E7 and E8. What is built is this file, the rules in `CLAUDE.md` and the tests of their structure; the validator's frame, with the `validate` and `planted` commands and the checks marked for those steps; the `fetch` command; what step E4 wrote: the record file, `data/record.toml`, and one file under `data/registers/` for each of the six registers the owner chose; what step E5 wrote when it fetched the three registers used for data, once each, on 2026-11-23: the fetch log, `data/fetches.toml`, and one count file under `data/counts/` for each of those three registers; what step E6 built and wrote: the chart writer, the `build` and `sitecheck` commands with the site checks marked for that step, `validate --release`, one chart file under `data/charts/` for each register used for data, and one comparison file under `data/comparisons/`; what step E7 built and wrote: the `email` command, the checks marked for that step with the part of CK-11 that the page texts need, the six fixed page texts under `pages/`, and changes to the notes of one chart file and of the comparison file; what step E8 built and wrote: the `export` command, the record file's `site_url` with its value in `data/record.toml`, and the workflow `.github/workflows/pages.yml`; and what the step before the quiet launch built: the line "Counted by month by this study from the register's data." after the register's credit on the pages, in each chart's image and in the email, and the scan of the public tree, in the tests, that lets one email address stand in the section `contact` of `pages/contribution-policy.toml` and nowhere else; and what the design step of 2026-12-01 built: the look with its dark scheme, the four images of each chart, the chart's small image in each card of the page of charts, the grid of the home page's parts, each page's description and preview-card tags, the home page's title, and the tab icon; what the update of 2026-12-03 wrote: one more fetch of each register used for data, with its count file and its line in the fetch log, and the readings of the data registers' licences and terms of that day; and what step T2 wrote on 2026-12-04: the second register's `records`, series `definition` and `note`, rewritten in the study's own words from the readings of that day, and the comparison's note with them. Nothing else the spec describes is built yet. Nothing of the timeline is built: no event, no wave, no page of it and no check of it. The first two of those sentences were brought up to date on 2026-11-23, after step E4. The second was brought up to date again on 2026-11-23, after the fetches of step E5. Both were brought up to date again on 2026-11-24, after step E6. Until then the first said that four steps were done, and the second did not name what step E6 built. Both were brought up to date again on 2026-11-26, after step E7. Until then the first said that six steps were done, and the second did not name what step E7 built. Both were brought up to date again on 2026-12-01, after step E8 and the step before the quiet launch. Until then the first said that seven steps were done, and the second did not name what those two steps built. The second was brought up to date again on 2026-12-01, for the design step. Until then it did not name what the design step built. The second was brought up to date again on 2026-12-04, as a correction of 2026-12-04, for the timeline. Until then it did not name what the update of 2026-12-03 and step T2 wrote, or say that nothing of the timeline is built. The title of this file and the line under it are the project's name and one-line purpose as the project template holds them. The purpose line was changed on 2026-11-22 to describe the study, through the template's answers and not by hand. An AI builder session chose its wording, and the owner approved it with the second revision. The name was changed on 2026-11-28, for step E8, when the owner decided open question 1. An AI builder session changed the template's `project_name` answer and the titles of this file, `CLAUDE.md` and `README.md` by hand, and did not run the template. Until then this sentence said that the name is still the working name, chosen when the registry was the whole project, and that it changes with open question 1 in the same way as the purpose line.
 
 Words. In the sections approved on 2026-11-14 this file says "the record" for the whole project, because the registry was then the whole project. Read "the record" there as "the study". The **registry** is the part that holds fleet records and adjacent records. The file `data/record.toml` keeps its name.
 
-Three things hold for this file itself. It names no real company, group or person as taking part in any sighting or attack. It names real registers in one place only: the decision of open question 17, which names the six registers the owner chose on 2026-11-23. Until that decision this sentence said that the file names no real register. Every worked example in it is invented, is labelled as invented, and is set in 2031 so that nothing in it can be taken for a real event. Where it states a fact about something outside this project, it gives the page's address and the date an AI builder session opened that page. That session read the passages it relies on, not each page in full.
+Three things hold for this file itself. It names no real company, group or person as taking part in any sighting or attack. It names real registers in one place only: the decision of open question 17, which names the six registers the owner chose on 2026-11-23. Until that decision this sentence said that the file names no real register. Two quotations name the second of those registers by the name of its site as well: the option the owner was offered for the design step, in the section "The timeline", and the option the owner was offered on 2026-12-04, in the decisions of that date. Each is the option as offered. That sentence is a correction of 2026-12-04, for the timeline. Every worked example in it is invented, is labelled as invented, and is set in 2031 so that nothing in it can be taken for a real event. Where it states a fact about something outside this project, it gives the page's address and the date an AI builder session opened that page. That session read the passages it relies on, not each page in full.
 
 ## Purpose and scope
 
@@ -71,7 +103,7 @@ Three things hold for this file itself. It names no real company, group or perso
 
 The project is a study of AI's part in security incidents over time. It is aimed at two kinds of reader: people who defend systems, and students of security.
 
-It publishes seven things:
+It publishes eight things:
 
 1. **Charts.** Two-dimensional charts of counts over time. The counts come from public registers under open licences. Each register is named, linked and credited as its licence asks.
 2. **Attack entries.** One page for each claimed AI-agent attack the study examines: what the source claims, what its evidence shows, what was affected and the published fix, with a status.
@@ -80,12 +112,13 @@ It publishes seven things:
 5. **The methods guide,** labelled as untested.
 6. **A corrections page, a change log and the data as a download.**
 7. **An email every two weeks** with one chart.
+8. **The timeline.** A dated list of events, each with what its sources say about AI's part, in their words. The study curates it, and it prints no count of its own. Its section is "The timeline". The eighth thing, and the word "eight" before the list, are a correction of 2026-12-04, for the timeline. Until then the list had seven things. Nothing of the timeline is built yet.
 
 Three words are used the same way everywhere below:
 
 - A **register** is a public list that someone else keeps and publishes, from which the study takes counts.
 - A **count** is the number of items one register lists in one period. It is always that register's count. Counts from different registers are never added, averaged or merged.
-- The **chart parts** are the registers, the counts, the charts and the page where the registers disagree. They name no operator.
+- The **chart parts** are the registers, the counts, the charts and the page where the registers disagree. They name no operator. The events on the timeline are not chart parts. That sentence is a correction of 2026-12-04, for the timeline.
 
 ### The registry of fleet sightings
 
@@ -115,7 +148,7 @@ The study is not:
 - **An attribution.** The study makes no attribution of its own. It reports the attributions others have made, each with its basis and with its hedge kept. It does not call anything an attack, a breach or a crime in its own voice; such words appear only as a source's words, attributed to that source.
 - **Complete.** It holds the cases its compilers found and could source, and the counts of the registers it uses.
 - **A product.** It sells nothing and writes no private reports.
-- **A register of its own.** Every count it shows is some register's count, stated as that register's. It keeps no tally of its own.
+- **A register of its own.** Every count it shows is some register's count, stated as that register's. It keeps no tally of its own. Since 2026-12-04 it curates one list of its own, the timeline that the section "The timeline" describes. The timeline prints no count of its own either. Those two sentences are a correction of 2026-12-04, for the timeline.
 - **Three-dimensional.** Its charts are flat. A 3D view is not part of the study.
 
 ### Who it is for
@@ -129,13 +162,13 @@ It also serves the parties named in an entry, who can see exactly what is said a
 
 ### Out of scope
 
-- Attacks directed by a person who uses AI agents as tools. That is a different subject from agents acting unannounced. The record does not list such cases, and the about page says in one sentence that they are out of scope.
+- Attacks directed by a person who uses AI agents as tools. That is a different subject from agents acting unannounced. The record does not list such cases, and the about page says in one sentence that they are out of scope. Since 2026-12-04 the timeline lists such an attack where a source says AI was used, with the line on AI's part that "Timeline point 2" gives. The registry still does not list such cases. The about page's sentence stands as it is until the timeline is public. Those sentences are a correction of 2026-12-04, for the timeline.
 - Investigation of the record's own: no lures, decoys or honeypots, no scanning, no contact with any agent or its operator's systems.
 - Detection rules ready for use.
 - Alerts, feeds of live activity, or anything that claims to be current to the day.
 - Selling anything, and private reports for anyone.
 - A 3D view of anything. This is new on 2026-11-22, as are the two lines after it.
-- Counts of the study's own, and any total made by adding registers together.
+- Counts of the study's own, and any total made by adding registers together. The timeline is not such a count: it prints no count of its own. That sentence is a correction of 2026-12-04, for the timeline.
 - Copying a register that has no open licence, and using a register that has asked to be left out.
 
 ## What done looks like
@@ -212,7 +245,7 @@ No model takes part in a check, a hash, a status computation, the build or the s
 
 *New on 2026-11-22. Approved by the owner the same day.*
 
-1. The owner chooses a register. A reader reads its licence and its terms in full, and the register's file records what they say and the credit the licence asks for.
+1. The owner chooses a register. A reader reads its licence and its terms in full, and the register's file records what they say and the credit the licence asks for. Before each update, a reader reads them again in full, and the register's file records those readings too. That sentence is a correction of 2026-12-03, for the first update.
 2. The owner approves the register's file. A register is used for data only after that.
 3. The fetch command reads the register. It counts by the series in the register's file, and writes a dated count file and a line in the fetch log. The words "at most once a day" were taken out of this step on 2026-11-23, after step E5.
 4. The validator checks the register's file, the count file and the fetch log.
@@ -231,7 +264,7 @@ The pages:
 
 | Page | Address | What it holds |
 | --- | --- | --- |
-| Home | `/` | What the study is, in two or three sentences, the latest chart with its credit, and links to every part. New on 2026-11-22 |
+| Home | `/` | What the study is, in two or three sentences, the latest chart with its credit, and links to every part. New on 2026-11-22. From step T6 the home page becomes the front of the timeline, as "Timeline point 6" says. Until then it holds what this row says. Those two sentences are a correction of 2026-12-04, for the timeline |
 | Charts | `/charts/` | Every chart: its title, its register and the date of its data. New on 2026-11-22 |
 | Chart | `/charts/<key>/` | One chart as a still image, with its register's name, credit and link, the date of the data, the register's own definition of each series, and a table of the same numbers. New on 2026-11-22 |
 | Where the registers disagree | `/compare/` | Each comparison: the series side by side, each under its register's name, credit and data date, with each period in which the counts differ marked in words. New on 2026-11-22 |
@@ -1108,7 +1141,7 @@ One file per source register, `data/registers/<key>.toml`. Which registers are u
 
 Rules for registers:
 
-- **Licence and terms first.** A register is used for data only if its licence is open, its licence and its terms have each been read in full by a reader the record file lists, and what they say is written down in its file. Those readings come before the first fetch.
+- **Licence and terms first.** A register is used for data only if its licence is open, its licence and its terms have each been read in full by a reader the record file lists, and what they say is written down in its file. Those readings come before the first fetch. Before each update, a reader reads each data register's licence and terms again in full, and the register's file records the readings. For the update of 2026-12-03 those readings came after the fetch and before the publication, because the owner's answer came after the fetch. Those two sentences are a correction of 2026-12-03, for the first update.
 - **Linked, not copied.** A register with no open licence is `linked_only`. It is named and linked. It has no count file and no chart.
 - **No licence stated.** `licence` is `none stated` exactly when `licence_url` is `none`, and `open_licence` is then `false`. So a register that states no licence is never used for data. CK-39 refuses a file that breaks this. This rule is a proposal of the AI builder session that drafted the corrections of 2026-11-22, after step E2. It is the smallest rule that session found for a fault step E2 reported: `licence = "none stated"` beside `open_licence = true` passed every check. The owner kept this rule on 2026-11-23, when approving the corrections. An AI builder session wrote that in from the orchestrator session's account of it.
 - **Left out on request.** A register that asks to be left out becomes `left_out` that day. Its count files are removed from the working tree, no fetch of it follows, and the registers page says it is left out at its own request. The request itself is correspondence and stays out of the repository.
@@ -1196,7 +1229,7 @@ How a robots file that was read is understood was corrected on 2026-11-23, after
 
 Where and when the fetch runs was open question 20. The owner decided it on 2026-11-23: the fetch runs on the owner's own machine, started by the owner or by a builder session whose step says to, once before each two-weekly update. A builder session runs it only when its step says to.
 
-**The copy is not kept.** The command counts from the copy it fetched and then discards the copy. It keeps the copy's size and its SHA-256, so that anyone who fetches the same file can tell whether they hold the same bytes. Whether dated copies may be kept and republished was open question 19. The owner decided on 2026-11-23 that only counts are kept and republished.
+**The copy is not kept.** The command counts from the copy it fetched and then discards the copy. It keeps the copy's size and its SHA-256, so that anyone who fetches the same file can tell whether they hold the same bytes. Whether dated copies may be kept and republished was open question 19. The owner decided on 2026-11-23 that only counts are kept and republished. On 2026-12-04 the owner decided that, beside the counts, the fields of a register's records that "Timeline point 4" lists are kept and republished, from registers whose licence is open, with credit and a note of the change. The copy itself is still not kept. Step T5 builds that. Until then only counts are kept. Those sentences are a correction of 2026-12-04, for the timeline.
 
 **Count files.** `data/counts/<register>/<date>.toml`, one for each fetch, written by the command and never by hand. A second fetch of the same register on the same day writes `<date>-2.toml`, a third `<date>-3.toml`, and so on: the date, a hyphen, and the fetch's number on that day, from 2, with no leading zero. So no count file is written over, and the first fetch of a day keeps the name it always had. The two sentences before this one were added on 2026-11-23, after step E5. Until then step 2 refused a second fetch on one day, so no day had two count files.
 
@@ -1698,7 +1731,7 @@ The owner fixed eight publishing rules for the record. They are given here in su
 
 On 2026-11-22 the owner added six rules for the study, to stand beside the eight. They are given here in substance, and are new in this revision.
 
-9. **Charts name no operator.** A chart of counts names no operator.
+9. **Charts name no operator.** A chart of counts names no operator. An event on the timeline is not a chart. It names an operator only as rule 2 allows. Those two sentences are a correction of 2026-12-04, for the timeline.
 10. **Disagreement is shown.** Where two registers disagree, the page shows both and says so.
 11. **Registers are credited.** Every source register is credited by name with a link, under its own licence. A register with no open licence is linked and not copied.
 12. **Fetching is limited.** Each source's robots file and terms are followed. A register that asks to be left out is left out. Until 2026-11-23, after step E5, this rule also said that each source is fetched no more than once a day. The owner removed that limit.
@@ -1818,6 +1851,8 @@ A count taken from a register is not a record of the study's own. It is stated a
 
 **The quiet launch.** On 2026-11-29 the owner changed when the lawyer's view comes. For the chart parts, it comes before the site is announced, and not before they are published. For entries, it comes before anything is published, and the three gates under "Before publication" stand as they were. So the chart parts may go up on the site, unannounced, before the lawyer's view. What is put to the lawyer, and whether the sign-off and a notice to a register's publisher apply to the chart parts, are still open question 23. This spec does not say what "announced" means. Beside each chart and each table of counts on the pages, the register's credit stands with the line "Counted by month by this study from the register's data." Each chart's image carries the line as well, and so does the email. The tests hold the line in each of those places. No site check does. This paragraph was added on 2026-11-29, for the quiet launch.
 
+**Events on the timeline.** On 2026-12-04 the owner decided when the gates come for events, by kind. An event of the kind guidance or policy may go public after the owner's sign-off and before the lawyer's view. For such an event the lawyer's view comes before the site is announced, as for the chart parts. Every other kind waits for the owner's sign-off, the lawyer's view and the right-of-reply notice that the table of gates by kind under "Timeline point 7" gives it, in that order, before anything of it is published. An event is not a chart part, and this paragraph changes nothing for the chart parts or for entries. These gates take effect when step T8 builds them. Until then no event is published. This paragraph is a correction of 2026-12-04, for the timeline.
+
 ### What stays out of the repository
 
 This working repository and its history stay private, and the public repository starts from a reviewed state (see "Other fixed constraints"). The rules here hold all the same for every commit in both. These never enter any file, commit message or test:
@@ -1880,9 +1915,320 @@ What adoption would add, and only then:
 | P-02 | no-operator-on-one-report | mechanical | An attribution with `named = true` in an entry whose only readings are of submissions, or of submissions from one sender |
 | P-03 | redacted-before-published | review-only | That the owner has removed addresses, names and working detail, and that the raw submission is not in the repository |
 
+## The timeline
+
+**The owner approved this section on 2026-12-04.** Asked "Approve the timeline design with the builder's recommendations?", the owner answered "Approve as recommended". The decisions of 2026-12-04, at the top of this file, give the owner's words in full, with both buttons and the option as offered. The approval took every recommendation of this section, and three more of the design step's report, which this section numbers TQ-9 to TQ-11. Each answer is written into the point it settles, and the list at the end of this section says what was decided. The rules that "Timeline point 7" names were changed in their places, each marked as a correction of 2026-12-04, for the timeline. The owner approves the wording of this section when it is merged.
+
+An AI builder session (Claude) drafted this section on 2026-12-04, in the design step T1, from the orchestrator session's account of the owner's words. Another AI builder session (Claude) wrote the owner's decisions into it the same day, in step T2. Until then the section was headed "Proposed, not approved: the timeline". It said that the owner had not approved it, that no other section depended on it, and that it changed no approved rule. Nothing of the timeline is built yet. The steps under "Timeline point 9" build it, and each waits for the owner's approval. No event goes public before the owner's sign-off.
+
+The owner's words, written on 2026-12-04, as the orchestrator session gave them: "the more I look at it the more I'm convinced of presenting the information as a timeline since each event isn't necessarily a comparable category / what makes me say this is the recent request from state bodies to move to post quantum cryptography asap which is a side effect of AI / what is the best way to handle this? also were there any more events in november we didnt record? / I want to rethink how we present all this information, review our sources as well"
+
+The orchestrator session recommended a timeline as the main page, with the charts as a second view. Asked "Start a design step for a timeline?", with the options "Start the design step" and "Research more first", the owner answered "Start the design step" on 2026-12-04. The option, as the orchestrator session gave it: "a builder drafts a spec revision and a private mock-up of the timeline, using November's real events. It also proposes the place of each source, CompanyScope included. Nothing is published. The owner approves the design before anything is built."
+
+The option names one register's publisher. Apart from that quotation, this section names no register. It refers to the six registers by their order in the decision of open question 17: the first, second and third are used for data, and the fourth, fifth and sixth are linked only. It names no real company, group, person, product or event. Every example in it is invented, is labelled as invented, and is set in 2031. The mock-up that went with the proposal shows real events. It is private, it stays outside the repository, and it is never published.
+
+What was decided, in brief. The study leads with a **timeline**: a dated list of events. An **event** is one public act on one date: an incident, a weakness disclosed, a piece of research, a piece of guidance or policy, or a legal step. Each event says what its sources say about AI's part, in their words, and who says it. The charts of counts stay, as a second view. The reason is the owner's: the events are not one comparable category. A count of incidents cannot hold a call by public bodies to change their cryptography, and a timeline can.
+
+### Timeline point 1: what one event is
+
+One file for each event, `data/events/EV-nnnn.toml`. The ID has four digits. `EV-0000` to `EV-0009` are reserved for invented examples and tests, and real events take the numbers after them. Every other rule under "Entries and IDs" holds for it.
+
+| Field | Meaning |
+| --- | --- |
+| `id` | The event's ID |
+| `kind` | `incident`, `vulnerability`, `research`, `guidance` or `legal`. The page prints "Incident", "Vulnerability", "Research", "Guidance or policy" or "Legal" |
+| `title` | A short neutral name: the venue or the issuer, and what happened. It names no operator, no model and no model's maker |
+| `sentence` | One neutral sentence, written as a report of the sources, such as "The cyber centre says that...". It never says in the study's own voice that AI did, caused or enabled anything |
+| `date` | The date that places the event on the timeline |
+| `date_is` | `disclosed` (the day its first public source was published) or `happened` (the day it happened, as a source states it) |
+| `precision` | `day`, `month` or `year`. Where it is not `day`, `date` is the first day of the month or the year, and the page prints only the month or the year. No day is invented |
+| `date_text` | The sources' own words for the date, where they are less exact or differ. Optional |
+| `sources` | As for an entry, each with its readings or its `not_opened` value, and one more field, `role` |
+| `ai` | What each source says about AI. At least one item |
+| `ai_line` | The line the page prints about AI's part, computed from `ai`. It is stored so that the validator can compare it |
+| `responds_to` | Earlier events that a source of this event names. May be empty |
+| `same_as` | Other events that may be the same act, each with the reason in the sources' words. May be empty |
+| `wave` | The waves the event belongs to, as a list. An event may belong to more than one wave. Optional. A list since 2026-12-04 (TQ-10). Until then it named one wave |
+| `included_by` | The inclusion rules the event meets, by number. At least one |
+| `parties` | As for an entry: everyone the event names, other than purely as the publisher of a source |
+| `attributions` | As for an entry. The only place an operator, a model or a model's maker is named |
+| `publication` | As for an entry |
+
+The five kinds:
+
+| `kind` | What it covers |
+| --- | --- |
+| `incident` | Something a source says happened to a system, a service or data: a breach, an intrusion, a fraud, a supply-chain compromise |
+| `vulnerability` | A weakness in a product, disclosed by a source or listed as exploited |
+| `research` | A paper, a report or a demonstration of a capability, where no system outside the test was harmed |
+| `guidance` | Advice, a statement, a rule, a consultation or a proposed law, from a public body or a standards body |
+| `legal` | A charge, a lawsuit, a ruling or a settlement |
+
+A source's `role` says who is speaking:
+
+| `role` | What the source is | What the page prints |
+| --- | --- | --- |
+| `primary` | A first-hand account by a party to the event: the affected party, a finder who saw it in its own data, the vendor, the issuer of a statement, a court or a prosecutor, or the authors of a paper | "the primary source" |
+| `register` | A register's record of the event | "a register" |
+| `secondary` | An account of others' accounts: the press, a round-up, or another company's summary | "a secondary source" |
+
+The date. The timeline places each event at its disclosure date where a reader has read it. That is the day the public could know of it, and the day later responses start from. Where the only date known is a register's date for when it happened, the event takes that date with `date_is = "happened"`, and the page prints "happened" beside it. Each date on the page says which it is. The owner decided on 2026-12-04 that the disclosure date orders the timeline, with the date it happened beside it where a source gives one (TQ-4).
+
+One act, one event. The study keeps an event that several sources report as one event, by these rules:
+
+1. An event is one act: one breach, one disclosure of a weakness, one paper or set of papers published together, one statement, one charge.
+2. Every source that reports that act is a source of the one event, whatever its date. Each source keeps its own date, and the event's page lists them in date order. A later source adds a dated line under the event. It does not make a new event.
+3. Where the first report discloses both an attack and the weakness it used, that is one event, of the kind the first report gives it. A catalogue's later listing of the weakness, and the vendor's advisory, are sources of that event.
+4. Two reports are one act only where the sources say so: they name the same affected party or product, the same act and overlapping dates, or one names the other, or both give the same public identifier. Where the study cannot tell, the two stay apart. Each then carries a `same_as` item in the sources' own hedged words.
+5. A different kind of act about an earlier act is its own event: an advisory, a charge or a paper. It links to the earlier one only as "Timeline point 3" says.
+
+An invented case of one event with several sources. On Monday 10 March 2031 the Example Cloud threat team reports that an attacker's AI agents found a new weakness in the Example Imaging Server and used it on one university's server. On Thursday 13 March 2031 a public catalogue of exploited weaknesses lists the same weakness, by the same identifier. On Monday 17 March 2031 the product's maintainers publish an advisory. The timeline shows one event of kind `incident`, disclosed on 10 March 2031, with three sources in date order. It shows no second or third event.
+
+A wave. A **wave** is a set of events whose own sources each name the same campaign, the same tool or the same actor, by the same name. Each member is its own event, because each has its own affected party or its own first report. The study never makes a wave from its own judgement that events look alike. One file for each wave, `data/waves/W-nnn.toml`, with `id`, `kind = "wave"`, `title`, `sentence` and `named_as`, the name that each member's sources give. `W-000` is reserved. An event may belong to more than one wave: one for each name that its own sources give and that a wave is named for. The owner decided so on 2026-12-04 (TQ-10). The timeline shows each member at its own date, with the title of each of its waves beside it as a tag that links to that wave's page. The wave's page lists every member in date order. No page prints how many members a wave has.
+
+An invented wave. In March 2031 four security companies each publish a report on an intrusion. Each report names the same open-source attack console, the Example Console. The four intrusions are four events in one wave, "Intrusions that their reports tie to the Example Console". A fifth report that names no tool is not in the wave, however alike it looks.
+
+### Timeline point 2: AI's part, never in the study's own voice
+
+The study's rule stands. It makes no attribution and no causal claim of its own. So each event carries what its sources say about AI, attributed and quoted, and says who says it.
+
+`ai` items: `source` (the key of a source of this event), `says`, `quote` (the source's own words, at most one short phrase of no more than 15 words), `hedged` (`true` when those words carry a hedge, such as "likely" or "appears to") and `rests_on`. A source nobody has read has no `ai` item.
+
+| `says` | Meaning |
+| --- | --- |
+| `used` | The source says AI was used in the act: in an attack, a fraud, a piece of research or a defence |
+| `affected` | The source says an AI system was affected: a model, an agent or a product built on one |
+| `reason` | The source names AI as a reason for the act: for a statement, a rule or a decision |
+| `not_mentioned` | The source does not mention AI. It has no quote |
+
+The line each event's page prints, `ai_line`, follows from the items with no judgement:
+
+1. Where a `primary` source says `used`, `affected` or `reason`, the line is "The source says AI was used.", "The source says an AI system was affected." or "The source names AI as a reason.", one for each that applies, in that order. Where that source's words carry a hedge, the line says "with a hedge", as in "The source says, with a hedge, that AI was used."
+2. Otherwise, where a `register` or a `secondary` source says any of the three, the line is "Others link it to AI."
+3. Otherwise the line is "The source does not mention AI."
+
+Under the line, the page lists each item: who says it, in the words of the table of roles, the publisher, the quote, and how the source was read. So a reader sees "Others link it to AI" above "The primary source does not mention AI" where that is the case. A register's own field about AI, such as a field that rates AI's involvement, is quoted as the register's words, by its field name and value.
+
+### Timeline point 3: links between events
+
+A later event links to an earlier one only where a source of the later event names the earlier one: its issuer, its title, its identifier or the act it reported. The study never links two events because their dates are close or their subjects alike.
+
+`responds_to` items: `event` (the earlier event's ID), `source` (the key of this event's source that names it), `quote` (the words that name it, no more than 15 words) and `rests_on`. The earlier event must not be dated after the later one. Two events of one day may link, where a source of one names the other. The later event's page shows "Responds to" with the earlier event and the quote. The earlier event's page shows "Named by later events", computed from the later events' files.
+
+An invented chain, set in 2031. The table gives what each event's page would show.
+
+| ID | Date | Kind | Title | AI's part | Responds to |
+| --- | --- | --- | --- | --- | --- |
+| EV-0001 | 2031-01-15, disclosed | Guidance or policy | The Example Standards Office sets its final timeline for quantum-resistant cryptography | The source does not mention AI. | None |
+| EV-0002 | 2031-03-03, disclosed | Research | A model maker publishes papers on what its AI system found about a widely used cipher | The source says AI was used. | None |
+| EV-0003 | 2031-03-04, disclosed | Guidance or policy | The Example Cyber Centre says its advice on cryptography is unchanged | The source names AI as a reason. | EV-0002: the statement names "the papers published yesterday" |
+| EV-0004 | 2031-03-05, disclosed | Guidance or policy | Three Example agencies ask for a faster move to quantum-resistant cryptography | The source names AI as a reason. | EV-0001: the statement names "the timeline the Standards Office set in January" |
+| EV-0005 | 2031-03-06, disclosed | Guidance or policy | The Example Signals Directorate asks operators to start the move now | The source names AI as a reason. | EV-0004: the blog names "the joint statement of 5 March" |
+| EV-0006 | 2031-03-06, disclosed | Guidance or policy | The Example Federal Office asks for a quick move | The source names AI as a reason. | None |
+
+What the chain shows. EV-0004 names AI as a reason but does not name the papers, so it does not link to EV-0002, although it came two days later. EV-0006 names no earlier event, so it stands alone in the same week. EV-0001 does not mention AI. It is on the timeline only because a later event names it, under inclusion rule 2. EV-0002's publisher makes the AI system that compiles the study, so its page carries the disclosure that "Timeline point 8" describes, and so does EV-0003, which responds to it.
+
+EV-0004 as a file:
+
+```toml
+# Invented example. Every body, page, date and event here is made up.
+id = "EV-0004"
+kind = "guidance"
+title = "Three Example agencies ask for a faster move to quantum-resistant cryptography"
+sentence = "Three Example agencies say in a joint statement that operators should move to quantum-resistant cryptography quickly, and they name advances in AI among their reasons."
+date = 2031-03-05
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source names AI as a reason."
+included_by = [2, 3, 4]
+same_as = []
+parties = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example Cyber Agency"
+title = "Joint statement on quantum-resistant cryptography"
+url = "https://agency.example/statements/quantum-resistant"
+published = 2031-03-05
+kind = "government_statement"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-03-06
+how = "full_text"
+covered = "the whole statement"
+
+[[ai]]
+source = "s1"
+says = "reason"
+quote = "advances in AI make this move more urgent"
+hedged = false
+rests_on = ["rd1"]
+
+[[responds_to]]
+event = "EV-0001"
+source = "s1"
+quote = "the timeline the Standards Office set in January"
+rests_on = ["rd1"]
+
+[publication]
+state = "draft"
+last_checked = 2031-03-06
+last_checked_by = "ai-compiler"
+replies = []
+```
+
+The issuers are the publishers of the event's source, and the event names no other party. So `parties` and `replies` are empty.
+
+### Timeline point 4: where events come from
+
+| Kind | Where events come from | Licence | How the study uses it |
+| --- | --- | --- | --- |
+| Incident | The first register, records of its kinds incident and report. Then the primary source each record cites | The first register: CC BY 4.0, by its file. Each primary source: its own terms | Copies only the fields listed below, with the credit and a note of the change. Writes its own title and sentence. Links each source |
+| Vulnerability | The first register, records of its kind vulnerability. The third register, for products on a fixed list of AI products. The vendor's own advisory | The first: CC BY 4.0. The third: CC0 1.0, by its file. The advisory: its own terms | Copies the listed fields of both registers. Links the advisory. Writes its own title and sentence |
+| Research | The first register, records of its kind research. The authors' own publication | The first: CC BY 4.0. The publication: its own terms | Links the publication and quotes one short phrase. Writes its own entry |
+| Guidance or policy | The first register, records of its kind policy. The public body's own page | Each body's own terms, which differ from body to body | Links the page and quotes one short phrase. Copies nothing more. Writes its own entry |
+| Legal | The court's or the prosecutor's own page | Its own terms | Links the page. Names no person who is not a published author, as publishing rule 3 asks. Writes its own entry |
+
+From a register's record the study copies only these fields: its identifier, its dates and their precision, its kind, the addresses of the sources it cites, and the value of its field about AI. It never copies a register's titles or summaries. They name actors and victims, and they can hold working detail. A register is used for the timeline only if its licence is open, as for counts. The owner decided on 2026-12-04 that these fields are kept and republished, with credit and a note of the change (TQ-3). The fetch keeps them from step T5.
+
+What the study curates itself. It writes every event's title, sentence and AI line. It chooses every event of the kinds research, guidance and legal, and every event of the other kinds that no register lists. It chooses by inclusion rules written down, and approved by the owner, before any event is chosen. They are kept as a fixed page text, so that readers can see them. As approved on 2026-12-04, they are below. Step T4 writes them as that text, and the owner approves it before any event is chosen:
+
+1. **Period.** The event's date falls in the period that the update covers.
+2. **AI's part in a source.** A source says, in its own words, that AI was used in it, that an AI system was affected, or that AI is a reason for it. Or a later event that meets this rule names it, under "Timeline point 3". The owner decided on 2026-12-04 that this rule stands as drafted (TQ-9). So guidance on post-quantum migration that does not mention AI is shown only where a later event's source names it.
+3. **Security.** It is about the security of a system, a service or data: an attack, a weakness, a fraud, a defence, or a rule or advice on security.
+4. **A public source.** It has at least one source with a public address that a reader has opened.
+5. **Every register record.** Every record of the first register in the period, of the kinds it lists, is an event, unless it fails rule 3. The study does not pick among a register's records.
+6. **A fixed list of pages.** Events that no register lists are found on a fixed list of publishers' pages: public bodies, courts and prosecutors, and the advisories of a fixed list of AI products. The list is written before each update, and a reader reads every page on it at that update. No event comes from a search engine's results alone.
+7. **No working detail.** An event that cannot be described without working detail is described by its kind and its affected party only.
+
+### Timeline point 5: the place of each source
+
+| Source | Place | Reason |
+| --- | --- | --- |
+| The first register | Keep for counts. Use for the timeline, as its base for incidents, vulnerabilities, research and policy | Its licence is CC BY 4.0, it dates each record with a precision, and it has the kinds the timeline needs. Its titles and summaries name actors and victims, so they are not copied |
+| The second register | Keep for counts, with its file rewritten in its new words and a note. Link only, for the timeline | Its file's reading `rd4` of 2026-12-03 is of its method page "as revised on 30 November 2026". By the account of the builder session that made that reading, the revised page also counts legal proceedings and uses the word "agent" broadly. Its file's `records` and its series `definition` said otherwise. On 2026-12-04, in step T2, they were rewritten in the study's own words from what the register's pages now say, by the readings `rd8` and `rd9` of that day, of its method page and of its own page. That sentence was changed on 2026-12-04. Until then it said that those two fields are now wrong. Its entries' prose is under its author's copyright, by its file |
+| The third register | Keep for counts, as the backdrop. Use for the timeline, for products on a fixed list of AI products | Its licence is CC0 1.0, and it dates each listing to the day. It is not about AI, so only the listings of products on the fixed list become events or sources |
+| The fourth register | Link only | By its file, its licence is a share-alike licence, and it lists AI incidents of every kind, not security incidents alone |
+| The fifth register | Link only | By its file, it states no licence, so nothing may be copied from it |
+| The sixth register | Link only | By its file, it states no licence, and it lists what it detects in news reports |
+| Candidate: a catalogue of attack techniques against AI systems, with case studies | Link only, as a secondary source of research events | By an AI research agent's account of 2026-12-04, its licence statements conflict. Nothing is copied until a reader settles which licence governs |
+| Candidate: public records of vulnerabilities, of the weakness class for prompt injection | Link only, as sources of vulnerability events | Its terms have not been read. It could become a register later |
+| Candidate: a public database of security advisories for software packages, for a fixed list of AI packages | Use for the timeline, once its licence and terms are read in full and written down | By that account, it is under CC BY 4.0, and it dates each advisory |
+| Candidate: an open security project's quarterly round-ups on generative AI | Link only, as a secondary source | By that account, its licence asks that copies be shared alike, and it is published as pages, not data |
+| Candidate: a tracker of laws on AI | Drop | By that account, its licence forbids commercial use, and laws are not security events |
+| Candidate: a database of vulnerabilities in AI systems | Drop | By that account, it has not been updated since March 2026 |
+| Candidate: public bodies' own guidance pages | Use for the timeline, as the primary sources of guidance and policy | They are the issuers' own words. Each is linked and quoted in one short phrase, and nothing more is copied |
+
+Every fact about a candidate is that research agent's account. Nobody has read a candidate's pages for the proposal, and the orchestrator session did not check that account. Before any candidate is used, a reader reads its licence and its terms in full, as "Registers" asks.
+
+The owner decided the second register's place on 2026-12-04, as proposed (TQ-5): a reader reads its method page again in full, and its file's `records` and series `definition` are rewritten in the register's new words. Its chart gets a note that the register widened what it lists on 30 November 2026. Step T2 did this on 2026-12-04. The note is the register's own `note`, which every page that names the register shows beside its name, its chart's page among them. The method page does not say that the register's list widened. It says that its sections on scope were revised on 30 November 2026. So the note says that the register widened what its method page says it lists. Whether its counts still sit fairly beside the first register's on the page where the registers disagree is the owner's read, under CK-54.
+
+### Timeline point 6: what happens to what exists
+
+- **The charts** stay, as the second view, named "Counts". Every rule for them stands.
+- **The page where the registers disagree** stays, under "Counts", with the second register's note.
+- **The email** stays as it is: one chart, and nothing else. The owner decided on 2026-12-04 that it carries no event until events are public (TQ-8). For it to carry events then, the rule that the email "holds nothing else" would change, and that change is the owner's decision.
+- **The updates.** Once events are public, each update also adds the events of its period. The updates page lists each update's date and the events it added.
+- **The home page** becomes the front of the timeline, from step T6. It shows the study's two or three sentences, the events of the latest two weeks, each with its date, its kind in words, its title and its AI line, and a link to the whole timeline. Below them it shows the latest chart, small, with its credit, under the heading "Counts", and then every part.
+
+The new pages are `/timeline/`, every event by month, newest first; `/events/<id>/`, one page for each event; and `/waves/<id>/`, one page for each wave. Each kind is shown by its word as well as a colour. No page prints a count of events of the study's own: not by kind, by month, by wave or by party. Each change of this point takes effect at the step under "Timeline point 9" that builds it. Until then the site and the email stay as they are.
+
+### Timeline point 7: the rules this touches
+
+The owner's approval of 2026-12-04 changed these approved rules. Each was changed in its place, and marked there as a correction of 2026-12-04, for the timeline. The second column gives each rule's words before that day.
+
+| Where | Words before 2026-12-04 | What the timeline changed |
+| --- | --- | --- |
+| "What the study is and is not" | "**A register of its own.** Every count it shows is some register's count, stated as that register's. It keeps no tally of its own." | The timeline is a list that the study curates. It still shows no count of its own |
+| "Out of scope" | "Counts of the study's own, and any total made by adding registers together." | Nothing. The timeline prints no count of its own, and a sentence there now says so |
+| "Out of scope", and open question 5 | "Attacks directed by a person who uses AI agents as tools. That is a different subject from agents acting unannounced. The record does not list such cases, and the about page says in one sentence that they are out of scope." | The timeline lists such an attack, where a source says AI was used. The registry does not change (TQ-6) |
+| Open question 19, and "Fetching and counts" | "Decided 2026-11-23: only counts." and "The owner decided on 2026-11-23 that only counts are kept and republished." | The fields listed under "Timeline point 4" are kept and republished, from registers whose licence is open, with credit and a note of the change (TQ-3). Step T5 builds that |
+| "What the study publishes" | "It publishes seven things" | An eighth: the timeline |
+| The chart parts, and publishing rule 9 | "The **chart parts** are the registers, the counts, the charts and the page where the registers disagree. They name no operator." and "**Charts name no operator.** A chart of counts names no operator." | Nothing for the chart parts. Events are not chart parts. They name affected parties, vendors and issuers, as entries do, and an operator only under publishing rule 2. A sentence in each place now says so |
+| The owner's rule of 2026-11-29 on the lawyer's view, in `CLAUDE.md` and under "Before the chart parts are published" | "For the chart parts, the lawyer's view comes before the site is announced. For entries, it comes before anything is published" | A rule for events, by kind, as below (TQ-2) |
+| "The site", the home page's row | "What the study is, in two or three sentences, the latest chart with its credit, and links to every part." | The home page becomes the front of the timeline, from step T6 |
+
+The gates, by kind. Each event names parties, so each is entry-like. As the owner decided on 2026-12-04 (TQ-2):
+
+| Kind | The owner's sign-off | The lawyer's view | Right-of-reply notice |
+| --- | --- | --- | --- |
+| Incident | Yes | Before anything is published | To each party the event names |
+| Legal | Yes | Before anything is published | To each party the event names. No person is named who is not a published author |
+| Vulnerability | Yes | Before anything is published | To the vendor, unless the vendor's own advisory is the primary source |
+| Research | Yes | Before anything is published | None, where the event says only what the authors' own paper says |
+| Guidance or policy | Yes | Before the site is announced, as for the chart parts. The event may go public before it, after the owner's sign-off | None. The event says only what the issuer says in its own words |
+
+The owner decided on 2026-12-04 that guidance or policy alone may go public before the lawyer's view and before the announcement, after the owner's sign-off (TQ-2). Such an event names only public bodies, in their own words, on their own pages. Every other kind waits for the owner's sign-off, the lawyer's view and the right-of-reply notice that the table gives it, in that order, before anything of it is published. The paragraph "Events on the timeline", under "Before the chart parts are published", and the owner's decisions in `CLAUDE.md` give the same rule. These gates take effect when step T8 builds them. Until then no event is published.
+
+### Timeline point 8: the study's own AI
+
+The study is compiled with an AI system, and the record file names the system and the company that makes it. That company may publish an event's source, be a party to an event, or be named in an attribution. When it does, the event's page carries the `maker_named` line from `pages/notices.toml` at its top, before the sentence, and not only at its foot. The event's row on the timeline carries a short mark that links to the about page. An event that responds to such an event carries the line too, because the chain starts with that company's work. The line passes only to an event that names the maker's event directly, in its `responds_to`, and not further down a chain. The owner decided so on 2026-12-04 (TQ-11).
+
+`CLAUDE.md`'s rule 11 holds as it stands. The company is named in an event only as the publisher of a source, or under `attributions` with its basis. The title and the sentence do not name it. The about page names the system and the company, as CK-21 asks.
+
+The study's AI system drafts the events, and its maker is a party to some of them. So the owner decided on 2026-12-04 that the owner, and not an AI reader, reads the primary source of each such event before signing it off (TQ-7).
+
+### Timeline point 9: the build order
+
+The owner approved this section on 2026-12-04, so the timeline is built in these steps. Each is small enough for one builder session, and each waits for the owner's approval. Step T2 wrote the owner's decisions in on 2026-12-04. It built nothing that a reader sees, except the second register's words. The other steps are not done yet.
+
+| Step | What is built | Done when | Gates |
+| --- | --- | --- | --- |
+| T2 | The spec revision: the owner's answers to the questions below written in, this section made part of the approved spec, and each rule that "Timeline point 7" names changed in its place | `python -m pytest` exits 0 | `SPEC.md` and `CLAUDE.md`. The owner's decisions and the merge |
+| T3 | The event and wave formats in the validator, with the mechanical checks below, invented events in `tests/fixtures/good/`, and a planted bad example for each check. No real event | `planted` exits 0 for each new check, and `validate` exits 0 | None |
+| T4 | The inclusion rules and the list of publishers' pages, as a fixed page text | `validate pages` exits 0 | `pages/`. The owner approves the rules before any event is chosen |
+| T5 | The fetch keeps a register's copyable fields, in a file of its own beside each count file. Tested against local files only | `python -m pytest` exits 0 with the network blocked | `data/`. The owner decided open question 19 for this on 2026-12-04 (TQ-3) |
+| T6 | The timeline pages, the new home page and the "Counts" view, with the site checks below and a planted bad page for each. Local only | `build --preview`, `build --check` and `sitecheck` exit 0 on the good fixture | None |
+| T7 | The first real events, of the period the owner chooses, as `draft` events, with their primary sources read | `validate data` exits 0 | `data/`. Leave to open the sources |
+| T8 | The gates for events, by kind, as the owner decided on 2026-12-04 (TQ-2) | `validate` exits 0 with each changed event in the change log | `data/`. The sign-off, the lawyer's view and the notices |
+| T9 | Going public with the timeline, by the owner's hand | `export`, `validate --release`, a release build and `sitecheck` exit 0 on the exported tree | Setting events to `publishable`, and publishing |
+
+### What the timeline adds, as its steps build it
+
+- The folders `data/events/` and `data/waves/`, the ID series `EV-nnnn` and `W-nnn`, and the fields above.
+- The words the page prints for each kind, each role and each AI line, as lines in a fixed page text.
+- The pages `/timeline/`, `/events/<id>/` and `/waves/<id>/`, and the new home page.
+- A fixed page text for the inclusion rules and the list of publishers' pages.
+- These checks, each with a planted bad example or a planted bad page where it is mechanical:
+
+| Check | Name | Kind | What it refuses, or what the owner confirms |
+| --- | --- | --- | --- |
+| TL-01 | event-format | mechanical | An event without its ID, kind, title, sentence, date, `date_is`, precision, a source, an `ai` item or `included_by`; a value outside its list; a date in the future; a `date` that is not the first day of its month or year where the precision is `month` or `year` |
+| TL-02 | ai-part-quoted | mechanical | An `ai` item whose source is not in its event, or that nobody has read; an item other than `not_mentioned` without a quote; a quote of more than 15 words |
+| TL-03 | ai-line-computed | mechanical | A stored `ai_line` that is not the one the rule under "Timeline point 2" gives |
+| TL-04 | no-own-voice | review-only | That the title and the sentence report the sources, and never say in the study's own voice that AI did, caused or enabled anything; that each quote is the source's own words with its hedge |
+| TL-05 | link-named | mechanical | A `responds_to` item without a source of its event, a quote or a reading; one that points to an event dated later, to itself, or to no event; a wave in its `wave` list that does not exist. The words "in its `wave` list" are of 2026-12-04 (TQ-10) |
+| TL-06 | one-act-one-event | review-only | That no two events describe one act, that each wave's members are named alike by their own sources, and that each `same_as` keeps the sources' hedge |
+| TL-07 | included-by-rule | review-only | That each event meets the rules it names, and that the rules were approved before the events were chosen |
+| TL-08 | register-fields-only | mechanical | A source of role `register` from a register whose `use` is not `data`, or whose licence is not open; a copied field that "Timeline point 4" does not list |
+| TL-09 | maker-disclosed | mechanical | An event that names the company or the system that the record file names, as a party, a source's publisher or in an attribution, or that names such an event in its `responds_to`, without the `maker_named` line. Since 2026-12-04 (TQ-11) it asks nothing of an event further down a chain |
+| TL-10 | no-count-of-our-own | review-only | That no page prints a count, a total or a ranking of events, by kind, month, wave or party |
+| TL-11 | timeline-row-complete | mechanical, a site check | A row on the timeline without its date, the words that say which date it is, its kind in words, its title or its AI line |
+| TL-12 | kind-in-words | mechanical, a site check | A kind shown by colour alone, without its word |
+
+### What the owner decided on 2026-12-04
+
+Each question had a recommendation, an AI builder session's, with its reason. The owner took every recommendation on 2026-12-04, in the words "Approve as recommended". Each recommendation is kept as it stood, and the decision is added after it. TQ-1 to TQ-8 are ordered with the most important first. TQ-9 to TQ-11 were questions 4, 7 and 8 of the design step's report. This spec numbers them here for the first time. Until 2026-12-04 this list was headed "Questions this section leaves to the owner", and it held TQ-1 to TQ-8.
+
+- **TQ-1. Is the timeline adopted as the study's main page, so that the study curates a list of its own?** Recommended: yes, as a list that prints no count of its own. Reason: it is the owner's reading of the events, and it keeps the rule against tallies. Decided 2026-12-04: as recommended.
+- **TQ-2. Which kinds may go public before the lawyer's view?** Recommended: guidance or policy alone, after the owner's sign-off and before the announcement. Every other kind waits for all three gates. Reason: those events name only public bodies, in their own words. Decided 2026-12-04: as recommended.
+- **TQ-3. May the fields that "Timeline point 4" lists be kept and republished, which changes open question 19?** Recommended: yes, from registers whose licence is open, with credit and a note of the change. Reason: a timeline needs each record's date and sources, and a count does not hold them. Decided 2026-12-04: as recommended.
+- **TQ-4. Which date orders the timeline?** Recommended: the disclosure date, with the date it happened beside it where a source gives one. Reason: the disclosure date can be checked, and later responses start from it. Decided 2026-12-04: as recommended.
+- **TQ-5. What becomes of the second register?** Recommended: as "Timeline point 5" says: its file rewritten in its new words, its counts kept with a note, and link only for the timeline. Reason: its file's words are wrong now, and its entries' prose is not under an open licence. Decided 2026-12-04: as recommended. Step T2 rewrote the second register's file the same day.
+- **TQ-6. Does the timeline list attacks directed by a person who uses AI as a tool?** Recommended: yes, with the AI line, and the registry stays as it is. Reason: the study is about AI's part in incidents, and the line says how far a source takes that part. Decided 2026-12-04: as recommended.
+- **TQ-7. Must the owner's own reading back each event that names the maker of the study's AI system?** Recommended: yes. Reason: the AI system that drafts the events is made by a party to them. Decided 2026-12-04: as recommended.
+- **TQ-8. Does the email carry events?** Recommended: not until events are public. Reason: the email's rule says it holds one chart and nothing else. Decided 2026-12-04: as recommended.
+- **TQ-9. Should guidance on post-quantum migration that does not mention AI be on the timeline?** Recommended: inclusion rule 2 stands as drafted, and such guidance is shown only where a later event's source names it. Reason: rule 2 as drafted leaves such guidance out, unless a later event's source names it. Decided 2026-12-04: as recommended.
+- **TQ-10. May an event belong to more than one wave?** Recommended: yes, and `wave` becomes a list. Reason: some sources each name several tools. Decided 2026-12-04: as recommended.
+- **TQ-11. Does the `maker_named` line pass down a chain?** Recommended: only to an event that names the maker's event directly, not further down a chain. Reason: the design step's report gave none, beyond saying that its private mock-up does the same. Decided 2026-12-04: as recommended.
+
 ## Open questions
 
-Each open question gives a recommendation and its reason, says who decides, and names the build step it blocks. The recommendations are an AI builder session's. A builder session that reaches an open question stops and asks. Questions 5 and 8 were decided and question 9 was answered on 2026-11-14. Questions 17, 18, 19, 20 and 27 were decided on 2026-11-23. Questions 2, 3, 4, 16 and 22 were decided on 2026-11-25, and question 6 in part. For those six, the recommendation is kept as it stood, and the decision is added below it. Questions 1, 7 and 21 were decided on 2026-11-28, and questions 13 and 23 were not. For those five, the recommendation is kept as it stood, and the decision, or the words that it is not decided, are added below it. Since then question 23 names no build step that it blocks. The owner will revisit it "before official GA", and this spec does not say which step that is. On 2026-11-29, for the quiet launch, question 23 changed and was still not decided: for the chart parts, the lawyer's view comes before the site is announced. Question 29 was added on 2026-12-01, for the design step. Each is marked in place, and the numbers do not change, because other sections refer to them.
+Each open question gives a recommendation and its reason, says who decides, and names the build step it blocks. The recommendations are an AI builder session's. A builder session that reaches an open question stops and asks. Questions 5 and 8 were decided and question 9 was answered on 2026-11-14. Questions 17, 18, 19, 20 and 27 were decided on 2026-11-23. Questions 2, 3, 4, 16 and 22 were decided on 2026-11-25, and question 6 in part. For those six, the recommendation is kept as it stood, and the decision is added below it. Questions 1, 7 and 21 were decided on 2026-11-28, and questions 13 and 23 were not. For those five, the recommendation is kept as it stood, and the decision, or the words that it is not decided, are added below it. Since then question 23 names no build step that it blocks. The owner will revisit it "before official GA", and this spec does not say which step that is. On 2026-11-29, for the quiet launch, question 23 changed and was still not decided: for the chart parts, the lawyer's view comes before the site is announced. Question 29 was added on 2026-12-01, for the design step. On 2026-12-04 the decisions of questions 5 and 19 were changed for the timeline, and no question was decided. That sentence is a correction of 2026-12-04, for the timeline. Each is marked in place, and the numbers do not change, because other sections refer to them.
 
 1. **What are the repository and the site called?** The working names, `agent-fleet-record` and "Agent Fleet Record", were chosen when the registry was the whole project. They no longer fit the study. This question was reworded on 2026-11-22.
    - Recommended: name the study in the owner's own words, "AI's part in security incidents", with a repository name to match, and keep "the registry of fleet sightings" as the name of that one part. Change the project template's `project_name` answer, so that the titles of this file, `CLAUDE.md` and `README.md` change together. The `purpose` answer was changed on 2026-11-22. Its wording is an AI builder session's, and the owner can change it in the same step.
@@ -1906,6 +2252,7 @@ Each open question gives a recommendation and its reason, says who decides, and 
    - Decided 2026-11-25: Not for the first publication. The page says corrections go through the report page.
 5. **Are the adjacent records published, and is the first draft's list of cases left out published?**
    - Decided 2026-11-14: the adjacent records are published, on their own pages and marked as not fleets. The first draft's list of cases left out is not published; the about page says in one sentence that attacks directed by a person are out of scope.
+   - Changed 2026-12-04, for the timeline: the timeline lists an attack directed by a person where a source says AI was used, with its line on AI's part. That is the owner's answer to TQ-6, under "The timeline". The registry still leaves such attacks out, and question 25 is not decided. That line is a correction of 2026-12-04, for the timeline.
 6. **Is there a page on existing trackers of AI incidents, and on existing catalogues of techniques?**
    - Recommended: yes, a short one, listing only trackers and catalogues a named reader has opened, each with its address and the date, and saying how this record differs. No claim to be the first or the only one of its kind.
    - Reason: a reader looking for incident data is better served, and the first draft's finding that no tracker follows fleets is a negative result from a limited search.
@@ -1961,6 +2308,7 @@ Each open question gives a recommendation and its reason, says who decides, and 
 19. **May dated copies of a register be republished, or only counts?** New on 2026-11-22.
     - Decided 2026-11-23: only counts. The fetch command keeps no copy, and keeps the size and the hash of the copy it counted. These are the words of this spec's recommendation, which the owner took as it stood.
     - Reason, as the recommendation gave it: a count is small and is plainly the register's own number. A copy republishes the register itself, and each register's licence would have to allow that.
+   - Changed 2026-12-04, for the timeline: beside the counts, the fields that "Timeline point 4" lists are kept and republished, from registers whose licence is open, with credit and a note of the change. That is the owner's answer to TQ-3, under "The timeline". The copy itself is still not kept. Step T5 builds that. Until then only counts are kept. That line is a correction of 2026-12-04, for the timeline.
 20. **Where and when does the fetch run?** New on 2026-11-22. The same answer sets the contact that the fetch command's user agent gives.
     - Decided 2026-11-23: on the owner's own machine, started by the owner or by a builder session whose step says to, once before each two-weekly update. No scheduled job and no hosted runner at first. These are the words of this spec's recommendation, which the owner took as it stood. The decision did not set the contact that the user agent gives. The owner chose the user agent, with its contact, on 2026-11-23, in the words "Start with these", and step E5 wrote it into `data/record.toml` as `fetch_agent`. That sentence was brought up to date on 2026-11-24, after step E6. Until then it said that the contact is not chosen, and that the fetch command needs it before the first fetch.
     - Reason, as the recommendation gave it: a fetch is the project's only act on someone else's server. Starting it by hand keeps it rare, visible and inside the once-a-day limit, and it needs no new account. The once-a-day limit that this reason names was removed on 2026-11-23, after step E5. The decision above did not change.
@@ -2033,4 +2381,4 @@ Some steps wait on an act of the owner. A builder session cannot perform that ac
 | E15 | Readings of the pages' own words: each record read at its first source, and a reading behind each quote, figure, named attribution, confirming or disputing response and core claim. | `validate data` exits 0, and the pack lists no item that still lacks its reading. | Leave to open the sources, and the choice of reader |
 | E16 | The gates, applied: the owner's read and sign-off, then the lawyer's view, then the right-of-reply notices and the wait. Advice and replies are applied to the entries. Each change is signed by the owner and logged. | `python -m fleetrecord validate` exits 0 with every changed entry in the change log. | The sign-off of each entry; the lawyer's view; the notices; approval of each change |
 | E17 | Going public with the entries, by the owner's hand. If E8 was skipped, this is the first publication: a new public repository whose first commit is the public tree, and the site. If E8 was done, it is one more commit of the public tree. The working repository stays private. | `export`, `validate --release`, a release `build` and `sitecheck` exit 0 on the exported tree. The owner has set the entries to `publishable`. The first commit of the public repository has a message that states the AI involvement. | Setting entries to `publishable`; publishing |
-| E18 | Running it, with an update every two weeks. The work is done in the working repository: a fetch, new counts, one email with one chart, sources re-checked, new reports added as `draft` entries, changes logged. Each update reaches the public repository as one more commit of the public tree. | For each update: `export`, `validate --release`, `build` and `sitecheck` exit 0, every entry shows a last-checked date within that update, and the owner has published it and sent the email. | Each fetch, each publication and each email |
+| E18 | Running it, with an update every two weeks. The work is done in the working repository: a fetch, new counts, one email with one chart, sources re-checked, new reports added as `draft` entries, changes logged. Each update reaches the public repository as one more commit of the public tree. Before each update, a reader reads each data register's licence and terms again in full, and the register's file records the readings. That sentence is a correction of 2026-12-03, for the first update. | For each update: `export`, `validate --release`, `build` and `sitecheck` exit 0, every entry shows a last-checked date within that update, and the owner has published it and sent the email. | Each fetch, each publication and each email |

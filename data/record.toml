@@ -2,6 +2,8 @@
 # Its `fetch_agent` is the user agent the owner chose on 2026-11-23, in the words "Start with these". An AI builder session (Claude) wrote it in step E5.
 # Its `name` is the study's name, which the owner chose on 2026-11-28 (open question 1). An AI builder session (Claude) wrote it in step E8, and changed the product token of `fetch_agent` to the repository's name to match. The rest of that line is as the owner chose it.
 # Its `site_url` is the site's address. The owner chose the host on 2026-11-28: GitHub Pages on its free address under the owner's handle, for the repository `ai-security-incidents`. An AI builder session (Claude) wrote it in step E8.
+# Its reader `ai-builder-u1a` is the session that read the data registers' licences and terms again on 2026-12-03, after the fetch of that day and before the update is published. An AI builder session (Claude) wrote it in step u1a, after the owner's answer "yes to all".
+# Its reader `ai-builder-t2` is the session that read the AI Agent Incident Register's method page and its own page again on 2026-12-04, to rewrite the study's description of that register. An AI builder session (Claude) wrote it in step T2, after the owner's answer "Approve as recommended" of 2026-12-04.
 # The owner approves this file. Until then it is a session's draft.
 name = "AI's part in security incidents"
 owner = "11thNomad"
@@ -16,3 +18,13 @@ maker = "Anthropic"
 key = "ai-builder-e4"
 kind = "ai"
 label = "an AI builder session that read the registers' licences and terms in step E4"
+
+[[readers]]
+key = "ai-builder-u1a"
+kind = "ai"
+label = "an AI builder session that read the data registers' licences and terms again before the update of 2026-12-03"
+
+[[readers]]
+key = "ai-builder-t2"
+kind = "ai"
+label = "an AI builder session that read the AI Agent Incident Register's pages again to rewrite the study's description of it, on the owner's decision of 2026-12-04"

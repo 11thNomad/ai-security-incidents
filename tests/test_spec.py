@@ -27,11 +27,18 @@ SPEC_HEADINGS = [
     "Contracts and data formats",
     "Fixed constraints and approval gates",
     "Proposed, not approved: contributions",
+    # Added on 2026-12-04 by the design step T1, as a proposal. The owner
+    # approved it the same day, and step T2 gave it this heading. Until then it
+    # was headed "Proposed, not approved: the timeline".
+    "The timeline",
     "Open questions",
     "Build order and handoff",
 ]
 
 PROPOSED_HEADING = "Proposed, not approved: contributions"
+TIMELINE_HEADING = "The timeline"
+# The section's heading until the owner approved it on 2026-12-04.
+TIMELINE_OLD_HEADING = "Proposed, not approved: the timeline"
 
 # The positions the spec has to fix, and the section that holds each one. The
 # first name is a level-2 heading; the second, where there is one, is a level-3
@@ -872,6 +879,12 @@ def test_spec_says_who_drafted_it_and_how_the_owner_approved_it() -> None:
         # The decisions of 2026-12-01, for the design step, which are not merged yet.
         "Decided by the owner on 2026-12-01, and written in the same day by an AI builder "
         "session. They reach the main branch only by a merge that the owner approves",
+        # The decisions of 2026-12-03, for the first update, which are not merged yet.
+        "Decided by the owner on 2026-12-03, and written in the same day by an AI builder "
+        "session. They reach the main branch only by a merge that the owner approves",
+        # The decisions of 2026-12-04, for the timeline, which are not merged yet.
+        "Decided by the owner on 2026-12-04, and written in the same day by an AI builder "
+        "session. They reach the main branch only by a merge that the owner approves",
     ]
     # What is known is an approval. The spec does not say the owner reviewed or
     # read the second revision.
@@ -986,7 +999,8 @@ def test_the_study_says_what_it_publishes_and_for_whom() -> None:
     assert "The project is a study of AI's part in security incidents over time." in text
     assert "people who defend systems, and students of security" in text
     published = numbered_items(body)
-    assert list(published) == list(range(1, 8))
+    # Eight since 2026-12-04, when the owner approved the timeline.
+    assert list(published) == list(range(1, 9))
     starts = [
         "**Charts.**",
         "**Attack entries.**",
@@ -995,12 +1009,14 @@ def test_the_study_says_what_it_publishes_and_for_whom() -> None:
         "**The methods guide,**",
         "**A corrections page, a change log and the data as a download.**",
         "**An email every two weeks**",
+        "**The timeline.**",
     ]
     for number, start in enumerate(starts, start=1):
         assert published[number].startswith(start), (number, published[number][:40])
     assert "Two-dimensional charts of counts over time." in published[1]
     assert "what was affected and the published fix, with a status" in published[2]
     assert "with one chart" in published[7]
+    assert "it prints no count of its own" in published[8]
     # A count is always one register's, and the chart parts name no operator.
     assert "Counts from different registers are never added, averaged or merged." in text
     assert "The **chart parts** are" in text and "They name no operator." in text
@@ -2365,6 +2381,255 @@ def test_nothing_outside_the_proposed_section_depends_on_it() -> None:
     assert "status paragraph" in one_line(proposed)
 
 
+# SPEC.md: the proposed timeline. Added on 2026-12-04 by the design step T1.
+
+# SHA-256 of the lower-cased names of the companies, products, groups and
+# public bodies that the private mock-up of the timeline names. The mock-up
+# shows real events, so it stays outside the repository. The proposal names
+# none of them. The names are hashed for the reason REFUSED_NAME_HASHES gives.
+MOCKUP_NAME_HASHES = {
+    "040094980c60aa4249b3131ce4562cb44ec936bb07cbbde4d904eb5e9f22485d",
+    "056e5f6f850e334f52e23d1912a57fbc7faca276952377a86506f44fbdd63b6e",
+    "07ccb319512ccc2886be12630258711b8810afbba888650d7b68761b38af3e23",
+    "099d99207621c661aae69e18b2f25bf98852117210cbd40d961561d2c39f6f54",
+    "09f342efb46706b686dd2faf6e6a05a8d66f3ab57b7b84049c341cb34e737b44",
+    "0edd22e17c1f6f6009457e2c3157b238abf467503909e7f1771c068eead212ba",
+    "10182ab855ff772753c05b2fea333666b5f312835d32936b6b03e08ef2cbd6d3",
+    "121c435b3e11aeb145238b7bde77c38f0816264c048db43e111145d98e8fcd8d",
+    "1456917c2a7147f7a74cc33ad37dd0106c128b0771ff3435b921c66336335ba6",
+    "1877e2251c5243bc9f98c3daf3fc768577e35839874b912c8beee3adddcd85db",
+    "18c293d7235eede439844cbe72679e537c0bdf59fea84aaaa9e19cfe18281a2f",
+    "1b29226934e647c506c97b905f5a02a85a51bf786a0c72cd601765e0e3d2ff2d",
+    "1d67d804c120e033610384ba61ea54eedfe18175ef89e8d64b8ceff24aa7628f",
+    "1e94404e9ad3ef3b579079e2f448df711a97d917ad6d18916ccdc168c1bc3a12",
+    "2651b51fbf7d6cba6dce5af1aaadd454715497069462bb907e522d3f2a82e2dd",
+    "280fd34f29b0c8b93091cb5bb94d1ba178ecfeaab9e9a5a56de0f183c23ea740",
+    "2d0a8784faf51210e69e5730e0de02b379f7e848ae4654221666bb59635df295",
+    "2d87f3d38782aa14e5a6fdd0c1f374cd6090400b872f50cb78ee7e8d80810e98",
+    "30ce5fcdb09270d18e2430e69088e96a650a5c461b6922ab425996039c621223",
+    "331a237a96d399f60cc8dc0f82c623cf610fb4d6511b85336d6f16950f5fc35c",
+    "39aaffdf29740662c84abb3d60d6fc607e2ba08a050cc72cf1c0b93c068bfa75",
+    "3f8b57360ed1f6ce900331c18bda52d1be9a1f9d1a55cdba3cafc78b9898e0df",
+    "40309695f0b0d960b154c704c21901cde4d94e7e9e4852ca08aa453105ed6f5c",
+    "43bedf2a1d0b6ca79775b57b68b381f68b47913bd5f2c64184f834ade7f1898d",
+    "47a87c685a3cba5d8107aa758dda137955f123ab0916487a533ea5ff6cb542c3",
+    "4a9909a9516d02fd4c729a45922398fb41c398c235423a5304085bc923a8db67",
+    "4ae7bc2bc5f890bdc1a627cbac6809dd118f2692064406178bec480d65323bbb",
+    "4b6afdd16374f5a993eec1020ae1af0003087fc801e963f7a8b2b6acfa8c8951",
+    "4b6bdc080712a39a9c907271e832fee0923f1ababd7d26c161dc6457ef64838c",
+    "4c87cbcc2b482aa285a37bde78879f0a7ec72febe75c527ef27912910ed2147a",
+    "502bb5cae91dfc26d9e06019751db7bb75848011a5ecf53d39a6765e40d9b57a",
+    "557a526a0b38853be929895c755d9347ec3f1a3079a5da0315b3657e914e44f4",
+    "566eefe64afa467458b64cae095de704a41fe6e68368b764bf245860740b70f5",
+    "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93",
+    "5e1b6cd6337b7732ba6462614f35dc1797406b0ad65a228443ba99dead65d9b0",
+    "61681c976aaabbd9b450359ebcad393c1b7fb5df666acaddcd04a1cfc6f6202a",
+    "62f8e1ec095e1857446d403d1431007de8813aea9553a56ccd4552a131b1f297",
+    "644f7dba21e886acba8a39c3c0aab8190c2cf62a72b2139d9f57bceabe9817a8",
+    "688787d8ff144c502c7f5cffaafe2cc588d86079f9de88304c26b0cb99ce91c6",
+    "6b482b43fcc9b6f4a9a90580dae22e3bff52d32101971ec4ee315259c09ab55c",
+    "6b6b39cbab65a8057445489fd310a599e65125c17adb2c28f6ab0bcc00df22bd",
+    "6f7ac1823da81d2e52d1a1549ee69c85bbf8bb56d06682849e7c09da2785ce3b",
+    "711e142f5addc92e8c8ae32a9a9ac5b2eccd9c8d9f079d8364e6531e99e18342",
+    "7204d349a60ea7f3896ffefad0acee291bf826a5b7e796e73b51419f6dd52794",
+    "754c013b5b2084f25e7225f0d1b8e82359b6bdcbe36046b6a16d369c23abe988",
+    "78adbc6bd41fe265d569b364d9e7a59d438c843917d88d47443edf52c30a7d2c",
+    "7ae30a4372c94c3d15dfa44fd3199ca06d70e8ab0195115b66fc311f327308b7",
+    "7bed6b40fc3f73ebed48c0f224ead2a5c463e08bdc96017ae336946f238fdb5d",
+    "7d3194f79e645c42e4396dda38be04766810ec6a00d00aced3ffc2a0a1f1a9ef",
+    "7d89dbe35b043ba939325972e73455c99cbad5c4a7176ac13be50f62cebd8bd2",
+    "7de60d0bb4fd9061bed0b622b9f9d36bc17d890481316a3bd6b067eda8222f3a",
+    "7f48b2e50c26f15a9b081115e14a9b62e5ba5608bd64140bc3ef45767c729662",
+    "86a59e0fdad79f598dfff21f63b4621adeaba9f96be6ed0df3c0f6178ed2e581",
+    "879ccb628013ec9f88976e5267c008a13f6b23a1cd1344b3f4e7da3497dfcc98",
+    "8810296abfff45fa556156b6f0d99661a4562d8d4365508618c64dccb5f85c73",
+    "89ff63ce8df84a47a2f5cf4462219538d1517f20a593dc0d24879b57f2e3cd0d",
+    "8e470362391025bf365231672d19c180c9c9d026521e949544fccc0cd42274bc",
+    "8ee5a26b18e82819330460be21489701b533edbf917b0a0aa2515b6c7cc5b238",
+    "908a445327351164cb5c3cb0e66b272290454135f179eb38707c9656a398bafd",
+    "989d98920b2e7c26874099656d366984fcd6a12e3fdc7353716398c7437f6c74",
+    "9a7735d85c857b407f12bcfc612149f194ed654ed380c7aac203c42283b0689a",
+    "9f41c9209f22065562f02b635c2f7e8503c2fd384901315b5024d2d56fc17ca4",
+    "9fbf261b62c1d7c00db73afb81dd97fdf20b3442e36e338cb9359b856a03bdc8",
+    "a2b61be709ad9c5d9e3ebe1f5672fcc2ee56a6c3a159625060e2c660a122c4c3",
+    "a47af3e4356631ef3fa09c40a9192794be93dfb2a31a35d106cf68761eb3636f",
+    "a625159d18da57180b7215e56c4ca20cabf8bcd9b7030c8c460aeed7b5588c6c",
+    "ac6ed1ecf804e0855edeeaee9a996bc69f4ce1ec18093fa89be97348c4a10061",
+    "af320f15fe889be1e57e998780303af4dffa6f99133ba800c28cb506a1aeffea",
+    "b5132d8e47bcbd38613667e99ab076cdaa92600650c1f56320900a263bc470e7",
+    "bbdefa2950f49882f295b1285d4fa9dec45fc4144bfb07ee6acc68762d12c2e3",
+    "bc86e3cd94a18e6232a48e2e6ae7ebdb30232e2859935f3c6acfa5fb90c31636",
+    "bce4f9af16963df7295d7795c874c6f52a56adca35aaec8500214abbcf681440",
+    "bf1c395a22bb6224fa49a500d41ec44c3220e1f2d93a5d110a7d671ae5404125",
+    "c1626e35fce224287494f7a575da43303fcef784b451fcc3a9367064944c234c",
+    "c6936c9d18199803682d142ddf247b35ea1eb23252068f77c71649fe1f26add8",
+    "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131",
+    "cb4b5c38a20dbc24414a6b505982369754477ab8881c1eea876067992b05b425",
+    "cbc62794911ff31b2864ecd3dbbbee7ebcb7ea41c5a42e2cba377f3cfdb42811",
+    "cc7ca1d22133fbc7ab7cac83852aca6772d781f4f3baec9cdc50a1b270841c7f",
+    "cc87538490932a118d7a11e86bccf13d39ab775c31dfb688b3ef2dbec965933f",
+    "cd84cb382ef2fe40ab47129eeda380c91f8885b045604459f1d3a4268809eb1a",
+    "cd88a6fb14237c165e8b0713d64a73ea8a4bb24e3b8e171bce8c7f5307a748ed",
+    "d02353462b986ad5ca47d9faeff58ea5cafe67971fe43bade76b9072cd908d4c",
+    "d252b0337f99dc2f0dd3a070d0d51906b56b332f08645c435917b1616140e8be",
+    "d548c5b83fa61d8e3bd86ad42a7ffea9b7c86e3f9d8095c1577d3e1270bb9420",
+    "d7363b68eac3c47a8501b9b6166266f1cab520066a38d4a94644c0aaa99cf5b3",
+    "d9f6e7a90b8d3a3c2d4611434da2d2719bf09d14f26bd3ffc27181d09e82ef9a",
+    "dcc8d7506b63db23eb69667c87a92d82a8bfa0f1320fda7c40f425b5b5db8d42",
+    "de10f1fbd84596d520897083db4dc3880129d92b3740bd009787566bf20c62f0",
+    "dec022bd57fb9d4a4bdcddca2eb6c1166bf7ba515b535ed66e0fc7c1dd0dfb16",
+    "e09f7acad8f69b340eab6c56bc1a4e02cdc8728565c9871dc1295a31fb6e9817",
+    "e0c924608fdcda8536bd9cc86b0fce0ab2d54ecc1e8ed9673624c39cde7f7820",
+    "e14557c95316e5b5130c7ca9483f264ed031bf7a6ed4659ef43b1a86a7926a65",
+    "e1f0d04947ca8324581cbad487146da6063233ba178553367c44e2e7cd2808c1",
+    "e4050d35cb58c56706f008890a458d852c4b4704c73be362f17c4f03a1c2ce4d",
+    "e4c20917de8f93cafbdba71b2f577894a8a82b76e7cab0382cd726606242227b",
+    "e8cc546abc9e4c386e95e33e242b326cda4670cf311ba87b8004d52ea0daa039",
+    "e8f321cc7e28c04e82a026c7990e045b73ce32ba74ff3908a80c2d20a5fb7180",
+    "ec669309689fc6b7506b4b1401ce553492705eb92288a95faf90ea772d0fb550",
+    "f025eaf99d9660f9f58023edc063b97411d01e5b64451ef6753487d56a8c4ed5",
+    "f0611a7b63e4614e8dca58b18f3abb29ab425022900abfea65bbb16d574d13a0",
+    "f2743cb33eb192ccb0db33fb87b1c6b1fdd9e7843b09fbb0571521ef2cb74ce1",
+    "f69d45ee656dcfb270ec2e0a9c86ca82415c3d2322a45e219dc41c98b8650d2a",
+    "f90fc630929a853db0ba5214cde5df933fa66b55fcb08f356533fdb56f5d5c1d",
+    "f96981d920e28f6791f4ab537c1389dcf53f12afe10c28b996cc54d29a49796c",
+    "fb64c0b2b5ee3b3132f535c03e51400b04e338460f2c5b0eeabede787dd784ce",
+    "fc2196aa9762c7f50288449510510e6dfa265db0180aa549971b063a2c6536a3",
+    "ff680de10942ee50908eef7c8b3fc6b8f3ca01e6cb5cc5450c9f8aa0832a19c4",
+}
+MOCKUP_NAME_MAX_WORDS = 5
+
+# Dates other than 2031 that the proposal may give: the owner's words and the
+# decisions it quotes, and the second register's method page and its reading.
+TIMELINE_ISO_DATES = {"2026-11-23", "2026-11-29", "2026-12-03", "2026-12-04"}
+TIMELINE_WORDED_DATES = {"30 November 2026", "March 2026"}
+
+# Terms the proposal would add. It names them, and nothing outside it does.
+TIMELINE_ONLY_THERE = [
+    "TL-01",
+    "TL-12",
+    "`EV-nnnn`",
+    "`W-nnn`",
+    "`data/events/`",
+    "`data/waves/`",
+    "`date_is`",
+    "`ai_line`",
+    "`responds_to`",
+    "`same_as`",
+    "`included_by`",
+    "/timeline/",
+]
+
+
+def names_from(text: str, hashes: set[str], max_words: int) -> list[str]:
+    """The whole-word phrases of a text whose lower-cased hash is in a set."""
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    hits = set()
+    for size in range(1, max_words + 1):
+        for start in range(len(words) - size + 1):
+            phrase = " ".join(words[start : start + size])
+            if hashlib.sha256(phrase.encode()).hexdigest() in hashes:
+                hits.add(phrase)
+    return sorted(hits)
+
+
+def test_the_timeline_section_says_the_owner_approved_it_and_who_drafted_it() -> None:
+    # Until step T2 this test held that the section was marked proposed and not
+    # approved. The owner approved it on 2026-12-04.
+    body = section_body(read("SPEC.md"), TIMELINE_HEADING)
+    assert body.strip().startswith("**The owner approved this section on 2026-12-04.**")
+    text = one_line(body)
+    assert "**The owner has not approved this section.**" not in text
+    assert "It is a proposal." not in text
+    assert (
+        'Asked "Approve the timeline design with the builder\'s recommendations?", the owner '
+        'answered "Approve as recommended".'
+    ) in text
+    assert (
+        "The rules that \"Timeline point 7\" names were changed in their places, each marked as "
+        "a correction of 2026-12-04, for the timeline."
+    ) in text
+    assert f'Until then the section was headed "{TIMELINE_OLD_HEADING}".' in text
+    assert "No event goes public before the owner's sign-off." in text
+    # It says who drafted it, and who wrote the decisions in, and gives the
+    # owner's words and the option of the design step in full.
+    assert "An AI builder session (Claude) drafted this section on 2026-12-04" in text
+    assert (
+        "Another AI builder session (Claude) wrote the owner's decisions into it the same day, "
+        "in step T2."
+    ) in text
+    assert (
+        '"the more I look at it the more I\'m convinced of presenting the information as a '
+        "timeline since each event isn't necessarily a comparable category / what makes me say "
+        "this is the recent request from state bodies to move to post quantum cryptography asap "
+        "which is a side effect of AI / what is the best way to handle this? also were there any "
+        "more events in november we didnt record? / I want to rethink how we present all this "
+        'information, review our sources as well"'
+    ) in text
+    assert (
+        'Asked "Start a design step for a timeline?", with the options "Start the design step" '
+        'and "Research more first", the owner answered "Start the design step" on 2026-12-04.'
+    ) in text
+    assert "Nothing is published. The owner approves the design before anything is built." in text
+    # The nine points of the brief, each under its own heading, in order.
+    points = re.findall(r"^### Timeline point (\d): ", body, flags=re.MULTILINE)
+    assert points == [str(n) for n in range(1, 10)]
+
+
+def test_the_timeline_section_keeps_its_terms_inside_it_and_the_status_points_to_it() -> None:
+    spec = read("SPEC.md")
+    section = section_body(spec, TIMELINE_HEADING)
+    rest = spec.replace(section, "")
+    assert section not in rest
+    for term in TIMELINE_ONLY_THERE:
+        assert term in section, f"the section no longer names {term!r}"
+    # Nothing of the timeline is built yet, so its fields, IDs, checks and
+    # pages are still named only inside it.
+    leaked = [term for term in TIMELINE_ONLY_THERE if term in rest]
+    assert leaked == []
+    # The status paragraph says the owner approved it, and what it said before.
+    status = next(line for line in rest.splitlines() if line.startswith("Status:"))
+    assert (
+        f'The section headed "{TIMELINE_HEADING}" was drafted on 2026-12-04 as a proposal, and '
+        "the owner approved it the same day, as the decisions of 2026-12-04 below say. Until then "
+        "this sentence said that it is a proposal too, and that the rest of this file does not "
+        "depend on it either. That sentence is a correction of 2026-12-04, for the timeline."
+    ) in status
+    # The old heading stands only where a sentence says what the section was
+    # headed until then.
+    old = [line for line in spec.splitlines() if TIMELINE_OLD_HEADING in line]
+    assert old and all("headed" in line for line in old), old
+    assert f"## {TIMELINE_OLD_HEADING}" not in spec
+    # Two open questions point to it since 2026-12-04, each in one line that
+    # says the decision was changed for the timeline.
+    questions = section_body(spec, "Open questions")
+    pointers = [line for line in questions.splitlines() if f'"{TIMELINE_HEADING}"' in line]
+    assert len(pointers) == 2, pointers
+    assert all(
+        line.strip().startswith("- Changed 2026-12-04, for the timeline:") for line in pointers
+    ), pointers
+
+
+def test_the_timeline_section_names_no_real_event() -> None:
+    body = section_body(read("SPEC.md"), TIMELINE_HEADING)
+    # No refused name, and none of the names that the private mock-up uses.
+    assert refused_names(body) == []
+    assert MOCKUP_NAME_HASHES, "the list of the mock-up's names is empty"
+    assert names_from(body, MOCKUP_NAME_HASHES, MOCKUP_NAME_MAX_WORDS) == []
+    # Every date is in 2031, or is one of the few dates of decisions and readings.
+    iso = set(re.findall(r"\b20\d\d-\d\d-\d\d\b", body))
+    assert {date for date in iso if not date.startswith("2031-")} <= TIMELINE_ISO_DATES
+    months = "January|February|March|April|May|June|July|August|September|October|November|December"
+    worded = set(re.findall(rf"\b(?:\d{{1,2}} )?(?:{months}) 20\d\d\b", body))
+    assert {date for date in worded if not date.endswith("2031")} <= TIMELINE_WORDED_DATES
+    # Its example uses only the IDs it reserves, and example addresses.
+    for block in toml_blocks(body):
+        assert block.startswith("# Invented example.")
+        ids = set(re.findall(r"\bEV-\d{4}\b", block))
+        assert ids and all(re.fullmatch(r"EV-000\d", found) for found in ids), ids
+    assert all(re.fullmatch(r"EV-000\d", found) for found in re.findall(r"\bEV-\d{4}\b", body))
+
+
 # SPEC.md: what stays out
 
 
@@ -2465,7 +2730,13 @@ def test_the_spec_says_what_is_built_now_that_step_e8_and_the_step_before_the_qu
         "2026-12-01 built: the look with its dark scheme, the four images of each chart, the "
         "chart's small image in each card of the page of charts, the grid of the home page's "
         "parts, each page's description and preview-card tags, the home page's title, and the tab "
-        "icon. Nothing else the spec describes is built yet."
+        "icon; what the update of 2026-12-03 wrote: one more fetch of each register used for "
+        "data, with its count file and its line in the fetch log, and the readings of the data "
+        "registers' licences and terms of that day; and what step T2 wrote on 2026-12-04: the "
+        "second register's `records`, series `definition` and `note`, rewritten in the study's "
+        "own words from the readings of that day, and the comparison's note with them. Nothing "
+        "else the spec describes is built yet. Nothing of the timeline is built: no event, no "
+        "wave, no page of it and no check of it."
     ) in top
     assert (
         "The second was brought up to date again on 2026-12-01, for the design step. Until then it "
@@ -2511,17 +2782,27 @@ def test_the_spec_says_what_is_built_now_that_step_e8_and_the_step_before_the_qu
         for path in (REPO_ROOT / "data" / "registers").glob("*.toml")
     ]
     assert len(registers) == 6
-    # What step E5 wrote is in the repository: one line of the fetch log for
-    # each register used for data, each made on 2026-11-23, and the count file
-    # each line names. There is no other line and no other count file.
+    # What step E5 wrote is in the repository: lines 1 to 3 of the fetch log,
+    # one for each register used for data, each made on 2026-11-23, and the
+    # count file each of them names. Until the update of 2026-12-03 there was
+    # no other line and no other count file. Since then, every later line is
+    # dated later, names a register used for data, and names a count file that
+    # exists. Exactly one line names each count file.
     used = sorted(content["key"] for content in registers if content["use"] == "data")
     assert len(used) == 3
     log = tomllib.loads((REPO_ROOT / "data" / "fetches.toml").read_text(encoding="utf-8"))
     lines = log["fetch"]
-    assert sorted(line["register"] for line in lines) == used
-    assert all(str(line["at"]).startswith("2026-11-23") for line in lines)
+    first = lines[:3]
+    assert sorted(line["register"] for line in first) == used
+    assert all(str(line["at"]).startswith("2026-11-23") for line in first)
+    assert sorted(line["counts_file"] for line in first) == [
+        f"counts/{key}/2026-11-23.toml" for key in used
+    ]
+    for line in lines[3:]:
+        assert str(line["at"])[:10] > "2026-11-23", line["n"]
+        assert line["register"] in used, line["n"]
+        assert (REPO_ROOT / "data" / line["counts_file"]).is_file(), line["n"]
     named = sorted(line["counts_file"] for line in lines)
-    assert named == [f"counts/{key}/2026-11-23.toml" for key in used]
     written = sorted(
         path.relative_to(REPO_ROOT / "data").as_posix()
         for path in (REPO_ROOT / "data" / "counts").rglob("*.toml")
@@ -4684,10 +4965,11 @@ def test_the_status_says_who_drafted_the_correction_after_step_e7_and_the_table_
     assert places[E7_DECISIONS_MARK] < places["Correction after step E7,"] < places["| Part"]
     rows = table_with_header(top, ["Part of this spec", "Standing"])
     # Since the decisions of 2026-11-28 a row follows it, since those of
-    # 2026-11-29 one more, and since those of 2026-12-01 one more, so it is
-    # fourth from last. The owner's words are as the message of the merge,
+    # 2026-11-29 one more, since those of 2026-12-01 one more, since those of
+    # 2026-12-03 one more, and since those of 2026-12-04 one more, so it is
+    # sixth from last. The owner's words are as the message of the merge,
     # `7b83875`, gives them.
-    assert rows[-4] == [
+    assert rows[-6] == [
         'The correction after step E7, wherever it is, each change marked in place with the '
         'words "after step E7"',
         "Drafted on 2026-11-26 by an AI builder session. Approved by the owner on 2026-11-28, "
@@ -5395,7 +5677,7 @@ def test_the_owner_decisions_give_the_licence_decision_and_say_who_wrote_it_in_o
 # builder add one line beside each chart. An AI builder session wrote the rule
 # into `CLAUDE.md` and `SPEC.md` the same day, on the owner's word.
 
-OWNER_DECISION_DATES = ["2026-11-14"] * 6 + ["2026-11-22", "2026-11-25", "2026-11-29"]
+OWNER_DECISION_DATES = ["2026-11-14"] * 6 + ["2026-11-22", "2026-11-25", "2026-11-29", "2026-12-04"]
 QUIET_QUESTION = '"Before the first push, lawyer first or a quiet launch?"'
 QUIET_OPTIONS = 'the options "Quiet launch" and "Lawyer first"'
 QUIET_ANSWER = '"Quiet launch"'
@@ -5417,7 +5699,12 @@ def test_the_owner_decisions_give_the_quiet_launch_rule_and_say_who_wrote_it_in_
     body = section_body(read("CLAUDE.md"), "Owner decisions")
     entries = [one_line(entry) for entry in bullet_entries(body)]
     assert [entry[:10] for entry in entries] == OWNER_DECISION_DATES
-    assert entries[-1] == QUIET_RULE
+    # Since 2026-12-04 an entry follows it, and it points to that entry in one
+    # sentence at its end.
+    assert entries[-2] == (
+        f"{QUIET_RULE} On 2026-12-04 the owner set the rule for events on the timeline, by kind. "
+        "See the entry of that date."
+    )
     # The entry of 2026-11-14 on the gates before publication points to it,
     # in one sentence at its end, and says nothing else new.
     gates = [entry for entry in entries if "Before anything is published there is a lawyer's view" in entry]
@@ -5614,15 +5901,37 @@ def test_readme_says_what_step_e3_built_and_what_step_e5_fetched() -> None:
     # been fetched. Step E5 fetched each register used for data once.
     assert "The fetch command has fetched no address." not in readme
     assert "No address has been fetched." not in readme
+    # Since the update of 2026-12-03 the README names that update's fetches as
+    # well, and says that the fetch log lists every fetch. Until then it said
+    # that the command had been run against nothing else apart from step E5's
+    # three fetches.
     assert (
         "This is the only command that touches the network. A builder session runs it only "
         "when its step says to. Step E5 said so: on 2026-11-23 it fetched each of the three "
-        "registers used for data once. Apart from those three fetches, the command has been "
-        "run against local stand-ins in the tests and against nothing else."
+        "registers used for data once. The fetch log, `data/fetches.toml`, lists every fetch "
+        "the command has made: those three, one more of each register for the update of "
+        "2026-12-03, and any later one. Apart from the fetches the fetch log lists, the "
+        "command has been run against local stand-ins in the tests and against nothing else."
     ) in readme
+    assert "Apart from those three fetches" not in readme
     log = tomllib.loads((REPO_ROOT / "data" / "fetches.toml").read_text(encoding="utf-8"))
-    assert len(log["fetch"]) == 3
-    assert all(str(line["at"]).startswith("2026-11-23") for line in log["fetch"])
+    lines = log["fetch"]
+    used = sorted(
+        content["key"]
+        for content in (
+            tomllib.loads(path.read_text(encoding="utf-8"))
+            for path in (REPO_ROOT / "data" / "registers").glob("*.toml")
+        )
+        if content["use"] == "data"
+    )
+    # Lines 1 to 3 are step E5's, lines 4 to 6 are the update of 2026-12-03,
+    # one for each register used for data. Every later line is dated later.
+    assert len(used) == 3
+    assert all(str(line["at"]).startswith("2026-11-23") for line in lines[:3])
+    assert sorted(line["register"] for line in lines[:3]) == used
+    assert all(str(line["at"]).startswith("2026-12-03") for line in lines[3:6])
+    assert sorted(line["register"] for line in lines[3:6]) == used
+    assert all(str(line["at"])[:10] > "2026-11-23" for line in lines[3:])
     assert "Do not run it unless your step says to." in readme
     assert "The owner chose the user agent, with its contact, on 2026-11-23." in readme
     assert "The owner has not chosen the contact" not in readme
@@ -5854,7 +6163,9 @@ def test_the_top_gives_the_decisions_for_the_design_step_in_the_owners_words() -
     }
     assert places[QUIET_MARK] < places[DESIGN_MARK] < places["| Part"]
     rows = table_with_header(top, ["Part of this spec", "Standing"])
-    assert rows[-1] == [
+    # Since the decisions of 2026-12-03 a row follows it, and since those of
+    # 2026-12-04 one more, so it is third from last.
+    assert rows[-3] == [
         "The decisions of 2026-12-01, for the design step, wherever they are, each marked in place, "
         "and the sentences brought up to date with them",
         "Decided by the owner on 2026-12-01, and written in the same day by an AI builder session. "
@@ -5929,3 +6240,453 @@ def test_the_decisions_for_the_design_step_are_marked_in_each_place_the_top_name
     # No rule changed: the publishing rules and the site checks keep their rows.
     assert "S-13" in site_part and "S-14" in site_part
     assert "| S-15" not in read("SPEC.md")
+
+
+# SPEC.md: the decisions of 2026-12-03, for the first update
+#
+# Asked "Download November's data and update the live charts?", the owner
+# answered "Update the data" on 2026-12-03. After the fetches, the builder
+# session's final message asked three questions, and the owner answered "yes
+# to all" the same day. An AI builder session wrote the decisions in. The one
+# new rule is marked in place in three places, with the words "correction of
+# 2026-12-03".
+
+FIRST_UPDATE_MARK = "Decisions of 2026-12-03, for the first update."
+FIRST_UPDATE_CORRECTION = "correction of 2026-12-03"
+FIRST_UPDATE_QUESTIONS = {
+    1: '"Should the two tests and the README sentence be updated?" "I recommend a small step that '
+    "rewrites them to say that lines 1 to 3 of the fetch log are step E5's, and that names this "
+    'update\'s fetches. It should come before this branch merges, or with it."',
+    2: '"Should the home page be on the list of pages a data update changes?" "I recommend yes. It '
+    'shows the chart that was fetched last, so it will change at every update."',
+    3: "\"Should a reader re-read each register's terms before every update?\" \"I recommend that "
+    'the owner decides this. Until then, the reading of 2026-11-23 stands."',
+}
+
+
+def test_the_top_gives_the_decisions_for_the_first_update_in_the_owners_words() -> None:
+    top = read("SPEC.md").split("## ")[0]
+    parts = top.split("\n\n")
+    (start,) = [place for place, part in enumerate(parts) if part.startswith(FIRST_UPDATE_MARK)]
+    first = one_line(parts[start])
+    for words in (
+        "Asked \"Download November's data and update the live charts?\", the owner answered "
+        '"Update the data" on 2026-12-03.',
+        'Its final message asked three questions, each with its recommendation, and the owner '
+        'answered "yes to all" the same day.',
+    ):
+        assert words in first, words
+    # The three questions, each with its recommendation, as the message gave them.
+    questions = numbered_items(parts[start + 1])
+    assert {number: one_line(text) for number, text in questions.items()} == FIRST_UPDATE_QUESTIONS
+    after = one_line(parts[start + 2])
+    for words in (
+        "The orchestrator session reads the yes to the third question as: each data register's "
+        "licence and terms are read again in full before every update.",
+        "The owner fixed no wording.",
+        "The fetches of 2026-12-03 came before the owner's answer. So for that update the readings "
+        "came after the fetch and before the publication.",
+        "The three register files record them, by the reader `ai-builder-u1a`.",
+        f'Each change to this file is marked in place with the words "{FIRST_UPDATE_CORRECTION}".',
+        "An AI builder session (Claude) wrote the decisions in from the orchestrator session's "
+        "account of them.",
+        "They reach the main branch only by a merge that the owner approves. They publish nothing.",
+        "Pushing and publishing are the owner's acts.",
+    ):
+        assert words in after, words
+    # It was written while it was a draft, and does not say the owner approved it.
+    for word in ("approved", "reviewed", "has read"):
+        assert word not in first + after, word
+    # It stands after the decisions for the design step, and before the table.
+    places = {
+        name: next(place for place, part in enumerate(parts) if part.startswith(name))
+        for name in (DESIGN_MARK, FIRST_UPDATE_MARK, "| Part")
+    }
+    assert places[DESIGN_MARK] < places[FIRST_UPDATE_MARK] < places["| Part"]
+    rows = table_with_header(top, ["Part of this spec", "Standing"])
+    # Since the decisions of 2026-12-04 a row follows it, so it is second from last.
+    assert rows[-2] == [
+        "The decisions of 2026-12-03, for the first update, wherever they are, each marked in place",
+        "Decided by the owner on 2026-12-03, and written in the same day by an AI builder session. "
+        "They reach the main branch only by a merge that the owner approves",
+    ]
+
+
+def test_the_rule_of_the_first_update_is_marked_in_the_three_places_the_top_names() -> None:
+    spec = read("SPEC.md")
+    rule = (
+        "Before each update, a reader reads each data register's licence and terms again in full, "
+        "and the register's file records the readings."
+    )
+    # The rule for registers keeps its first sentences, and says what happened on 2026-12-03.
+    registers = one_line(position_body(POSITIONS["registers"]))
+    assert (
+        "Those readings come before the first fetch. "
+        + rule
+        + " For the update of 2026-12-03 those readings came after the fetch and before the "
+        "publication, because the owner's answer came after the fetch. Those two sentences are a "
+        f"{FIRST_UPDATE_CORRECTION}, for the first update."
+    ) in registers
+    # Step 1 of how counts move.
+    steps = numbered_items(position_body(("Architecture", "How counts move")))
+    assert one_line(steps[1]) == (
+        "The owner chooses a register. A reader reads its licence and its terms in full, and the "
+        "register's file records what they say and the credit the licence asks for. Before each "
+        "update, a reader reads them again in full, and the register's file records those readings "
+        f"too. That sentence is a {FIRST_UPDATE_CORRECTION}, for the first update."
+    )
+    # The row of step E18.
+    rows = {
+        row[0]: row[1]
+        for row in table_with_header(section_body(spec, "Build order and handoff"), BUILD_ORDER_HEADER)
+    }
+    assert rows["E18"].endswith(
+        f"{rule} That sentence is a {FIRST_UPDATE_CORRECTION}, for the first update."
+    )
+    # The mark stands in those three places and in the paragraph at the top, and nowhere else.
+    assert spec.count(FIRST_UPDATE_CORRECTION) == 4
+    top = spec.split("## ")[0]
+    assert top.count(FIRST_UPDATE_CORRECTION) == 1
+
+
+# SPEC.md and CLAUDE.md: the decisions of 2026-12-04, for the timeline
+#
+# Asked "Approve the timeline design with the builder's recommendations?", with
+# the buttons "Approve as recommended" and "Change some answers", the owner
+# answered "Approve as recommended" on 2026-12-04. The approval took all eleven
+# recommendations of the design step's report. An AI builder session wrote the
+# decisions in, in step T2. Each change outside the section is marked in place
+# with the words "correction of 2026-12-04, for the timeline".
+
+TIMELINE_MARK = "Decisions of 2026-12-04, for the timeline."
+TIMELINE_CORRECTION = "correction of 2026-12-04, for the timeline"
+TIMELINE_QUESTION = '"Approve the timeline design with the builder\'s recommendations?"'
+TIMELINE_BUTTONS = 'the buttons "Approve as recommended" and "Change some answers"'
+TIMELINE_ANSWER = '"Approve as recommended"'
+TIMELINE_OPTION = {
+    1: '"A builder writes your answers into the spec and changes the rules those answers touch. '
+    'You approve the wording when it is merged."',
+    2: '"In the same step, the builder rewrites our CompanyScope description. November\'s counts '
+    'can then go live."',
+    3: '"Seven more steps build the timeline. Each step takes a few hours to a day of builder '
+    "time, and each waits for your approval. No real event goes public before your sign-off.\"",
+}
+# The three questions of the design step's report that the section did not
+# number, as the orchestrator session gave their answers.
+TIMELINE_LATER_ANSWERS = {
+    9: "inclusion rule 2 stands as drafted. Guidance on post-quantum migration that does not "
+    "mention AI is shown only where a later event's source names it.",
+    10: "An event may belong to more than one wave, and `wave` becomes a list.",
+    11: "the line passes only to an event that names the maker's event directly, not further "
+    "down a chain.",
+}
+TIMELINE_RULE = (
+    "2026-12-04: The owner approved the timeline (`SPEC.md`, \"The timeline\"). For events, the "
+    "gates go by kind. An event of the kind guidance or policy may go public after the owner's "
+    "sign-off and before the lawyer's view, which then comes before the site is announced. Every "
+    "other kind waits for the owner's sign-off, the lawyer's view and the right-of-reply notice "
+    "that `SPEC.md` gives it, in that order, before anything of it is published (`SPEC.md`, "
+    "\"Timeline point 7\", and \"Before the chart parts are published\")."
+)
+
+
+def timeline_decided() -> dict[int, tuple[str, str]]:
+    """The section's list of what was decided: each question and its recommendation."""
+    body = subsection_body(read("SPEC.md"), "What the owner decided on 2026-12-04")
+    found = {}
+    for entry in bullet_entries(body):
+        match = re.fullmatch(
+            r"\*\*TQ-(\d+)\. (.+?)\*\* Recommended: (.+?) Reason: .+? "
+            r"Decided 2026-12-04: as recommended\.( .+)?",
+            one_line(entry),
+        )
+        assert match, entry[:60]
+        found[int(match.group(1))] = (match.group(2), match.group(3))
+    return found
+
+
+def test_the_top_gives_the_decisions_for_the_timeline_in_the_owners_words() -> None:
+    top = read("SPEC.md").split("## ")[0]
+    parts = top.split("\n\n")
+    (start,) = [place for place, part in enumerate(parts) if part.startswith(TIMELINE_MARK)]
+    assert one_line(parts[start]) == (
+        f"{TIMELINE_MARK} Asked {TIMELINE_QUESTION}, with {TIMELINE_BUTTONS}, the owner answered "
+        f"{TIMELINE_ANSWER} on 2026-12-04, in the orchestrator session's conversation. The "
+        "option, as offered, in the message that asked the question:"
+    )
+    # The option in full, as offered.
+    option = numbered_items(parts[start + 1])
+    assert {number: one_line(text) for number, text in option.items()} == TIMELINE_OPTION
+    # What the message showed, and what the approval covers.
+    covers = one_line(parts[start + 2])
+    for words in (
+        "The message showed five of the section's questions, TQ-1, TQ-2, TQ-3, TQ-5 and TQ-7,",
+        'It said: "The builder\'s report lists 6 smaller questions, all with recommendations", '
+        "and it linked that report.",
+        "So the approval covers all 11 recommendations of the report:",
+        "Those three were the report's questions 4, 7 and 8. This spec numbers them TQ-9, TQ-10 "
+        "and TQ-11, here for the first time.",
+    ):
+        assert words in covers, words
+    # The eleven answers, in order. TQ-1 to TQ-8 have the section's own words.
+    answers = [one_line(entry) for entry in bullet_entries(parts[start + 3])]
+    assert [re.match(r"TQ-(\d+)", entry).group(1) for entry in answers] == [
+        str(n) for n in range(1, 12)
+    ]
+    decided = timeline_decided()
+    assert list(decided) == list(range(1, 12))
+    for number, entry in enumerate(answers[:8], start=1):
+        question, recommended = decided[number]
+        assert entry == f'TQ-{number}. "{question}" Recommended: "{recommended}"', entry
+    for number, entry in enumerate(answers[8:], start=9):
+        assert entry.startswith(f"TQ-{number}, the report's question {[4, 7, 8][number - 9]}. "), entry
+        assert one_line(TIMELINE_LATER_ANSWERS[number]).lower().split(". ")[0] in entry.lower(), entry
+    assert "`wave` becomes a list" in answers[9]
+    assert (
+        "Guidance on post-quantum migration that does not mention AI is shown only where a later "
+        "event's source names it."
+    ) in answers[8]
+    assert "not further down a chain" in answers[10]
+    # What the decisions do and do not do.
+    after = one_line(parts[start + 4])
+    for words in (
+        "The words of TQ-1 to TQ-8 are the section's.",
+        "So the words of TQ-9 to TQ-11 are the orchestrator session's account of those "
+        "recommendations, without the examples.",
+        f'Until 2026-12-04 it was headed "{TIMELINE_OLD_HEADING}".',
+        "The decisions settle no other open question.",
+        "TQ-6 does not decide open question 25,",
+        "Nothing of the timeline is built yet: no event, no wave, no page of it and no check of it.",
+        f'Each change to this file is marked in place with the words "{TIMELINE_CORRECTION}",',
+        "An AI builder session (Claude) wrote the decisions in, in step T2, from the orchestrator "
+        "session's account of them.",
+        "They reach the main branch only by a merge that the owner approves, and the owner "
+        "approves their wording then. They publish nothing.",
+        "Pushing and publishing are the owner's acts.",
+    ):
+        assert words in after, words
+    # It stands after the decisions for the first update, and before the table.
+    places = {
+        name: next(place for place, part in enumerate(parts) if part.startswith(name))
+        for name in (FIRST_UPDATE_MARK, TIMELINE_MARK, "| Part")
+    }
+    assert places[FIRST_UPDATE_MARK] < places[TIMELINE_MARK] < places["| Part"]
+    rows = table_with_header(top, ["Part of this spec", "Standing"])
+    assert rows[-1] == [
+        'The decisions of 2026-12-04, for the timeline, wherever they are, each marked in place, '
+        'and the section "The timeline"',
+        "Decided by the owner on 2026-12-04, and written in the same day by an AI builder session. "
+        "They reach the main branch only by a merge that the owner approves",
+    ]
+
+
+def test_the_timeline_section_lists_what_the_owner_decided_and_no_open_question() -> None:
+    body = section_body(read("SPEC.md"), TIMELINE_HEADING)
+    headings = re.findall(r"^### (.+)$", body, flags=re.MULTILINE)
+    assert headings[-2:] == [
+        "What the timeline adds, as its steps build it",
+        "What the owner decided on 2026-12-04",
+    ]
+    assert "Questions this section leaves to the owner" not in headings
+    listed = one_line(subsection_body(read("SPEC.md"), "What the owner decided on 2026-12-04"))
+    assert (
+        'The owner took every recommendation on 2026-12-04, in the words "Approve as recommended".'
+    ) in listed
+    assert (
+        "TQ-9 to TQ-11 were questions 4, 7 and 8 of the design step's report. This spec numbers "
+        "them here for the first time."
+    ) in listed
+    # Every question was decided, and the recommendation stands as it was.
+    decided = timeline_decided()
+    assert decided[1][1] == "yes, as a list that prints no count of its own."
+    assert decided[2][1] == (
+        "guidance or policy alone, after the owner's sign-off and before the announcement. Every "
+        "other kind waits for all three gates."
+    )
+    assert decided[10][1] == "yes, and `wave` becomes a list."
+    assert decided[11][1] == (
+        "only to an event that names the maker's event directly, not further down a chain."
+    )
+    assert "Step T2 rewrote the second register's file the same day." in listed
+
+
+def test_tq_9_to_tq_11_stand_in_the_points_they_settle() -> None:
+    spec = read("SPEC.md")
+    # TQ-9: inclusion rule 2 stands as drafted.
+    sources = numbered_items(subsection_body(spec, "Timeline point 4: where events come from"))
+    assert one_line(sources[2]).endswith(
+        "The owner decided on 2026-12-04 that this rule stands as drafted (TQ-9). So guidance on "
+        "post-quantum migration that does not mention AI is shown only where a later event's "
+        "source names it."
+    )
+    # TQ-10: `wave` is a list, and TL-05 reads it as one.
+    point_1 = subsection_body(spec, "Timeline point 1: what one event is")
+    fields = {row[0]: row[1] for row in table_with_header(point_1, ["Field", "Meaning"])}
+    assert fields["`wave`"] == (
+        "The waves the event belongs to, as a list. An event may belong to more than one wave. "
+        "Optional. A list since 2026-12-04 (TQ-10). Until then it named one wave"
+    )
+    checks = subsection_body(spec, "What the timeline adds, as its steps build it")
+    (tl05,) = [line for line in checks.splitlines() if line.startswith("| TL-05 |")]
+    assert "a wave in its `wave` list that does not exist." in tl05
+    assert 'The words "in its `wave` list" are of 2026-12-04 (TQ-10)' in tl05
+    # TQ-11: the `maker_named` line goes one link down, and no further.
+    point_8 = one_line(subsection_body(spec, "Timeline point 8: the study's own AI"))
+    assert (
+        "The line passes only to an event that names the maker's event directly, in its "
+        "`responds_to`, and not further down a chain. The owner decided so on 2026-12-04 (TQ-11)."
+    ) in point_8
+    assert (
+        "So the owner decided on 2026-12-04 that the owner, and not an AI reader, reads the "
+        "primary source of each such event before signing it off (TQ-7)."
+    ) in point_8
+    (tl09,) = [line for line in checks.splitlines() if line.startswith("| TL-09 |")]
+    assert "Since 2026-12-04 (TQ-11) it asks nothing of an event further down a chain" in tl09
+
+
+def test_the_gates_for_events_go_by_kind_in_each_place_that_gives_them() -> None:
+    spec = read("SPEC.md")
+    # Under "Before the chart parts are published".
+    gates = position_body(POSITIONS["before the chart parts are published"])
+    (events,) = [
+        one_line(part) for part in gates.split("\n\n") if part.startswith("**Events on the timeline.**")
+    ]
+    for words in (
+        "On 2026-12-04 the owner decided when the gates come for events, by kind.",
+        "An event of the kind guidance or policy may go public after the owner's sign-off and "
+        "before the lawyer's view.",
+        "For such an event the lawyer's view comes before the site is announced, as for the chart "
+        "parts.",
+        "Every other kind waits for the owner's sign-off, the lawyer's view and the right-of-reply "
+        'notice that the table of gates by kind under "Timeline point 7" gives it, in that order, '
+        "before anything of it is published.",
+        "An event is not a chart part, and this paragraph changes nothing for the chart parts or "
+        "for entries.",
+        "These gates take effect when step T8 builds them. Until then no event is published.",
+        f"This paragraph is a {TIMELINE_CORRECTION}.",
+    ):
+        assert words in events, words
+    # It stands after the quiet launch, which it does not change.
+    assert gates.index("**The quiet launch.**") < gates.index("**Events on the timeline.**")
+    assert QUIET_CHART_PARTS in one_line(gates)
+    # Under "Timeline point 7": one row for each kind.
+    point_7 = subsection_body(spec, "Timeline point 7: the rules this touches")
+    rows = {
+        row[0]: row[1:]
+        for row in table_with_header(
+            point_7, ["Kind", "The owner's sign-off", "The lawyer's view", "Right-of-reply notice"]
+        )
+    }
+    assert list(rows) == ["Incident", "Legal", "Vulnerability", "Research", "Guidance or policy"]
+    assert all(row[0] == "Yes" for row in rows.values())
+    for kind in ("Incident", "Legal", "Vulnerability", "Research"):
+        assert rows[kind][1] == "Before anything is published", kind
+    assert rows["Guidance or policy"][1] == (
+        "Before the site is announced, as for the chart parts. The event may go public before it, "
+        "after the owner's sign-off"
+    )
+    text = one_line(point_7)
+    assert "As the owner decided on 2026-12-04 (TQ-2):" in text
+    assert (
+        "Every other kind waits for the owner's sign-off, the lawyer's view and the right-of-reply "
+        "notice that the table gives it, in that order, before anything of it is published."
+    ) in text
+    assert "These gates take effect when step T8 builds them. Until then no event is published." in text
+    # In `CLAUDE.md`, the owner's decisions give the same rule, and the rule of
+    # 2026-11-29 points to it.
+    body = section_body(read("CLAUDE.md"), "Owner decisions")
+    entries = [one_line(entry) for entry in bullet_entries(body)]
+    assert entries[-1] == TIMELINE_RULE
+    assert entries[-2].endswith(
+        "On 2026-12-04 the owner set the rule for events on the timeline, by kind. See the entry "
+        "of that date."
+    )
+
+
+def test_the_owner_decisions_say_who_wrote_the_entry_of_2026_12_04_on_whose_word() -> None:
+    text = one_line(section_body(read("CLAUDE.md"), "Owner decisions"))
+    for words in (
+        "On 2026-12-04 an AI builder session added the tenth entry, and the last sentence of the "
+        "ninth, on the owner's word.",
+        f"Asked {TIMELINE_QUESTION}, with {TIMELINE_BUTTONS}, the owner answered {TIMELINE_ANSWER} "
+        "on 2026-12-04.",
+        f"The option, as offered, said first: {TIMELINE_OPTION[1]}",
+        "`SPEC.md` gives the whole option, in its decisions of 2026-12-04.",
+        "The owner confirms that entry and that sentence by approving the merge of the branch "
+        "`t2-timeline-adopted`. Until then they are a session's account.",
+    ):
+        assert words in text, words
+    assert text.index("`e8a-quiet-launch`") < text.index("`t2-timeline-adopted`")
+    assert text.index("`t2-timeline-adopted`") < text.index("- 2026-11-14: The repository")
+    # No other rule of `CLAUDE.md` names the timeline.
+    rest = read("CLAUDE.md").replace(section_body(read("CLAUDE.md"), "Owner decisions"), "")
+    assert "timeline" not in rest.lower()
+
+
+def test_the_decisions_for_the_timeline_are_marked_in_each_place_the_top_names() -> None:
+    spec = read("SPEC.md")
+    top = spec.split("## ")[0]
+    mark = f"a {TIMELINE_CORRECTION}."
+    # The status paragraph, the paragraph on the registers this file names, and
+    # the sentence on what is built.
+    for start in ("Status:", "Three things hold for this file itself.", "Eight steps of the build order are done"):
+        (part,) = [one_line(p) for p in top.split("\n\n") if p.startswith(start)]
+        assert TIMELINE_CORRECTION in part, start
+    # "What the study publishes": the eighth thing, and the line on the chart parts.
+    published = one_line(position_body(POSITIONS["what the study publishes"]))
+    assert (
+        'The eighth thing, and the word "eight" before the list, are a '
+        f"{TIMELINE_CORRECTION}. Until then the list had seven things."
+    ) in published
+    assert f"The events on the timeline are not chart parts. That sentence is {mark}" in published
+    # "What the study is and is not".
+    is_not = one_line(position_body(POSITIONS["what the study is and is not"]))
+    assert (
+        'Since 2026-12-04 it curates one list of its own, the timeline that the section "The '
+        'timeline" describes. The timeline prints no count of its own either. Those two '
+        f"sentences are {mark}"
+    ) in is_not
+    # Two lines of "Out of scope".
+    out = one_line(subsection_body(spec, "Out of scope"))
+    assert out.count(TIMELINE_CORRECTION) == 2
+    assert (
+        "The registry still does not list such cases. The about page's sentence stands as it is "
+        "until the timeline is public."
+    ) in out
+    assert f"The timeline is not such a count: it prints no count of its own. That sentence is {mark}" in out
+    # The home page's row, the paragraph on the copy, publishing rule 9, and
+    # the paragraph on events.
+    site = one_line(position_body(POSITIONS["the site"]))
+    assert (
+        'From step T6 the home page becomes the front of the timeline, as "Timeline point 6" '
+        "says. Until then it holds what this row says."
+    ) in site
+    fetching = one_line(position_body(POSITIONS["fetching and counts"]))
+    assert "The copy itself is still not kept. Step T5 builds that. Until then only counts are kept." in fetching
+    assert TIMELINE_CORRECTION in fetching
+    rules = numbered_items(position_body(POSITIONS["the publishing rules as checks"]))
+    assert one_line(rules[9]) == (
+        "**Charts name no operator.** A chart of counts names no operator. An event on the "
+        "timeline is not a chart. It names an operator only as rule 2 allows. Those two sentences "
+        f"are {mark}"
+    )
+    # Open questions 5 and 19, and the opening of "Open questions". No
+    # question was decided, and no question is new.
+    questions_body = section_body(spec, "Open questions")
+    opening = one_line(questions_body.split("\n1. ")[0])
+    assert (
+        "On 2026-12-04 the decisions of questions 5 and 19 were changed for the timeline, and no "
+        f"question was decided. That sentence is {mark}"
+    ) in opening
+    questions = numbered_items(questions_body)
+    assert max(questions) == 29
+    assert "Changed 2026-12-04, for the timeline:" in one_line(questions[5])
+    assert "question 25 is not decided" in one_line(questions[5])
+    assert "Changed 2026-12-04, for the timeline:" in one_line(questions[19])
+    assert "The copy itself is still not kept." in one_line(questions[19])
+    assert not re.search(r"(Decided|Answered) 2026-12-04", questions_body)
+    # The mark stands in those places, in the section's opening and point 7,
+    # and in the paragraph at the top that lists them, and nowhere else.
+    assert spec.count(TIMELINE_CORRECTION) == 18
+    section = section_body(spec, TIMELINE_HEADING)
+    assert section.count(TIMELINE_CORRECTION) == 2

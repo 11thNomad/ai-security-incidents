@@ -43,3 +43,48 @@ copy_bytes = 57294
 copy_sha256 = "c479329da5e220beceabd7a18fbe67c04a525f719ebb49aa65050c2fbfb4516c"
 counts_file = "counts/companyscope/2026-11-23.toml"
 counts_sha256 = "2260a5e3cf17aad6ae26c3aad0a8091953ab68e5a93be7f565356fb074a31c39"
+
+[[fetch]]
+n = 4
+register = "orca"
+at = 2026-12-03T13:40:26Z
+robots_at = 2026-12-03T13:40:26Z
+robots_hosts = ["raw.githubusercontent.com"]
+robots_unread = []
+robots_absent = ["raw.githubusercontent.com"]
+robots_allows = true
+addresses = ["https://raw.githubusercontent.com/Continuum-AI-Corp/Orca-AI-Incident-Archive/HEAD/dist/incidents.csv"]
+copy_bytes = 2628220
+copy_sha256 = "181f21bacd78ff29a46d7c4d3435012dae5e5f6a312f11f7460984cf57d6a0cf"
+counts_file = "counts/orca/2026-12-03.toml"
+counts_sha256 = "d40773271abdbc0c6b797d75e4ebfb2a68dda106a9af2e70e6b59c541600c247"
+
+[[fetch]]
+n = 5
+register = "cisa-kev"
+at = 2026-12-03T13:41:01Z
+robots_at = 2026-12-03T13:41:01Z
+robots_hosts = ["raw.githubusercontent.com"]
+robots_unread = []
+robots_absent = ["raw.githubusercontent.com"]
+robots_allows = true
+addresses = ["https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.csv"]
+copy_bytes = 1150092
+copy_sha256 = "00760947de09eec64d40086cbb96d0190e79c191c1f964f0e4108d87d075c41a"
+counts_file = "counts/cisa-kev/2026-12-03.toml"
+counts_sha256 = "52dec520b11eae28959a5ea28e6677d6f5c022cfd661e2bd297bdbeb4492ffa7"
+
+[[fetch]]
+n = 6
+register = "companyscope"
+at = 2026-12-03T13:41:25Z
+robots_at = 2026-12-03T13:41:25Z
+robots_hosts = ["companyscope.io"]
+robots_unread = []
+robots_absent = []
+robots_allows = true
+addresses = ["https://companyscope.io/api/register"]
+copy_bytes = 71760
+copy_sha256 = "d1d5536946c16b54bbfca7ddb39a19bc126952b6919c7b3cff73543f8546b88c"
+counts_file = "counts/companyscope/2026-12-03.toml"
+counts_sha256 = "3db79e13fc06d98db94361664af2359594ce7e4054a10d27b72c018f1cfd07e8"

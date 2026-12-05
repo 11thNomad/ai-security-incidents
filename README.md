@@ -88,7 +88,7 @@ One planted example alone makes `validate` exit 1, with one line:
 .venv\Scripts\python -m fleetrecord fetch <register>
 ```
 
-This is the only command that touches the network. A builder session runs it only when its step says to. Step E5 said so: on 2026-11-23 it fetched each of the three registers used for data once. Apart from those three fetches, the command has been run against local stand-ins in the tests and against nothing else.
+This is the only command that touches the network. A builder session runs it only when its step says to. Step E5 said so: on 2026-11-23 it fetched each of the three registers used for data once. The fetch log, `data/fetches.toml`, lists every fetch the command has made: those three, one more of each register for the update of 2026-12-03, and any later one. Apart from the fetches the fetch log lists, the command has been run against local stand-ins in the tests and against nothing else.
 
 `<register>` is the key of a register, which names its file under `data/registers/`. In this order, the command:
 

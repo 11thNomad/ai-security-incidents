@@ -1,6 +1,7 @@
 # A register the owner chose on 2026-11-23, under open question 17, for use as data.
 # The owner chose it as a backdrop. It is not about AI, and every page that shows it must say so.
 # An AI builder session (Claude) wrote this file in step E4, from the pages its readings record.
+# Readings rd6 to rd11 are of 2026-12-03, after the fetch of that day and before the update is published. An AI builder session (Claude) read the pages again and wrote them in step u1a.
 # The data address is the agency's own mirror on GitHub, which step E4 proposed. The owner approves this file. Until then it is a session's draft.
 # The note was added in the correction after step E6, so that every page that names this register says it is not about AI. An AI builder session (Claude) drafted its words. The owner approves them.
 key = "cisa-kev"
@@ -59,6 +60,54 @@ by = "ai-builder-e4"
 on = 2026-11-23
 how = "full_text"
 covered = "GitHub's Acceptable Use Policies in full, including section 4 on automated bulk activity and section 7 on information usage and scraping"
+
+[[readings]]
+key = "rd6"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole licence file on the agency's site: its notice on the KEV database, and the CC0 1.0 Universal legal code that it holds in full"
+
+[[readings]]
+key = "rd7"
+of = "licence"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole README of the agency's own mirror of the data on GitHub, at HEAD, which says the mirror is under CC0, identical to the licence file, and kept in step with the agency's site"
+
+[[readings]]
+key = "rd8"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "the whole terms of use page of the agency's websites"
+
+[[readings]]
+key = "rd9"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "GitHub's Terms of Service, effective 27 April 2026, in full: the terms of the host of the mirror that the data address names"
+
+[[readings]]
+key = "rd10"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "full_text"
+covered = "GitHub's Acceptable Use Policies in full, including section 4 on automated bulk activity and section 7 on information usage and scraping"
+
+[[readings]]
+key = "rd11"
+of = "terms"
+by = "ai-builder-u1a"
+on = 2026-12-03
+how = "extracts"
+covered = "the catalog's own page, to look for terms of its own: its introduction, its links to the data and to the licence file, and the start of its list. It publishes no terms of its own"
 
 [[series]]
 key = "all"
