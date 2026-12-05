@@ -1,0 +1,48 @@
+# Invented example. Every body, page, date and event here is made up. It is EV-0005 of the invented chain under "Timeline point 3".
+# Planted bad example for TL-05 (link-named). It is a copy of tests/fixtures/good with one thing broken: the `responds_to` item has no quote.
+id = "EV-0005"
+kind = "guidance"
+title = "The Example Signals Directorate asks operators to start the move now"
+sentence = "The Example Signals Directorate says in a blog post that operators should start their move to quantum-resistant cryptography now, and it names advances in AI as a reason."
+date = 2031-03-06
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source names AI as a reason."
+included_by = [2, 3, 4]
+same_as = []
+parties = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example Signals Directorate"
+title = "Start the move now"
+url = "https://signals.example/blog/start-the-move-now"
+published = 2031-03-06
+kind = "government_statement"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-03-07
+how = "full_text"
+covered = "the whole blog post"
+
+[[ai]]
+source = "s1"
+says = "reason"
+quote = "advances in AI shorten the time that operators have"
+hedged = false
+rests_on = ["rd1"]
+
+[[responds_to]]
+event = "EV-0004"
+source = "s1"
+rests_on = ["rd1"]
+
+[publication]
+state = "draft"
+last_checked = 2031-03-07
+last_checked_by = "ai-compiler"
+replies = []

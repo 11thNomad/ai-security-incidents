@@ -1,0 +1,27 @@
+# Invented example. Every word here is made up for the tests. None of it is the owner's wording, and step E7 drafted the real fixed words of the email.
+title = "The email"
+
+[[sections]]
+id = "opening"
+heading = "Opening line"
+paragraphs = ["Invented text: this email is made up for the tests, from invented files. It is not the owner's wording, and nobody sent it."]
+
+[[sections]]
+id = "not_real_time"
+heading = "Not real-time"
+paragraphs = ["Invented standing line: the study is updated in batches, and is not real-time."]
+
+[[sections]]
+id = "not_security_advice"
+heading = "Not security advice"
+paragraphs = ["Invented standing line: nothing here is security advice."]
+
+[[sections]]
+id = "ai_help"
+heading = "AI help"
+paragraphs = ["Invented standing line: AI agents help compile the study, and the owner reviews every entry."]
+
+[[sections]]
+id = "stop"
+heading = "How to stop receiving it"
+paragraphs = ["Invented text: to stop receiving this email, write to the owner through study.example."]

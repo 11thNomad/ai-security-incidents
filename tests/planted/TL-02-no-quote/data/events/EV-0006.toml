@@ -1,0 +1,43 @@
+# Invented example. Every body, page, date and event here is made up. It is EV-0006 of the invented chain under "Timeline point 3". It names no earlier event.
+# Planted bad example for TL-02 (ai-part-quoted). It is a copy of tests/fixtures/good with one thing broken: the `ai` item says `reason` and has no quote.
+id = "EV-0006"
+kind = "guidance"
+title = "The Example Federal Office asks for a quick move"
+sentence = "The Example Federal Office says in a notice that operators should move quickly to quantum-resistant cryptography, and it names progress in AI as a reason."
+date = 2031-03-06
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source names AI as a reason."
+included_by = [2, 3, 4]
+responds_to = []
+same_as = []
+parties = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example Federal Office"
+title = "A quick move to quantum-resistant cryptography"
+url = "https://federal-office.example/news/quick-move"
+published = 2031-03-06
+kind = "government_statement"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-03-07
+how = "full_text"
+covered = "the whole notice"
+
+[[ai]]
+source = "s1"
+says = "reason"
+hedged = false
+rests_on = ["rd1"]
+
+[publication]
+state = "draft"
+last_checked = 2031-03-07
+last_checked_by = "ai-compiler"
+replies = []

@@ -4,7 +4,8 @@ Every address and every credential-shaped string here is invented and is put
 together at run time, so that this file holds none.
 
 Written by an AI builder session (Claude) in step E2. Step E3 added the block
-on the network for the processes that the tests start.
+on the network for the processes that the tests start. Step T3 added the
+invented events and the wave, and leaves them out of the smaller copies.
 """
 
 from __future__ import annotations
@@ -63,6 +64,13 @@ EMAIL = "pages/email.toml"
 ABOUT = "pages/about.toml"
 STEP_E7_FILES = (UPDATES,)
 
+# What step T3 added to the good fixture: ten invented events and one
+# invented wave. Two of the events have a source of role `register`, one from
+# each register used for data.
+EVENTS = "data/events"
+WAVES = "data/waves"
+STEP_T3_FILES = (EVENTS, WAVES)
+
 
 def copy_good(folder: Path) -> Path:
     """A fresh copy of the good fixture, to break one thing in."""
@@ -85,9 +93,14 @@ def copy_counts(folder: Path) -> Path:
 
     The list of updates, which step E7 added, names a chart. So it is left
     out with the charts.
+
+    The events and the wave, which step T3 added, are left out too. Two of
+    the events have a source of role `register`, so a register that is no
+    longer used for data would be refused in them. `tests/test_timeline.py`
+    looks at what a fault in a register does to the events.
     """
     root = copy_good(folder)
-    for name in STEP_E6_FILES + STEP_E7_FILES:
+    for name in STEP_E6_FILES + STEP_E7_FILES + STEP_T3_FILES:
         path = root / name
         if path.is_dir():
             shutil.rmtree(path)
@@ -102,7 +115,8 @@ def copy_registers(folder: Path) -> Path:
 
     It is for the tests of a register's file by itself. The count files and
     the fetch log are left out, so that a fault in a register gives the one
-    refusal that its own check gives. So are the files that step E6 added.
+    refusal that its own check gives. So are the files that steps E6, E7 and
+    T3 added.
     `tests/test_counts.py` looks at what a fault in a register does to the
     count files and to the log.
     """

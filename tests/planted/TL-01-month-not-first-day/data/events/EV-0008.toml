@@ -1,0 +1,92 @@
+# Invented example. Every body, page, date and event here is made up. Its date is the month it happened, in the source's words, and one of its sources was not opened.
+# Planted bad example for TL-01 (event-format). It is a copy of tests/fixtures/good with one thing broken: the event's precision is `month`, and its date is the second day of the month.
+id = "EV-0008"
+kind = "incident"
+title = "A university says intruders entered its research network"
+sentence = "Example University says that intruders entered its research network in early March 2031, and a press report links the intrusion to AI agents."
+date = 2031-03-02
+date_is = "happened"
+precision = "month"
+date_text = "early March 2031"
+ai_line = "Others link it to AI."
+wave = ["W-000"]
+included_by = [2, 3, 4]
+responds_to = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example University"
+title = "A note on our research network"
+url = "https://university.example/news/research-network"
+published_text = "March 2031"
+kind = "platform_statement"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-04-22
+how = "full_text"
+covered = "the whole note"
+
+[[sources]]
+key = "s2"
+publisher = "Example Daily"
+title = "Two university intrusions may be one"
+url = "https://daily.example/news/university-intrusions"
+published = 2031-03-18
+kind = "press"
+role = "secondary"
+
+[[sources.readings]]
+key = "rd2"
+by = "ai-compiler"
+on = 2031-04-22
+how = "tool_summary"
+covered = "the tool's account of what the report says about the two intrusions and about AI agents"
+
+[[sources]]
+key = "s3"
+publisher = "Example Security Forum"
+title = "A thread on the university intrusion"
+url = "https://forum.example/threads/university-intrusion"
+published = 2031-03-16
+kind = "aggregator"
+role = "secondary"
+readings = []
+not_opened = "not_tried"
+
+[[ai]]
+source = "s1"
+says = "not_mentioned"
+hedged = false
+rests_on = ["rd1"]
+
+[[ai]]
+source = "s2"
+says = "used"
+quote = "the intruders used AI agents, according to people briefed on the case"
+hedged = true
+rests_on = ["rd2"]
+
+[[same_as]]
+event = "EV-0007"
+source = "s2"
+quote = "may be the same intrusion that Example Cloud described"
+rests_on = ["rd2"]
+
+[[parties]]
+key = "p-university"
+name = "Example University"
+kind = "organisation"
+roles = ["venue"]
+
+[publication]
+state = "draft"
+last_checked = 2031-04-22
+last_checked_by = "ai-compiler"
+
+[[publication.replies]]
+party = "p-university"
+state = "not_sent"

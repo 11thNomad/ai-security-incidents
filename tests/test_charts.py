@@ -282,10 +282,13 @@ def test_a_register_made_only_linked_is_refused_in_its_count_file_chart_and_comp
 ) -> None:
     root = copy_good(tmp_path)
     change(root, OBSERVATORY, 'use = "data"', 'use = "linked_only"')
+    # Since step T3, the invented event with a source of role `register` from
+    # this register is refused as well.
     assert refused(validate(root)) == {
         ("CK-43", "data/counts/example-observatory/2031-05-03.toml", "register"),
         ("CK-53", BARS_CHART, "register"),
         ("CK-51", COMPARISON, "series[2].register"),
+        ("TL-08", "data/events/EV-0000.toml", "sources[2].publisher"),
     }
 
 

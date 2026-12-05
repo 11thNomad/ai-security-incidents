@@ -41,8 +41,20 @@ It also built the part of CK-11 that the page texts need: the address inside
 a link written `[words](address)` may stand in a text of a file under
 `pages/`, and a link in any other file is refused.
 
+Step T3 built five of the six mechanical checks of the timeline that the
+spec names under "What the timeline adds, as its steps build it": TL-01,
+TL-02, TL-03, TL-05 and TL-08. It built the part of TL-08 that the spec
+defines, and not its second part, on copied fields, which waits for step T5.
+It did not build TL-09: an event's file has no field for the `maker_named`
+line, and the line stands on the event's page, which step T6 builds. The
+module `timeline` works out which events need the line. TL-11 and TL-12 are
+site checks, for step T6. The step also taught CK-28 the references that an
+event holds, as it holds them for an entry: a source, a reading, a party, a
+response and another event.
+
 Written by an AI builder session (Claude) in step E2, and in step E3, and for
-the corrections after steps E3, E4 and E5, and in step E6 and step E7.
+the corrections after steps E3, E4 and E5, and in step E6 and step E7, and in
+step T3.
 """
 
 from __future__ import annotations
@@ -52,7 +64,7 @@ import json
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 
-from fleetrecord import detect, fields, formats, imports
+from fleetrecord import detect, fields, formats, imports, timeline
 from fleetrecord.hashing import content_hash
 from fleetrecord.registers import (
     first_read_in_full,
@@ -95,10 +107,19 @@ class Tree:
                 self.shapes[file.path] = compare(file_format.table, file.content)
         self.readers = self._readers()
         # A register is known by its file's name. CK-27 holds the `key` field to it.
-        self.register_keys = {
+        self.register_keys = self._names(formats.REGISTER)
+        # Since step T3: an event and a wave are known by their files' names,
+        # as a register is. CK-27 holds the `id` field to it.
+        self.event_ids = self._names(formats.EVENT)
+        self.wave_ids = self._names(formats.WAVE)
+
+    def _names(self, file_format: formats.Format) -> set[str]:
+        """The names, without `.toml`, of the files that have one format,
+        whether or not they could be read."""
+        return {
             file.path.rsplit("/", 1)[-1].removesuffix(".toml")
             for file in self.files
-            if formats.format_of(file.path) is formats.REGISTER
+            if formats.format_of(file.path) is file_format
         }
 
     def readable(self) -> list[File]:
@@ -334,12 +355,48 @@ def schema(tree: Tree) -> Iterator[Refusal]:
 
 # CK-28
 
-# What lists each kind of thing a file can point to.
+# What lists each kind of thing a file can point to. Step T3 added the last
+# five, for the references that an event holds.
 LISTED_BY = {
     "reader": "the record file",
     "series": "the register's file",
     "register": "`data/registers/`",
+    "source": "the file's `sources`",
+    "reading": "the readings of the file's sources",
+    "party": "the file's `parties`",
+    "response": "the file's `responses`",
+    "event": "`data/events/`",
 }
+
+# The kinds of thing that a file lists for itself, each with where its items
+# stand. An event has no `responses`, so it lists none.
+LOCAL = {
+    "source": (("sources",),),
+    "reading": (("sources", "readings"),),
+    "party": (("parties",),),
+    "response": (("responses",),),
+}
+
+
+def _local_keys(content: dict, kind: str) -> set[str]:
+    """The keys that a file gives to the items of one kind: its sources, the
+    readings of its sources, its parties or its responses."""
+    found = set()
+    for names in LOCAL[kind]:
+        items: list = [content]
+        for name in names:
+            items = [
+                inner
+                for item in items
+                if isinstance(item, dict) and isinstance(item.get(name), list)
+                for inner in item[name]
+            ]
+        found |= {
+            item["key"]
+            for item in items
+            if isinstance(item, dict) and isinstance(item.get("key"), str)
+        }
+    return found
 
 
 def cross_reference(tree: Tree) -> Iterator[Refusal]:
@@ -355,14 +412,27 @@ def cross_reference(tree: Tree) -> Iterator[Refusal]:
     are CK-53's and CK-51's, which the spec names for them. The chart that an
     update names is CK-56's, which the spec names for it since step E7 built
     the list of updates.
+
+    Since step T3, an event's references are read as an entry's are: a key in
+    `rests_on` must be the key of a reading of one of the file's sources; a
+    source, a party or a response that an item names must be one the file
+    gives; and the event that a `same_as` item names must have a file under
+    `data/events/`. The source of an `ai` item is TL-02's, and every
+    reference of a `responds_to` item but its readings, and each wave an
+    event names, are TL-05's, which the spec names for them.
     """
     for path, shape in tree.shapes.items():
         series = _series_of_register(tree, path)
+        content = next(file.content for file in tree.readable() if file.path == path)
         for kind, key, field in shape.references:
             if kind == "reader":
                 known = tree.readers
             elif kind == "register":
                 known = tree.register_keys
+            elif kind == "event":
+                known = tree.event_ids
+            elif kind in LOCAL:
+                known = _local_keys(content, kind)
             else:
                 known = series
             if known is not None and key not in known:
@@ -1140,6 +1210,326 @@ def one_chart_per_email(tree: Tree) -> Iterator[Refusal]:
                 )
 
 
+# The checks of the timeline, built in step T3. Each follows its row under
+# "What the timeline adds, as its steps build it".
+
+
+def _event_files(tree: Tree) -> list[File]:
+    """The readable files of the timeline's events."""
+    return tree.of_format(formats.EVENT)
+
+
+def _own_name(file: File) -> str:
+    """A file's name without `.toml`. CK-27 holds an event's `id` to it."""
+    return file.path.rsplit("/", 1)[-1].removesuffix(".toml")
+
+
+def _sources_by_key(event: dict) -> dict[str, dict]:
+    """An event's sources, each under its key."""
+    listed = event.get("sources")
+    return {
+        source["key"]: source
+        for source in (listed if isinstance(listed, list) else [])
+        if isinstance(source, dict) and isinstance(source.get("key"), str)
+    }
+
+
+def _reading_keys(source: dict) -> set[str] | None:
+    """The keys of a source's readings, or `None` when its `readings` is not
+    a list, which is CK-27's."""
+    readings = source.get("readings")
+    if not isinstance(readings, list):
+        return None
+    return {
+        reading["key"]
+        for reading in readings
+        if isinstance(reading, dict) and isinstance(reading.get("key"), str)
+    }
+
+
+def _items(event: dict, name: str) -> Iterator[tuple[int, dict]]:
+    """Each item of a list of an event that is a table, with its position."""
+    listed = event.get(name)
+    for position, item in enumerate(listed if isinstance(listed, list) else []):
+        if isinstance(item, dict):
+            yield position, item
+
+
+# TL-01
+
+
+def event_format(tree: Tree) -> Iterator[Refusal]:
+    """An event without its ID, kind, title, sentence, date, `date_is`,
+    precision, a source, an `ai` item or `included_by`; a value outside its
+    list; a date in the future; a `date` that is not the first day of its
+    month or year where the precision is `month` or `year`.
+
+    The format names this check as the owner of the first two parts, for the
+    fields that the timeline adds. A date of the wrong kind is CK-27's.
+
+    "A date in the future" is read here against the event's own file, and not
+    against a clock: a date after the event's `publication.last_checked`, the
+    day a reader last compared the event with its sources. On that day the
+    date had not yet come. The validator reads no clock, so that the build,
+    which runs it, reads none either, and so that the invented events, set
+    in 2031, pass. Step T3's report puts that reading to the owner.
+    """
+    yield from tree.problems("TL-01")
+    for file in _event_files(tree):
+        event = file.content
+        day, precision = event.get("date"), event.get("precision")
+        if type(day) is not datetime.date:
+            continue
+        if precision in ("month", "year") and not timeline.first_of_period(day, precision):
+            yield Refusal(
+                file.path,
+                "TL-01",
+                "date",
+                f"is not the first day of its {precision}: where the precision is "
+                f"`{precision}`, the date is the first day of the {precision}",
+            )
+        publication = event.get("publication")
+        checked = publication.get("last_checked") if isinstance(publication, dict) else None
+        if type(checked) is datetime.date and day > checked:
+            yield Refusal(
+                file.path,
+                "TL-01",
+                "date",
+                "is in the future: it is after the event's `publication.last_checked`, the day "
+                "a reader last checked the event against its sources",
+            )
+
+
+# TL-02
+
+
+def ai_part_quoted(tree: Tree) -> Iterator[Refusal]:
+    """An `ai` item whose source is not in its event, or that nobody has
+    read; an item other than `not_mentioned` without a quote; a quote of more
+    than 15 words.
+
+    The format names this check as the owner of an item's `source` when it
+    is absent. A source "nobody has read" is one whose `readings` is empty.
+    A quote's words are the runs of characters between spaces.
+    """
+    yield from tree.problems("TL-02")
+    for file in _event_files(tree):
+        event = file.content
+        sources = _sources_by_key(event)
+        for position, item in _items(event, "ai"):
+
+            def refuse(message: str, *names: str) -> Refusal:
+                return Refusal(file.path, "TL-02", fields.show(("ai", position, *names)), message)
+
+            source = item.get("source")
+            if isinstance(source, str):
+                if source not in sources:
+                    yield refuse(
+                        f"names the source {json.dumps(source)}, which is not a source of this "
+                        "event",
+                        "source",
+                    )
+                elif _reading_keys(sources[source]) == set():
+                    yield refuse(
+                        f"names the source {json.dumps(source)}, which nobody has read: it has no "
+                        "reading, and a source nobody has read has no `ai` item",
+                        "source",
+                    )
+            quote = item.get("quote")
+            if item.get("says") in timeline.SAYS and item.get("says") != timeline.NOT_MENTIONED:
+                if "quote" not in item:
+                    yield refuse(
+                        f"says `{item['says']}` and has no quote: such an item gives the "
+                        "source's own words"
+                    )
+                elif isinstance(quote, str) and not quote.strip():
+                    yield refuse("is empty", "quote")
+            if isinstance(quote, str) and len(quote.split()) > timeline.QUOTE_WORDS:
+                yield refuse(
+                    f"holds {len(quote.split())} words: a quote is one short phrase of no more "
+                    f"than {timeline.QUOTE_WORDS} words",
+                    "quote",
+                )
+
+
+# TL-03
+
+
+def ai_line_computed(tree: Tree) -> Iterator[Refusal]:
+    """A stored `ai_line` that is not the one the rule under "Timeline point
+    2" gives.
+
+    The module `timeline` works the line out from the event's `ai` items and
+    the roles of its sources, with no judgement. An event whose items or
+    sources the rule cannot read is left to the checks that own those faults:
+    TL-01, TL-02 and CK-27. So is an event with no `ai` item, and a stored line
+    that is not a string.
+    """
+    for file in _event_files(tree):
+        event = file.content
+        stored, items = event.get("ai_line"), event.get("ai")
+        if not isinstance(stored, str) or not isinstance(items, list) or not items:
+            continue
+        computed = timeline.ai_line(event)
+        if computed is not None and stored != computed:
+            yield Refusal(
+                file.path,
+                "TL-03",
+                "ai_line",
+                "is not the line that the rule under \"Timeline point 2\" gives for this "
+                f"event's `ai` items, which is {json.dumps(computed)}",
+            )
+
+
+# TL-05
+
+
+def link_named(tree: Tree) -> Iterator[Refusal]:
+    """A `responds_to` item without a source of its event, a quote or a
+    reading; one that points to an event dated later, to itself, or to no
+    event; a wave in its `wave` list that does not exist.
+
+    The format names this check as the owner of an item's `event`, `source`,
+    `quote` and `rests_on` when one is absent or empty.
+
+    An item is "without a reading" when its `rests_on` names no reading of
+    the item's own source, the source whose words name the earlier event. A
+    key in `rests_on` that names no reading at all is CK-28's, and this check
+    then says nothing of the item's readings.
+
+    An event is "dated later" when the first day its date covers is after the
+    last day the later event's date covers. So an event of precision `month`
+    may name an event of a day in the same month. An event exists, and a
+    wave does, when it has a file under `data/events/` or `data/waves/`.
+    """
+    yield from tree.problems("TL-05")
+    events = {_own_name(file): file.content for file in _event_files(tree)}
+    for file in _event_files(tree):
+        event, own = file.content, _own_name(file)
+        sources = _sources_by_key(event)
+        readings = {key: _reading_keys(source) or set() for key, source in sources.items()}
+        every_reading = set().union(*readings.values())
+        own_period = timeline.event_period(event)
+        for position, item in _items(event, "responds_to"):
+
+            def refuse(message: str, name: str) -> Refusal:
+                return Refusal(
+                    file.path, "TL-05", fields.show(("responds_to", position, name)), message
+                )
+
+            source = item.get("source")
+            if isinstance(source, str) and source.strip() and source not in sources:
+                yield refuse(
+                    f"names the source {json.dumps(source)}, which is not a source of this event",
+                    "source",
+                )
+            rests_on = item.get("rests_on")
+            if (
+                isinstance(source, str)
+                and source in sources
+                and isinstance(rests_on, list)
+                and all(isinstance(key, str) for key in rests_on)
+                and set(rests_on) <= every_reading
+                and not set(rests_on) & readings[source]
+            ):
+                yield refuse(
+                    f"names no reading of the source {json.dumps(source)}, whose words name the "
+                    "earlier event",
+                    "rests_on",
+                )
+            target = item.get("event")
+            if not isinstance(target, str) or not target.strip():
+                continue
+            if target == own:
+                yield refuse("points to this event itself", "event")
+            elif target not in tree.event_ids:
+                yield refuse(
+                    f"names the event {json.dumps(target)}, which has no file under "
+                    "`data/events/`",
+                    "event",
+                )
+            else:
+                earlier = timeline.event_period(events.get(target) or {})
+                if own_period is not None and earlier is not None and earlier[0] > own_period[1]:
+                    yield refuse(
+                        f"points to {target}, which is dated later than this event: an event "
+                        "responds only to an event dated on or before its own date",
+                        "event",
+                    )
+        waves = event.get("wave")
+        for position, wave in enumerate(waves if isinstance(waves, list) else []):
+            if isinstance(wave, str) and wave not in tree.wave_ids:
+                yield Refusal(
+                    file.path,
+                    "TL-05",
+                    fields.show(("wave", position)),
+                    f"names the wave {json.dumps(wave)}, which has no file under `data/waves/`",
+                )
+
+
+# TL-08
+
+
+def register_fields_only(tree: Tree) -> Iterator[Refusal]:
+    """A source of role `register` from a register whose `use` is not `data`,
+    or whose licence is not open.
+
+    The spec does not say how a source shows which register it is from. Step
+    T3 reads it from the source's `publisher`: a source of role `register` is
+    from each register whose file gives the same `publisher`, word for word.
+    One that names the publisher of no register under `data/registers/` is
+    refused as well, because no file shows that its register is used for data
+    under an open licence. Step T3's report puts that reading to the owner.
+
+    One fault gives one refusal. A register used for data whose licence is not
+    marked open is refused by CK-39, and one whose `use` or `open_licence` is
+    missing or out of shape is refused by CK-27. So this check refuses a
+    source for its register only when the register's `use` is `linked_only`
+    or `left_out`, as CK-43 does for a count file. It never refuses for the
+    licence alone: when the `use` is `data`, CK-39 or CK-27 already refuses a
+    licence that is not marked open.
+
+    The second part of the check, "a copied field that "Timeline point 4"
+    does not list", is not built. An event's file has no field for copied
+    fields. Step T5 keeps them, in a file of its own beside each count file.
+    Step T3's report puts that to the owner.
+    """
+    registers = [
+        file for file in tree.of_format(formats.REGISTER) if isinstance(file.content, dict)
+    ]
+    for file in _event_files(tree):
+        for position, source in _items(file.content, "sources"):
+            publisher = source.get("publisher")
+            if source.get("role") != "register" or not isinstance(publisher, str):
+                continue
+            where = fields.show(("sources", position, "publisher"))
+            matched = [one for one in registers if one.content.get("publisher") == publisher]
+            if not matched:
+                yield Refusal(
+                    file.path,
+                    "TL-08",
+                    where,
+                    "names the publisher of no register under `data/registers/`: a source of "
+                    "role `register` is a record of a register used for data, under an open "
+                    "licence",
+                )
+            for register in matched:
+                use = register.content.get("use")
+                if use in NOT_FOR_DATA:
+                    yield Refusal(
+                        file.path,
+                        "TL-08",
+                        where,
+                        f"is the publisher of the register {json.dumps(_own_name(register))}, "
+                        f"whose `use` is `{use}`: a source of role `register` is a record of a "
+                        "register used for data, under an open licence",
+                    )
+
+
+# TL-09 is not built, as the note at the top says. `timeline.maker_events`
+# works out which events carry the `maker_named` line.
+
+
 # In the order of their IDs.
 CHECKS: tuple[Check, ...] = (
     Check("CK-07", "ip-address", ip_address),
@@ -1161,4 +1551,9 @@ CHECKS: tuple[Check, ...] = (
     Check("CK-53", "chart-one-register", chart_one_register),
     Check("CK-55", "charts-flat", charts_flat),
     Check("CK-56", "one-chart-per-email", one_chart_per_email),
+    Check("TL-01", "event-format", event_format),
+    Check("TL-02", "ai-part-quoted", ai_part_quoted),
+    Check("TL-03", "ai-line-computed", ai_line_computed),
+    Check("TL-05", "link-named", link_named),
+    Check("TL-08", "register-fields-only", register_fields_only),
 )

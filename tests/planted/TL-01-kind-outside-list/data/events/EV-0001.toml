@@ -1,0 +1,43 @@
+# Invented example. Every body, page, date and event here is made up. It is EV-0001 of the invented chain under "Timeline point 3".
+# Planted bad example for TL-01 (event-format). It is a copy of tests/fixtures/good with one thing broken: the event's kind is `advisory`, which is not one of the five kinds.
+id = "EV-0001"
+kind = "advisory"
+title = "The Example Standards Office sets its final timeline for quantum-resistant cryptography"
+sentence = "The Example Standards Office says in a notice that it has set the final dates by which operators should move to quantum-resistant cryptography."
+date = 2031-01-15
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source does not mention AI."
+included_by = [2, 3, 4]
+responds_to = []
+same_as = []
+parties = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example Standards Office"
+title = "Final timeline for quantum-resistant cryptography"
+url = "https://standards.example/notices/quantum-resistant-timeline"
+published = 2031-01-15
+kind = "government_statement"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-03-06
+how = "full_text"
+covered = "the whole notice"
+
+[[ai]]
+source = "s1"
+says = "not_mentioned"
+hedged = false
+rests_on = ["rd1"]
+
+[publication]
+state = "draft"
+last_checked = 2031-03-06
+last_checked_by = "ai-compiler"
+replies = []

@@ -2501,7 +2501,8 @@ MOCKUP_NAME_MAX_WORDS = 5
 
 # Dates other than 2031 that the proposal may give: the owner's words and the
 # decisions it quotes, and the second register's method page and its reading.
-TIMELINE_ISO_DATES = {"2026-11-23", "2026-11-29", "2026-12-03", "2026-12-04"}
+# Since step T3, the day that step built the formats and five checks.
+TIMELINE_ISO_DATES = {"2026-11-23", "2026-11-29", "2026-12-03", "2026-12-04", "2026-12-05"}
 TIMELINE_WORDED_DATES = {"30 November 2026", "March 2026"}
 
 # Terms the proposal would add. It names them, and nothing outside it does.
@@ -2583,8 +2584,10 @@ def test_the_timeline_section_keeps_its_terms_inside_it_and_the_status_points_to
     assert section not in rest
     for term in TIMELINE_ONLY_THERE:
         assert term in section, f"the section no longer names {term!r}"
-    # Nothing of the timeline is built yet, so its fields, IDs, checks and
-    # pages are still named only inside it.
+    # Until step T3 nothing of the timeline was built, so its fields, IDs,
+    # checks and pages were named only inside it. Step T3 built its formats
+    # and five of its checks. The sentences outside the section that say so
+    # name none of those terms, so they are still named only inside it.
     leaked = [term for term in TIMELINE_ONLY_THERE if term in rest]
     assert leaked == []
     # The status paragraph says the owner approved it, and what it said before.
@@ -2734,9 +2737,16 @@ def test_the_spec_says_what_is_built_now_that_step_e8_and_the_step_before_the_qu
         "data, with its count file and its line in the fetch log, and the readings of the data "
         "registers' licences and terms of that day; and what step T2 wrote on 2026-12-04: the "
         "second register's `records`, series `definition` and `note`, rewritten in the study's "
-        "own words from the readings of that day, and the comparison's note with them. Nothing "
-        "else the spec describes is built yet. Nothing of the timeline is built: no event, no "
-        "wave, no page of it and no check of it."
+        "own words from the readings of that day, and the comparison's note with them; and what "
+        "step T3 built on 2026-12-05: the formats of the timeline's events and waves in the "
+        "validator, five of the timeline's mechanical checks, and invented events and an invented "
+        "wave in the tests' good fixture. Nothing else the spec describes is built yet. Of the "
+        "timeline, no real event or wave exists, and no page of it is built."
+    ) in top
+    assert (
+        "The second and the fourth were brought up to date again on 2026-12-05, after step T3. "
+        "Until then the second did not name what step T3 built, and the fourth said that nothing "
+        "of the timeline is built: no event, no wave, no page of it and no check of it."
     ) in top
     assert (
         "The second was brought up to date again on 2026-12-01, for the design step. Until then it "
@@ -6001,8 +6011,9 @@ def test_readme_says_what_step_e3_built_and_what_step_e5_fetched() -> None:
     # correction after step E5 removed the one for CK-44, which it withdrew.
     # Step E6 planted four, one for each check it built, and replaced the one
     # for CK-43. Step E7 planted six: one for CK-16, two for CK-21, one for
-    # CK-56, and two for the part of CK-11 it built.
-    assert len(planted) == 29 and "holds twenty-nine planted bad examples" in readme
+    # CK-56, and two for the part of CK-11 it built. Step T3 planted twenty, one
+    # for each way each of the five checks it built refuses.
+    assert len(planted) == 49 and "holds forty-nine planted bad examples" in readme
     mechanical = [check for check in checks() if check["kind"] == "mechanical"]
     built = [
         check

@@ -17,7 +17,12 @@ the validator is asked for a release. So an example planted for such a check
 is validated as a release. Every other example is validated as before. Step
 E6 added that.
 
-Written by an AI builder session (Claude) in step E2, and in step E6.
+Since step T3 the validator builds checks of the timeline too, whose IDs
+start with `TL-`, such as TL-01. Their examples are named in the same way, as
+in `TL-01-no-sentence`.
+
+Written by an AI builder session (Claude) in step E2, and in step E6, and in
+step T3.
 """
 
 from __future__ import annotations
@@ -30,7 +35,7 @@ from fleetrecord.checks import CHECKS
 from fleetrecord.validator import validate
 
 FOLDER = ("tests", "planted")
-EXAMPLE_NAME = re.compile(r"(CK-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*")
+EXAMPLE_NAME = re.compile(r"((?:CK|TL)-\d{2})-[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
 @dataclass(frozen=True)

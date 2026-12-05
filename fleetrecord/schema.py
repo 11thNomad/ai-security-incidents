@@ -16,6 +16,12 @@ are not fixed. The correction after step E4 added a field that a file may give
 only beside one value of another field. Step E6 let a check other than the
 schema check own a string's faults, and let a list name the fewest items it
 holds.
+
+Step T3 added three things, for the format of a timeline event: a check
+other than the schema check may own a list's fault of holding too few items;
+a whole number may have a largest value; and a field may be refused beside
+one value of another field of the same table, where until then only a
+top-level field could decide that.
 """
 
 from __future__ import annotations
@@ -78,24 +84,34 @@ class Moment:
 
 @dataclass(frozen=True)
 class Whole:
-    """A whole number: an integer that is not less than `least`.
+    """A whole number: an integer that is not less than `least`, and, when
+    `most` is given, not more than `most`.
 
     `owner` is the check that refuses any other value. It is the schema check
-    unless another check names the value as its own.
+    unless another check names the value as its own. Step T3 added `most`, for
+    the numbers of the inclusion rules that an event meets.
     """
 
     least: int = 0
     owner: str = "CK-27"
+    most: int | None = None
 
 
 @dataclass(frozen=True)
 class ListOf:
     """A list whose items all take one kind of value. `least` is the fewest
     items it may hold. Step E6 added it, for a chart's `series`, which holds
-    one or more."""
+    one or more.
+
+    `owner` is the check that refuses a list that holds fewer than `least`
+    items. It is the schema check unless another check names the fault as its
+    own. Step T3 added it: TL-01 refuses an event without a source, an `ai`
+    item or an inclusion rule.
+    """
 
     item: Value
     least: int = 0
+    owner: str = "CK-27"
 
 
 @dataclass(frozen=True)
@@ -138,6 +154,11 @@ class Field:
     may give only when its top-level field of that name has that value. The
     schema check refuses the field anywhere else. The correction after step
     E4 added it, for a register's `items_key`.
+
+    `not_beside` is a pair, such as `("says", "not_mentioned")`, for a field
+    that a table may not give when another field of the same table has that
+    value. The schema check refuses it there. Step T3 added it: an `ai` item
+    that says a source does not mention AI "has no quote".
     """
 
     value: Value
@@ -145,6 +166,7 @@ class Field:
     owner: str = "CK-27"
     filled: bool = False
     only: tuple[str, str] | None = None
+    not_beside: tuple[str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -210,6 +232,16 @@ def _compare_table(table: Table, value: dict, path: FieldPath, top: dict, shape:
                 )
             )
             continue
+        if spec.not_beside is not None and value.get(spec.not_beside[0]) == spec.not_beside[1]:
+            other, unwanted = spec.not_beside
+            shape.problems.append(
+                Problem(
+                    "CK-27",
+                    here,
+                    f"is not allowed here: it is not allowed beside `{other} = \"{unwanted}\"`",
+                )
+            )
+            continue
         if spec.filled and isinstance(value[name], str) and not value[name].strip():
             shape.problems.append(Problem(spec.owner, here, "is empty"))
             continue
@@ -253,8 +285,17 @@ def _compare_value(spec: Value, value: object, path: FieldPath, top: dict, shape
             )
     elif isinstance(spec, Whole):
         # `true` is an `int` to Python, and it is not a number here.
-        if type(value) is not int or value < spec.least:
-            words = "a whole number" if spec.least == 0 else f"a whole number from {spec.least}"
+        if (
+            type(value) is not int
+            or value < spec.least
+            or (spec.most is not None and value > spec.most)
+        ):
+            if spec.most is not None:
+                words = f"a whole number from {spec.least} to {spec.most}"
+            elif spec.least == 0:
+                words = "a whole number"
+            else:
+                words = f"a whole number from {spec.least}"
             shape.problems.append(Problem(spec.owner, path, f"is not {words}"))
     elif isinstance(spec, ListOf):
         if not isinstance(value, list):
@@ -262,7 +303,9 @@ def _compare_value(spec: Value, value: object, path: FieldPath, top: dict, shape
             return
         if len(value) < spec.least:
             shape.problems.append(
-                Problem("CK-27", path, f"holds {len(value)} items, and it holds {spec.least} or more")
+                Problem(
+                    spec.owner, path, f"holds {len(value)} items, and it holds {spec.least} or more"
+                )
             )
         for position, item in enumerate(value):
             _compare_value(spec.item, item, (*path, position), top, shape)

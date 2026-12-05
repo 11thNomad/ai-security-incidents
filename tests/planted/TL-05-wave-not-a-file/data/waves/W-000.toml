@@ -1,0 +1,6 @@
+# Invented example. The wave, the console and the events in it are made up. It is the spec's invented wave under "Timeline point 1", with two members.
+id = "W-000"
+kind = "wave"
+title = "Intrusions that their reports tie to the Example Console"
+sentence = "The reports on each of these intrusions name the same open-source attack console, the Example Console."
+named_as = "the Example Console"

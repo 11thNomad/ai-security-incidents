@@ -34,9 +34,17 @@ its table under "The email".
 Step E8 gave the record file one optional field, `site_url`, the site's
 address, and made it the record file's one address field.
 
+Step T3 built two more: a timeline event, `data/events/EV-nnnn.toml`, and a
+wave, `data/waves/W-nnn.toml`, each following "Timeline point 1". Where that
+point gives a field of an event "as for an entry", the event takes the
+entry's fields as "The record format" gives them: its sources with their
+readings, its parties, its attributions and its `publication` table. Step E9
+has not built the entry's format or its checks. So those parts get the
+checks that are built, CK-27 and CK-28 among them, and none of step E9's.
+
 Written by an AI builder session (Claude) in step E2, and in step E3, and for
 the corrections after steps E3, E4 and E5, and in step E6, and for the
-correction after step E6, and in step E7, and in step E8.
+correction after step E6, and in step E7, and in step E8, and in step T3.
 """
 
 from __future__ import annotations
@@ -45,6 +53,7 @@ import datetime
 import re
 from dataclasses import dataclass
 
+from fleetrecord import timeline
 from fleetrecord.fields import ANY, FieldPattern
 from fleetrecord.schema import (
     Day,
@@ -395,7 +404,296 @@ UPDATES = Format(
     ),
 )
 
-FORMATS = (RECORD, REGISTER, COUNTS, FETCH_LOG, CHART, COMPARISON, PAGE, UPDATES)
+# The parts of an entry that a timeline event takes "as for an entry". Each
+# follows its table under "The record format". Step T3 wrote them for the
+# event. Step E9 builds the entry's own format and its checks.
+#
+# A field that "The record format" asks for only beside another field's value
+# is optional here: a source's `url`, `published` and `published_text`, its
+# `not_opened`, a party's `author_of`, an attribution's `party`, `model`,
+# `confirmed_by`, `quote`, `text` and `read`. The checks that ask for them,
+# CK-03, CK-05, CK-08 and CK-13 among them, are step E9's.
+#
+# A source's `revised` is left out. "The record format" gives it as "a list of
+# dates ... each with a `note`", and names no field for the date. Step T3's
+# report puts that to the owner. A source that gives it is refused as having
+# an unknown field.
+SOURCE_KINDS = (
+    "first_report",
+    "follow_up",
+    "attribution_report",
+    "operator_statement",
+    "platform_statement",
+    "government_statement",
+    "review",
+    "press",
+    "aggregator",
+    "dataset",
+    "public_log",
+    "reply",
+    "vendor_advisory",
+)
+NOT_OPENED = ("search_summaries_only", "refused", "unreadable", "not_tried")
+PARTY_KINDS = ("organisation", "author", "office")
+PARTY_ROLES = (
+    "operator",
+    "model_maker",
+    "venue",
+    "infrastructure",
+    "finder",
+    "reviewer",
+    "responder",
+    "vendor",
+)
+ATTRIBUTION_KINDS = ("operator", "model")
+BASES = ("operator_confirmation", "finders_hedged_words", "not_named")
+READ = ("first_hand", "second_hand", "unread")
+EVIDENCE = (
+    "operator_statement",
+    "platform_statement",
+    "self_identification",
+    "content",
+    "hosting",
+    "naming_artefact",
+    "shared_addresses",
+    "shared_targets",
+    "shared_tactics",
+    "timing",
+    "detector",
+    "benchmark_match",
+    "other",
+)
+STATES = ("draft", "publishable", "suspended", "withdrawn")
+REPLY_STATES = ("not_sent", "sent", "replied")
+
+# A reading of a source: one reader reading one source on one day in one way.
+SOURCE_READING = Table(
+    {
+        "key": Field(Text()),
+        "by": Field(Text(refers_to="reader")),
+        "on": Field(Day()),
+        "how": Field(Text(one_of=READING_KINDS)),
+        "covered": Field(Text()),
+    }
+)
+
+# A source's fields "as for an entry". A key in `known_through` is the key of
+# another source of the same file, and CK-28 refuses one that is not.
+SOURCE_FIELDS = {
+    "key": Field(Text()),
+    "publisher": Field(Text()),
+    "authors": Field(ListOf(Text()), needed=False),
+    "title": Field(Text(), needed=False),
+    "url": Field(Text(), needed=False),
+    "published": Field(Day(), needed=False),
+    "published_text": Field(Text(), needed=False),
+    "kind": Field(Text(one_of=SOURCE_KINDS)),
+    "readings": Field(ListOf(SOURCE_READING)),
+    "not_opened": Field(Text(one_of=NOT_OPENED), needed=False),
+    "not_opened_note": Field(Text(), needed=False),
+    "known_through": Field(ListOf(Text(refers_to="source")), needed=False),
+}
+
+PARTY = Table(
+    {
+        "key": Field(Text()),
+        "name": Field(Text()),
+        "kind": Field(Text(one_of=PARTY_KINDS)),
+        "roles": Field(ListOf(Text(one_of=PARTY_ROLES), least=1)),
+        "author_of": Field(ListOf(Text(refers_to="source")), needed=False),
+    }
+)
+
+# An attribution's `confirmed_by` names responses. An event has no
+# `responses`, so CK-28 refuses any key there. Step T3's report puts that to
+# the owner.
+ATTRIBUTION = Table(
+    {
+        "key": Field(Text()),
+        "kind": Field(Text(one_of=ATTRIBUTION_KINDS)),
+        "named": Field(Flag()),
+        "party": Field(Text(refers_to="party"), needed=False),
+        "model": Field(Text(), needed=False),
+        "basis": Field(Text(one_of=BASES)),
+        "confirmed_by": Field(ListOf(Text(refers_to="response")), needed=False),
+        "quote": Field(Text(), needed=False),
+        "text": Field(Text(), needed=False),
+        "scope": Field(Text(), needed=False),
+        "sources": Field(ListOf(Text(refers_to="source"))),
+        "rests_on": Field(ListOf(Text(refers_to="reading"))),
+        "read": Field(Text(one_of=READ), needed=False),
+        "evidence": Field(ListOf(Text(one_of=EVIDENCE), least=1)),
+        "hosting_only": Field(Flag()),
+        "note": Field(Text(), needed=False),
+    }
+)
+
+PUBLICATION = Table(
+    {
+        "state": Field(Text(one_of=STATES)),
+        "last_checked": Field(Day()),
+        "last_checked_by": Field(Text(refers_to="reader")),
+        "legal_view": Field(Day(), needed=False),
+        "owner_signoff": Field(Day(), needed=False),
+        "signed_hash": Field(Text(written=DIGEST), needed=False),
+        "replies": Field(
+            ListOf(
+                Table(
+                    {
+                        "party": Field(Text(refers_to="party")),
+                        "state": Field(Text(one_of=REPLY_STATES)),
+                        "notice_sent": Field(Day(), needed=False),
+                        "reply_received": Field(Day(), needed=False),
+                    }
+                )
+            )
+        ),
+        "notice": Field(Table({"date": Field(Day()), "text": Field(Text())}), needed=False),
+    }
+)
+
+EVENT_ID = Written(r"EV-[0-9]{4}", "an event's ID: `EV` and a hyphen, then four digits")
+WAVE_ID = Written(r"W-[0-9]{3}", "a wave's ID: `W` and a hyphen, then three digits")
+
+
+def _event_value(value: Text) -> Field:
+    """A field of an event that TL-01 asks for: its absence, and a value
+    outside its fixed list, are TL-01's."""
+    return Field(value, owner="TL-01")
+
+
+# `data/events/EV-nnnn.toml`: one event, as "Timeline point 1" gives it, with
+# the `ai` items of "Timeline point 2" and the `responds_to` items of
+# "Timeline point 3".
+#
+# TL-01 owns the absence of the ten things its row names: the ID, the kind,
+# the title, the sentence, the date, `date_is`, the precision, a source, an
+# `ai` item and an inclusion rule. It owns a value outside the fixed list of
+# a field that the timeline adds: `kind`, `date_is`, `precision`, a source's
+# `role`, an item's `says` and each inclusion rule's number. The fixed lists of
+# the parts "as for an entry" stay CK-27's, as they will be for an entry.
+#
+# TL-02 owns the absence of an `ai` item's `source`, because it refuses an
+# item whose source is not in its event. A quote beside `says =
+# "not_mentioned"` is CK-27's: that item "has no quote", so the field is not
+# allowed there.
+#
+# TL-05 owns every fault of a `responds_to` item's `event`, `source`, `quote`
+# and `rests_on`, and of each name in `wave`: their absence, an empty one, and
+# one that points to nothing. So none of those is marked as a reference here.
+#
+# A `same_as` item is "another event that may be the same act, with the reason
+# in the sources' words". The spec names no field for it. Step T3 reads it as
+# taking the four fields of a `responds_to` item: the event, the source of
+# this event whose words give the reason, the words as a quote, and the
+# readings they rest on. No mechanical check of the timeline reads it, so its
+# references are CK-28's. Step T3's report puts that to the owner.
+EVENT = Format(
+    name="a timeline event",
+    id_field="id",
+    address_fields=(("sources", ANY, "url"),),
+    run_rule_lifted=(("publication", "signed_hash"),),
+    table=Table(
+        {
+            "id": Field(Text(written=EVENT_ID), owner="TL-01"),
+            "kind": _event_value(Text(one_of=timeline.KINDS, owner="TL-01")),
+            "title": Field(Text(), owner="TL-01", filled=True),
+            "sentence": Field(Text(), owner="TL-01", filled=True),
+            "date": Field(Day(), owner="TL-01"),
+            "date_is": _event_value(Text(one_of=timeline.DATE_IS, owner="TL-01")),
+            "precision": _event_value(Text(one_of=timeline.PRECISIONS, owner="TL-01")),
+            "date_text": Field(Text(), needed=False, filled=True),
+            "sources": Field(
+                ListOf(
+                    Table(
+                        {
+                            **SOURCE_FIELDS,
+                            "role": Field(Text(one_of=timeline.ROLES, owner="TL-01")),
+                        }
+                    ),
+                    least=1,
+                    owner="TL-01",
+                ),
+                owner="TL-01",
+            ),
+            "ai": Field(
+                ListOf(
+                    Table(
+                        {
+                            "source": Field(Text(), owner="TL-02"),
+                            "says": Field(Text(one_of=timeline.SAYS, owner="TL-01")),
+                            "quote": Field(
+                                Text(), needed=False, not_beside=("says", timeline.NOT_MENTIONED)
+                            ),
+                            "hedged": Field(Flag()),
+                            "rests_on": Field(ListOf(Text(refers_to="reading"))),
+                        }
+                    ),
+                    least=1,
+                    owner="TL-01",
+                ),
+                owner="TL-01",
+            ),
+            "ai_line": Field(Text()),
+            "responds_to": Field(
+                ListOf(
+                    Table(
+                        {
+                            "event": Field(Text(), owner="TL-05", filled=True),
+                            "source": Field(Text(), owner="TL-05", filled=True),
+                            "quote": Field(Text(), owner="TL-05", filled=True),
+                            "rests_on": Field(ListOf(Text(refers_to="reading")), owner="TL-05"),
+                        }
+                    )
+                )
+            ),
+            "same_as": Field(
+                ListOf(
+                    Table(
+                        {
+                            "event": Field(Text(refers_to="event")),
+                            "source": Field(Text(refers_to="source")),
+                            "quote": Field(Text(), filled=True),
+                            "rests_on": Field(ListOf(Text(refers_to="reading"))),
+                        }
+                    )
+                )
+            ),
+            "wave": Field(ListOf(Text()), needed=False),
+            "included_by": Field(
+                ListOf(
+                    Whole(least=timeline.FIRST_RULE, most=timeline.LAST_RULE, owner="TL-01"),
+                    least=1,
+                    owner="TL-01",
+                ),
+                owner="TL-01",
+            ),
+            "parties": Field(ListOf(PARTY)),
+            "attributions": Field(ListOf(ATTRIBUTION)),
+            "publication": Field(PUBLICATION),
+        }
+    ),
+)
+
+# `data/waves/W-nnn.toml`: a set of events whose own sources each name the
+# same campaign, tool or actor, by the same name. "Timeline point 1" gives
+# its five fields. No mechanical check of the timeline names a wave's own
+# fields, so its format is CK-27's, as every other file's is.
+WAVE = Format(
+    name="a wave",
+    id_field="id",
+    table=Table(
+        {
+            "id": Field(Text(written=WAVE_ID)),
+            "kind": Field(Text(one_of=("wave",))),
+            "title": Field(Text(), filled=True),
+            "sentence": Field(Text(), filled=True),
+            "named_as": Field(Text(), filled=True),
+        }
+    ),
+)
+
+FORMATS = (RECORD, REGISTER, COUNTS, FETCH_LOG, CHART, COMPARISON, PAGE, UPDATES, EVENT, WAVE)
 
 RECORD_PATH = "data/record.toml"
 FETCH_LOG_PATH = "data/fetches.toml"
@@ -407,6 +705,9 @@ COUNT_FILES = ("data", "counts")
 CHARTS = ("data", "charts")
 COMPARISONS = ("data", "comparisons")
 PAGES = ("pages",)
+# Since step T3: the timeline's events and waves.
+EVENTS = ("data", "events")
+WAVES = ("data", "waves")
 
 
 def register_path(key: str) -> str:
@@ -471,4 +772,8 @@ def format_of(path: str) -> Format | None:
         return COMPARISON
     if parts[:1] == PAGES and len(parts) == 2:
         return PAGE
+    if parts[:2] == EVENTS and len(parts) == 3:
+        return EVENT
+    if parts[:2] == WAVES and len(parts) == 3:
+        return WAVE
     return None

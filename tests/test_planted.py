@@ -19,6 +19,13 @@ CK-51 and CK-53 too. Step E6 replaced it with an example for the second part
 of CK-43, which reads a third register, one that asked to be left out. The
 example for CK-52 removes a file, and is validated as a release, because
 CK-52 holds only for one.
+
+Step T3 built five of the timeline's checks: TL-01, TL-02, TL-03, TL-05 and
+TL-08. They are in the table under "What the timeline adds, as its steps
+build it", which has no column for the step that plants each example. It
+planted one example for each way each of them refuses, and added the events
+and the wave to the good fixture, and so to every example. The example for
+TL-05 that points to no event removes a file, as the example for CK-52 does.
 """
 
 from __future__ import annotations
@@ -48,7 +55,7 @@ from support import (
     run_command,
 )
 from test_spec import checks as spec_checks
-from test_spec import refused_names
+from test_spec import read, refused_names, subsection_body, table_with_header
 
 PLANTED = REPO_ROOT / "tests" / "planted"
 EXAMPLES = sorted(path.name for path in PLANTED.iterdir() if path.is_dir())
@@ -60,11 +67,22 @@ STEPS_DONE = {"E2", "E3", "E6", "E7"}
 # CK-48 reads the package's modules, and the good fixture has none.
 ADDS_A_FILE = {"CK-48-module-imports-network": "fleetrecord/tally.py"}
 
-# The one example that removes a file of the good fixture, the file it
-# removes, and the file that says what was broken. The record has no
-# comparison, and CK-52 refuses the folder that lacks one.
+# The two examples that remove a file of the good fixture: the file each
+# removes, the file that says what was broken, and the file refused. The
+# record has no comparison, and CK-52 refuses the folder that lacks one. Step
+# T3 added the second: an event names in `responds_to` an event whose file is
+# removed, and TL-05 refuses the item that names it.
 REMOVES_A_FILE = {
-    "CK-52-no-comparison": ("data/comparisons/incidents-tied-to-ai-agents.toml", RECORD),
+    "CK-52-no-comparison": (
+        "data/comparisons/incidents-tied-to-ai-agents.toml",
+        RECORD,
+        "data/comparisons/",
+    ),
+    "TL-05-no-event": (
+        "data/events/EV-0001.toml",
+        "data/events/EV-0004.toml",
+        "data/events/EV-0004.toml",
+    ),
 }
 
 # The two examples whose fault shows in another file, or another field, than
@@ -81,6 +99,13 @@ REFUSED_ELSEWHERE = {
     "CK-40-fetch-before-reading": (OBSERVATORY, LOG),
     "CK-43-fetch-after-left-out": (LOG, LOG),
 }
+
+# The checks of the timeline that step T3 built, in the order of their IDs.
+# TL-09 is mechanical as well, and step T3 did not build it: no field of an
+# event holds the `maker_named` line, and the page that prints it is step
+# T6's. TL-11 and TL-12 are site checks, which step T6 builds.
+TIMELINE_BUILT = ["TL-01", "TL-02", "TL-03", "TL-05", "TL-08"]
+TIMELINE_NOT_BUILT = ["TL-09"]
 
 # The examples planted for a check that holds only for a release.
 RELEASE_ONLY = {check.id for check in CHECKS if check.release}
@@ -133,6 +158,15 @@ def differences(good: object, other: object, path: fields.FieldPath = ()) -> lis
 # The checks built so far
 
 
+def timeline_checks() -> list[dict[str, str]]:
+    """The rows of the table of the timeline's checks."""
+    body = subsection_body(read("SPEC.md"), "What the timeline adds, as its steps build it")
+    rows = table_with_header(
+        body, ["Check", "Name", "Kind", "What it refuses, or what the owner confirms"]
+    )
+    return [dict(zip(["id", "name", "kind", "what"], row)) for row in rows]
+
+
 def test_the_checks_built_are_the_ones_the_spec_asks_of_the_steps_done() -> None:
     asked = {
         row["id"]: row
@@ -165,13 +199,22 @@ def test_the_checks_built_are_the_ones_the_spec_asks_of_the_steps_done() -> None
         "CK-21",
         "CK-56",
     ])
-    assert [check.id for check in CHECKS] == sorted(asked)
+    assert [check.id for check in CHECKS] == sorted(asked) + TIMELINE_BUILT
     # Only CK-52 holds for a release alone: "With `--release`", the spec says.
     assert RELEASE_ONLY == {"CK-52"}
     assert asked["CK-52"]["what"].startswith("With `--release`:")
     for check in CHECKS:
-        assert check.name == asked[check.id]["name"], check.id
-        assert asked[check.id]["kind"] == "mechanical", check.id
+        if check.id in asked:
+            assert check.name == asked[check.id]["name"], check.id
+            assert asked[check.id]["kind"] == "mechanical", check.id
+    # The timeline's checks that are mechanical and not site checks are the
+    # ones built, and TL-09.
+    timeline = {row["id"]: row for row in timeline_checks()}
+    mechanical = [key for key, row in timeline.items() if row["kind"] == "mechanical"]
+    assert mechanical == sorted(TIMELINE_BUILT + TIMELINE_NOT_BUILT)
+    for check in CHECKS:
+        if check.id in timeline:
+            assert check.name == timeline[check.id]["name"], check.id
 
 
 def test_the_withdrawn_check_is_not_built_and_has_no_example() -> None:
@@ -362,6 +405,89 @@ STEP_E7_EXAMPLES = {
 }
 
 
+# The examples of step T3, one for each way each check it built refuses,
+# each with the one line the validator prints for it. TL-08 has no example
+# for a register whose licence is not open: CK-39 refuses that register, and
+# TL-08 leaves the fault to it.
+STEP_T3_EXAMPLES = {
+    "TL-01-date-after-last-checked": (
+        "TL-01 data/events/EV-0006.toml date: is in the future: it is after the event's "
+        "`publication.last_checked`, the day a reader last checked the event against its sources"
+    ),
+    "TL-01-kind-outside-list": (
+        "TL-01 data/events/EV-0001.toml kind: is not one of `incident`, `vulnerability`, "
+        "`research`, `guidance`, `legal`"
+    ),
+    "TL-01-month-not-first-day": (
+        "TL-01 data/events/EV-0008.toml date: is not the first day of its month: where the "
+        "precision is `month`, the date is the first day of the month"
+    ),
+    "TL-01-no-ai-item": "TL-01 data/events/EV-0001.toml ai: holds 0 items, and it holds 1 or more",
+    "TL-01-no-sentence": "TL-01 data/events/EV-0001.toml sentence: required field is missing",
+    "TL-01-rule-outside-list": (
+        "TL-01 data/events/EV-0006.toml included_by[3]: is not a whole number from 1 to 7"
+    ),
+    "TL-02-no-quote": (
+        "TL-02 data/events/EV-0006.toml ai[1]: says `reason` and has no quote: such an item "
+        "gives the source's own words"
+    ),
+    "TL-02-quote-too-long": (
+        "TL-02 data/events/EV-0006.toml ai[1].quote: holds 19 words: a quote is one short "
+        "phrase of no more than 15 words"
+    ),
+    "TL-02-source-not-in-event": (
+        'TL-02 data/events/EV-0004.toml ai[1].source: names the source "s2", which is not a '
+        "source of this event"
+    ),
+    "TL-02-source-unread": (
+        'TL-02 data/events/EV-0008.toml ai[3].source: names the source "s3", which nobody has '
+        "read: it has no reading, and a source nobody has read has no `ai` item"
+    ),
+    "TL-03-hedge-dropped": (
+        'TL-03 data/events/EV-0007.toml ai_line: is not the line that the rule under "Timeline '
+        "point 2\" gives for this event's `ai` items, which is \"The source says, with a hedge, "
+        'that AI was used."'
+    ),
+    "TL-05-dated-later": (
+        "TL-05 data/events/EV-0004.toml responds_to[1].event: points to EV-0006, which is dated "
+        "later than this event: an event responds only to an event dated on or before its own "
+        "date"
+    ),
+    "TL-05-itself": (
+        "TL-05 data/events/EV-0004.toml responds_to[1].event: points to this event itself"
+    ),
+    "TL-05-no-event": (
+        'TL-05 data/events/EV-0004.toml responds_to[1].event: names the event "EV-0001", which '
+        "has no file under `data/events/`"
+    ),
+    "TL-05-no-quote": (
+        "TL-05 data/events/EV-0005.toml responds_to[1].quote: required field is missing"
+    ),
+    "TL-05-no-reading": (
+        'TL-05 data/events/EV-0005.toml responds_to[1].rests_on: names no reading of the source '
+        '"s1", whose words name the earlier event'
+    ),
+    "TL-05-source-not-in-event": (
+        'TL-05 data/events/EV-0005.toml responds_to[1].source: names the source "s2", which is '
+        "not a source of this event"
+    ),
+    "TL-05-wave-not-a-file": (
+        'TL-05 data/events/EV-0008.toml wave[1]: names the wave "the Example Console", which has '
+        "no file under `data/waves/`"
+    ),
+    "TL-08-left-out-register": (
+        'TL-08 data/events/EV-0000.toml sources[2].publisher: is the publisher of the register '
+        '"example-watch", whose `use` is `left_out`: a source of role `register` is a record of '
+        "a register used for data, under an open licence"
+    ),
+    "TL-08-no-register": (
+        "TL-08 data/events/EV-0007.toml sources[2].publisher: names the publisher of no register "
+        "under `data/registers/`: a source of role `register` is a record of a register used for "
+        "data, under an open licence"
+    ),
+}
+
+
 def validated(example: str):
     """An example, validated as its check asks: as a release for a check that
     holds only for one."""
@@ -377,6 +503,7 @@ def test_every_example_of_steps_e2_to_e6_is_there_and_the_later_ones_say_what_th
             *AFTER_STEP_E4_EXAMPLES,
             *STEP_E6_EXAMPLES,
             *STEP_E7_EXAMPLES,
+            *STEP_T3_EXAMPLES,
         ]
     )
     lines = {
@@ -385,6 +512,7 @@ def test_every_example_of_steps_e2_to_e6_is_there_and_the_later_ones_say_what_th
         **AFTER_STEP_E4_EXAMPLES,
         **STEP_E6_EXAMPLES,
         **STEP_E7_EXAMPLES,
+        **STEP_T3_EXAMPLES,
     }
     for example, line in lines.items():
         assert [refusal.line() for refusal in validated(example).refusals] == [line]
@@ -403,6 +531,8 @@ def test_every_example_of_steps_e2_to_e6_is_there_and_the_later_ones_say_what_th
     assert checks_planted == {"CK-43", "CK-51", "CK-52", "CK-53", "CK-55"}
     checks_planted = {planted_for(example) for example in STEP_E7_EXAMPLES}
     assert checks_planted == {"CK-11", "CK-16", "CK-21", "CK-56"}
+    checks_planted = {planted_for(example) for example in STEP_T3_EXAMPLES}
+    assert checks_planted == set(TIMELINE_BUILT)
     # The example for CK-52 is refused only when it is validated as a release.
     assert validate(PLANTED / "CK-52-no-comparison").refusals == []
 
@@ -432,12 +562,12 @@ def test_each_planted_example_is_a_copy_of_the_good_fixture_with_one_thing_broke
     if example in REMOVES_A_FILE:
         # One file is removed. The one other file that differs says what was
         # broken, in a comment, and holds what it held.
-        removed, marked = REMOVES_A_FILE[example]
+        removed, marked, refused = REMOVES_A_FILE[example]
         assert sorted(held) == sorted(name for name in names if name != removed)
         assert changed == [marked]
         good = tomllib.loads((GOOD / marked).read_text(encoding="utf-8"))
         assert tomllib.loads((root / marked).read_text(encoding="utf-8")) == good
-        assert refusal.file == removed.rsplit("/", 1)[0] + "/"
+        assert refusal.file == refused
         return
     if example in ADDS_A_FILE:
         # One file is added, and no file of the good fixture is changed.
@@ -646,10 +776,11 @@ def dates_in(value: object) -> list[datetime.date]:
 def test_there_are_fixtures_and_examples_to_look_at() -> None:
     # The record file, two registers, two count files and the fetch log. Step
     # E6 added a third register, two charts, a comparison and four page texts.
-    # Step E7 added the list of updates and the email's fixed words.
-    assert len(toml_files(GOOD)) == 6 + 8 + 2 == len(all_files(GOOD))
-    assert len(toml_files(PLANTED)) == 16 * len(EXAMPLES) - len(REMOVES_A_FILE)
-    assert len(all_files(PLANTED)) == 16 * len(EXAMPLES) + len(ADDS_A_FILE) - len(REMOVES_A_FILE)
+    # Step E7 added the list of updates and the email's fixed words. Step T3
+    # added ten events and a wave.
+    assert len(toml_files(GOOD)) == 6 + 8 + 2 + 11 == len(all_files(GOOD))
+    assert len(toml_files(PLANTED)) == 27 * len(EXAMPLES) - len(REMOVES_A_FILE)
+    assert len(all_files(PLANTED)) == 27 * len(EXAMPLES) + len(ADDS_A_FILE) - len(REMOVES_A_FILE)
 
 
 @pytest.mark.parametrize(
@@ -735,6 +866,7 @@ def test_the_package_and_its_tests_hold_no_ip_address_and_name_no_refused_party(
             "test_charts.py",
             "test_build.py",
             "test_sitecheck.py",
+            "test_timeline.py",
             "blocked/sitecustomize.py",
         )
     ]

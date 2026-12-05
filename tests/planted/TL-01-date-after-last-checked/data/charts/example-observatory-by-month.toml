@@ -1,0 +1,8 @@
+# Invented example. A second made-up chart, drawn as bars, with a note.
+key = "example-observatory-by-month"
+kind = "chart"
+form = "bars"
+title = "Agent-led incidents listed by the Example Observatory List, by month"
+register = "example-observatory"
+series = ["agent-led"]
+note = "Invented note: the list counts an incident in the month its staff confirmed it, not the month it happened."

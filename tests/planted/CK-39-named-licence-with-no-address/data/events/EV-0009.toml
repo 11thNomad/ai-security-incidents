@@ -1,0 +1,48 @@
+# Invented example. Every body, page, date and event here is made up. It responds to EV-0003, two links down from the maker.
+id = "EV-0009"
+kind = "legal"
+title = "The Example Administrative Court dismisses a challenge to the Example Cyber Centre's statement"
+sentence = "The Example Administrative Court says in its ruling that it dismisses a challenge to the Example Cyber Centre's statement on cryptography, and it names advances in AI among the centre's reasons."
+date = 2031-03-20
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source names AI as a reason."
+included_by = [2, 3, 4, 6]
+same_as = []
+parties = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example Administrative Court"
+title = "Ruling on the challenge to the statement on cryptography"
+url = "https://court.example/rulings/statement-on-cryptography"
+published = 2031-03-20
+kind = "first_report"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-03-24
+how = "full_text"
+covered = "the whole ruling"
+
+[[ai]]
+source = "s1"
+says = "reason"
+quote = "the centre was entitled to weigh advances in AI"
+hedged = false
+rests_on = ["rd1"]
+
+[[responds_to]]
+event = "EV-0003"
+source = "s1"
+quote = "the Cyber Centre's statement of 4 March"
+rests_on = ["rd1"]
+
+[publication]
+state = "draft"
+last_checked = 2031-03-24
+last_checked_by = "ai-compiler"
+replies = []

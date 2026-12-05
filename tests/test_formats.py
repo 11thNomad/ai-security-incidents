@@ -92,8 +92,9 @@ def test_the_good_fixture_passes_every_check() -> None:
     assert result.refusals == []
     # The record file, two registers, two count files and the fetch log. Step
     # E6 added a third register, two charts, a comparison and four page texts.
-    # Step E7 added the list of updates and the email's fixed words.
-    assert result.files == 6 + 8 + 2
+    # Step E7 added the list of updates and the email's fixed words. Step T3
+    # added ten events and a wave.
+    assert result.files == 6 + 8 + 2 + 11
     # It passes the checks that hold only for a release as well.
     assert validate(GOOD, release=True).refusals == []
 
@@ -181,8 +182,19 @@ def test_every_check_a_format_names_is_built() -> None:
 def test_the_cross_reference_check_knows_every_kind_of_thing_a_format_points_to() -> None:
     pointed_to = set().union(*(kinds_pointed_to(f.table) for f in formats.FORMATS))
     # A reading points to a reader. A count file points to its register's series.
-    # Since step E6, a chart and a comparison point to a register.
-    assert pointed_to == set(LISTED_BY) == {"reader", "series", "register"}
+    # Since step E6, a chart and a comparison point to a register. Since step
+    # T3, an event's items point to a source, a reading, a party, a response
+    # and an event.
+    assert pointed_to == set(LISTED_BY) == {
+        "reader",
+        "series",
+        "register",
+        "source",
+        "reading",
+        "party",
+        "response",
+        "event",
+    }
 
 
 # CK-27: the schema. Each case: what is broken, the file, the text to replace,
