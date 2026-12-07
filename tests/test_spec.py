@@ -885,6 +885,9 @@ def test_spec_says_who_drafted_it_and_how_the_owner_approved_it() -> None:
         # The decisions of 2026-12-04, for the timeline, which are not merged yet.
         "Decided by the owner on 2026-12-04, and written in the same day by an AI builder "
         "session. They reach the main branch only by a merge that the owner approves",
+        # The decisions of 2026-12-05, after step T3, which are not merged yet.
+        "Decided by the owner on 2026-12-05, and written in the same day by an AI builder "
+        "session. They reach the main branch only by a merge that the owner approves",
     ]
     # What is known is an approval. The spec does not say the owner reviewed or
     # read the second revision.
@@ -2588,8 +2591,14 @@ def test_the_timeline_section_keeps_its_terms_inside_it_and_the_status_points_to
     # checks and pages were named only inside it. Step T3 built its formats
     # and five of its checks. The sentences outside the section that say so
     # name none of those terms, so they are still named only inside it.
-    leaked = [term for term in TIMELINE_ONLY_THERE if term in rest]
+    # Since the decisions of 2026-12-05, after step T3, the top quotes the
+    # questions of step T3's report in its words, and two of them name terms
+    # of the section. Those decisions are the one place outside it that does.
+    decisions = t3_decisions_text(spec)
+    leaked = [term for term in TIMELINE_ONLY_THERE if term in rest.replace(decisions, "")]
     assert leaked == []
+    quoted = [term for term in TIMELINE_ONLY_THERE if term in decisions]
+    assert quoted == ["`responds_to`", "`same_as`"]
     # The status paragraph says the owner approved it, and what it said before.
     status = next(line for line in rest.splitlines() if line.startswith("Status:"))
     assert (
@@ -4976,10 +4985,10 @@ def test_the_status_says_who_drafted_the_correction_after_step_e7_and_the_table_
     rows = table_with_header(top, ["Part of this spec", "Standing"])
     # Since the decisions of 2026-11-28 a row follows it, since those of
     # 2026-11-29 one more, since those of 2026-12-01 one more, since those of
-    # 2026-12-03 one more, and since those of 2026-12-04 one more, so it is
-    # sixth from last. The owner's words are as the message of the merge,
-    # `7b83875`, gives them.
-    assert rows[-6] == [
+    # 2026-12-03 one more, since those of 2026-12-04 one more, and since those
+    # of 2026-12-05 one more, so it is seventh from last. The owner's words are
+    # as the message of the merge, `7b83875`, gives them.
+    assert rows[-7] == [
         'The correction after step E7, wherever it is, each change marked in place with the '
         'words "after step E7"',
         "Drafted on 2026-11-26 by an AI builder session. Approved by the owner on 2026-11-28, "
@@ -6174,9 +6183,10 @@ def test_the_top_gives_the_decisions_for_the_design_step_in_the_owners_words() -
     }
     assert places[QUIET_MARK] < places[DESIGN_MARK] < places["| Part"]
     rows = table_with_header(top, ["Part of this spec", "Standing"])
-    # Since the decisions of 2026-12-03 a row follows it, and since those of
-    # 2026-12-04 one more, so it is third from last.
-    assert rows[-3] == [
+    # Since the decisions of 2026-12-03 a row follows it, since those of
+    # 2026-12-04 one more, and since those of 2026-12-05 one more, so it is
+    # fourth from last.
+    assert rows[-4] == [
         "The decisions of 2026-12-01, for the design step, wherever they are, each marked in place, "
         "and the sentences brought up to date with them",
         "Decided by the owner on 2026-12-01, and written in the same day by an AI builder session. "
@@ -6315,8 +6325,9 @@ def test_the_top_gives_the_decisions_for_the_first_update_in_the_owners_words() 
     }
     assert places[DESIGN_MARK] < places[FIRST_UPDATE_MARK] < places["| Part"]
     rows = table_with_header(top, ["Part of this spec", "Standing"])
-    # Since the decisions of 2026-12-04 a row follows it, so it is second from last.
-    assert rows[-2] == [
+    # Since the decisions of 2026-12-04 a row follows it, and since those of
+    # 2026-12-05 one more, so it is third from last.
+    assert rows[-3] == [
         "The decisions of 2026-12-03, for the first update, wherever they are, each marked in place",
         "Decided by the owner on 2026-12-03, and written in the same day by an AI builder session. "
         "They reach the main branch only by a merge that the owner approves",
@@ -6483,7 +6494,8 @@ def test_the_top_gives_the_decisions_for_the_timeline_in_the_owners_words() -> N
     }
     assert places[FIRST_UPDATE_MARK] < places[TIMELINE_MARK] < places["| Part"]
     rows = table_with_header(top, ["Part of this spec", "Standing"])
-    assert rows[-1] == [
+    # Since the decisions of 2026-12-05 a row follows it, so it is second from last.
+    assert rows[-2] == [
         'The decisions of 2026-12-04, for the timeline, wherever they are, each marked in place, '
         'and the section "The timeline"',
         "Decided by the owner on 2026-12-04, and written in the same day by an AI builder session. "
@@ -6701,3 +6713,326 @@ def test_the_decisions_for_the_timeline_are_marked_in_each_place_the_top_names()
     assert spec.count(TIMELINE_CORRECTION) == 18
     section = section_body(spec, TIMELINE_HEADING)
     assert section.count(TIMELINE_CORRECTION) == 2
+
+
+# SPEC.md: the decisions of 2026-12-05, after step T3
+#
+# Asked "Approve T3 with the builder's 9 recommendations?", with the buttons
+# "Approve as recommended" and "Merge only", the owner answered "Approve as
+# recommended" on 2026-12-05. An AI builder session wrote the nine answers in,
+# in step T3a. Each is marked in its place with the words "after step T3,
+# 2026-12-05".
+
+T3_MARK = "Decisions of 2026-12-05, after step T3."
+T3_PLACE_MARK = "after step T3, 2026-12-05"
+T3_QUESTION = '"Approve T3 with the builder\'s 9 recommendations?"'
+T3_BUTTONS = 'the buttons "Approve as recommended" and "Merge only"'
+T3_ANSWER = '"Approve as recommended"'
+T3_OPTION = (
+    '"I merge and push T3 today. The live site does not change. A small next step writes the 9 '
+    'answers into the spec."'
+)
+T3_START = 'Then, asked "Start the spec step T3a now?", the owner answered "Start T3a" the same day.'
+# The nine questions of step T3's report, each with its recommendation, in the
+# report's words, as the list at the top gives them.
+T3_ANSWERS = {
+    1: '"How should TL-09 be built?" "No event field holds the `maker_named` line." Recommended: '
+    '"step T6 builds TL-09 as a site check. It would refuse an event page without the line, for '
+    "each event that `timeline.maker_events` names. This changes the kind in TL-09's row, so it "
+    'needs your approval."',
+    2: '"Does the reading of "a date in the future" stand?" Recommended: "yes. The validator '
+    "compares with the day the event was last checked, and reads no clock. A clock would make a "
+    'build depend on the day it runs."',
+    3: '"How does a source show which register it is from?" "Step T3 matches the publisher word '
+    'for word." Recommended: "in step T5, a source of role `register` names its register\'s key, '
+    "as a count file does. Step T5 then builds TL-08's second part on the copied fields.\"",
+    4: '"Should the export stub draft events?" Recommended: "yes, before step T7 writes the first '
+    'real events. Today a draft event would be exported whole."',
+    5: '"Should more wave IDs be reserved?" Recommended: "reserve `W-000` to `W-009`, as '
+    '`EV-0000` to `EV-0009` are. Then the fixture can hold an event in two waves."',
+    6: '"Do the two hedged lines read well?" Recommended: "keep the two lines as reading 4 gives '
+    'them."',
+    7: '"What fields does a `same_as` item have?" Recommended: "the four of a `responds_to` item, '
+    'as step T3 built them."',
+    8: '"Should TL-05 refuse a `responds_to` quote of more than 15 words?" Recommended: "yes, as '
+    "TL-02 does for an `ai` quote. That adds a clause to TL-05's row.\"",
+    9: "\"What is a source's `revised`, and does an event's attribution keep `confirmed_by`?\" "
+    'Recommended: "step E9 names the date field of `revised`. An event drops `confirmed_by`, '
+    'because an event has no responses."',
+}
+T3_CHECKS_HEADER = ["Check", "Name", "Kind", "What it refuses, or what the owner confirms"]
+T3_STEPS_HEADER = ["Step", "What is built", "Done when", "Gates"]
+
+
+def t3_decisions_text(spec: str) -> str:
+    """The decisions of 2026-12-05, after step T3: from their first words at the
+    top of the spec to the table of standing."""
+    top = spec.split("## ")[0]
+    start = top.index(T3_MARK)
+    return top[start : top.index("| Part of this spec", start)]
+
+
+def test_the_top_gives_the_decisions_after_step_t3_in_the_owners_words() -> None:
+    top = read("SPEC.md").split("## ")[0]
+    parts = top.split("\n\n")
+    (start,) = [place for place, part in enumerate(parts) if part.startswith(T3_MARK)]
+    # The question, both buttons, the answer and the option as offered, in full.
+    assert one_line(parts[start]) == (
+        f"{T3_MARK} Asked {T3_QUESTION}, with {T3_BUTTONS}, the owner answered {T3_ANSWER} on "
+        f"2026-12-05. The option, as offered: {T3_OPTION} {T3_START} Both are as the "
+        "orchestrator session gave them."
+    )
+    assert one_line(parts[start + 1]) == (
+        "The 9 recommendations are those of step T3's report, under its heading \"Questions for "
+        'the owner". The report numbers its questions from 1 to 9, the most important first. The '
+        "answers taken, each with the report's question and its recommendation in the report's "
+        "words:"
+    )
+    # The nine answers, numbered as the report numbers them.
+    answers = {number: one_line(text) for number, text in numbered_items(parts[start + 2]).items()}
+    assert answers == T3_ANSWERS
+    # What the decisions do and do not do.
+    after = one_line(parts[start + 3])
+    for words in (
+        'Reading 4 of the report gives the two lines of answer 6: "The source says, with a hedge, '
+        'that an AI system was affected." and "The source names, with a hedge, AI as a reason."',
+        "Readings 5 and 6 of the report come with reading 4. A line carries the hedge only when "
+        "each primary source that says it hedges. Two or three lines are joined with one space, "
+        "in the rule's order.",
+        "By the orchestrator session's account, answer 6 keeps readings 5 and 6 as well. The "
+        "question and the option, as quoted above, do not name them.",
+        "Each answer is written into the place it settles, and marked there with the words "
+        f'"{T3_PLACE_MARK}".',
+        "the rows of the first, fifth, eighth and ninth checks in the table of the timeline's "
+        "checks,",
+        'the paragraph on step T3 and the rows of steps T3, T5, T6 and T7 in "Timeline point 9";',
+        'and one paragraph under "The public tree".',
+        "The table of standing has one new row for the decisions.",
+        "The decisions settle no open question and change no other rule. They build nothing, and "
+        "no check, page or file of the site changes with them.",
+        "An AI builder session (Claude) wrote the decisions in, in step T3a, from the "
+        "orchestrator session's account of them.",
+        "They reach the main branch only by a merge that the owner approves, and the owner "
+        "approves their wording then. They publish nothing. Pushing and publishing are the "
+        "owner's acts.",
+    ):
+        assert words in after, words
+    # They are the last decisions: after those of 2026-12-04, before the table.
+    assert parts[start + 4].startswith("| Part of this spec | Standing |")
+    places = {
+        name: next(place for place, part in enumerate(parts) if part.startswith(name))
+        for name in (TIMELINE_MARK, T3_MARK, "| Part")
+    }
+    assert places[TIMELINE_MARK] < places[T3_MARK] < places["| Part"]
+    # The table of standing has their row, last.
+    rows = table_with_header(top, ["Part of this spec", "Standing"])
+    assert rows[-1] == [
+        "The decisions of 2026-12-05, after step T3, wherever they are, each marked in place",
+        "Decided by the owner on 2026-12-05, and written in the same day by an AI builder session. "
+        "They reach the main branch only by a merge that the owner approves",
+    ]
+    # No open question was decided, and none is new.
+    questions_body = section_body(read("SPEC.md"), "Open questions")
+    assert max(numbered_items(questions_body)) == 29
+    assert not re.search(r"(Decided|Answered|Changed) 2026-12-05", questions_body)
+
+
+def test_the_answers_after_step_t3_stand_in_the_fields_and_rules_they_settle() -> None:
+    spec = read("SPEC.md")
+    point_1 = subsection_body(spec, "Timeline point 1: what one event is")
+    fields = {row[0]: row[1] for row in table_with_header(point_1, ["Field", "Meaning"])}
+    # Answers 3 and 9: a source of role `register` names its register's key,
+    # and step E9 names the date field of `revised`.
+    assert fields["`sources`"] == (
+        "As for an entry, each with its readings or its `not_opened` value, and one more field, "
+        "`role`. From step T5, a source of role `register` also names its register's key, as a "
+        f"count file does. That sentence is the owner's answer 3, {T3_PLACE_MARK}. Step E9 names "
+        "the date field of a source's `revised`. That sentence is the owner's answer 9, "
+        f"{T3_PLACE_MARK}"
+    )
+    # Answer 7: the fields of a `same_as` item.
+    assert fields["`same_as`"] == (
+        "Other events that may be the same act, each with the reason in the sources' words. May "
+        "be empty. Each item has the four fields of a `responds_to` item: `event`, `source`, "
+        f"`quote` and `rests_on`. That sentence is the owner's answer 7, {T3_PLACE_MARK}"
+    )
+    # Answer 9: an event's attributions have no `confirmed_by`.
+    assert fields["`attributions`"] == (
+        "As for an entry. The only place an operator, a model or a model's maker is named. An "
+        "event's attributions have no `confirmed_by`, because an event has no responses. That "
+        f"sentence is the owner's answer 9, {T3_PLACE_MARK}"
+    )
+    # Answer 5: ten wave IDs are reserved.
+    waves = one_line(point_1)
+    assert (
+        "`W-000` to `W-009` are reserved, as `EV-0000` to `EV-0009` are. That sentence is the "
+        f"owner's answer 5, {T3_PLACE_MARK}. Until then only `W-000` was reserved."
+    ) in waves
+    assert "`W-000` is reserved." not in waves
+    # Answer 6, and readings 5 and 6 of step T3, in rule 1 of point 2. Each
+    # line with a hedge is the one the code gives.
+    from fleetrecord import timeline
+
+    point_2 = subsection_body(spec, "Timeline point 2: AI's part, never in the study's own voice")
+    rule_1 = one_line(numbered_items(point_2)[1])
+    for _, plain, hedged in timeline.RULE_ONE:
+        assert f'"{plain}"' in rule_1, plain
+        assert f'"{hedged}"' in rule_1, hedged
+    assert rule_1.endswith(
+        'The other two lines with a hedge are "The source says, with a hedge, that an AI system '
+        'was affected." and "The source names, with a hedge, AI as a reason." That sentence is '
+        f"the owner's answer 6, {T3_PLACE_MARK}. Until then this rule gave only the first line "
+        "with a hedge. A line carries the hedge only when each primary source that says it "
+        "hedges. Two or three lines are joined with one space, in the rule's order. Those two "
+        "sentences are readings 5 and 6 of step T3, which the owner approved with answer 6, "
+        f"{T3_PLACE_MARK}."
+    )
+    # Answer 4: the export stubs a draft event, from step T6. Until then it
+    # stubs only the folders of entries and of the guide, and no event exists.
+    from fleetrecord import export
+
+    tree = position_body(POSITIONS["the public tree"])
+    (stub,) = [one_line(part) for part in tree.split("\n\n") if part.startswith("A draft event")]
+    assert stub == (
+        "A draft event on the timeline is written as a stub too, as a draft entry is. Step T6 "
+        "builds that, before step T7 writes the first real events. Until then the export writes "
+        "as stubs only the drafts in the folders of entries and of the guide, and a draft event "
+        "would be written whole. No real event exists yet. This paragraph is the owner's answer "
+        f"4, {T3_PLACE_MARK}."
+    )
+    assert not any("events" in folder for folder in export.ENTRY_FOLDERS)
+    assert not (REPO_ROOT / "data" / "events").exists()
+    # The mark stands in those places, in the rows of four checks and of four
+    # steps, in the paragraph on step T3, and in the decisions at the top.
+    assert spec.count(T3_PLACE_MARK) == 18
+    assert section_body(spec, TIMELINE_HEADING).count(T3_PLACE_MARK) == 16
+    assert t3_decisions_text(spec).count(T3_PLACE_MARK) == 1
+    assert one_line(tree).count(T3_PLACE_MARK) == 1
+
+
+def test_the_rows_of_tl_01_tl_05_tl_08_and_tl_09_after_step_t3() -> None:
+    body = subsection_body(read("SPEC.md"), "What the timeline adds, as its steps build it")
+    rows = {row[0]: row[1:] for row in table_with_header(body, T3_CHECKS_HEADER)}
+    # Answer 2: "a date in the future" is a date after the day the event was
+    # last checked.
+    assert rows["TL-01"] == [
+        "event-format",
+        "mechanical",
+        "An event without its ID, kind, title, sentence, date, `date_is`, precision, a source, an "
+        "`ai` item or `included_by`; a value outside its list; a date after the day the event was "
+        "last checked, its `publication.last_checked`; a `date` that is not the first day of its "
+        "month or year where the precision is `month` or `year`. The validator reads no clock. "
+        "The words on the day the event was last checked, and that sentence, are the owner's "
+        f'answer 2, {T3_PLACE_MARK}. Until then this row said "a date in the future" in their '
+        "place",
+    ]
+    # Answer 8: a `responds_to` quote of more than 15 words, from step T5.
+    assert rows["TL-05"] == [
+        "link-named",
+        "mechanical",
+        "A `responds_to` item without a source of its event, a quote or a reading; one whose quote "
+        "has more than 15 words; one that points to an event dated later, to itself, or to no "
+        "event; a wave in its `wave` list that does not exist. The words \"in its `wave` list\" are "
+        "of 2026-12-04 (TQ-10). The words on a quote of more than 15 words are the owner's answer "
+        f"8, {T3_PLACE_MARK}. Step T5 builds that part",
+    ]
+    # Answer 3: the publisher until step T5, the register's key from it.
+    assert rows["TL-08"] == [
+        "register-fields-only",
+        "mechanical",
+        "A source of role `register` from a register whose `use` is not `data`, or whose licence "
+        'is not open; a copied field that "Timeline point 4" does not list. Until step T5, the '
+        "register a source is from is the one whose publisher is the source's `publisher`, word "
+        "for word. From step T5, it is the register whose key the source names, and step T5 "
+        "builds the second part, on the copied fields. Those two sentences are the owner's answer "
+        f"3, {T3_PLACE_MARK}",
+    ]
+    # Answer 1: TL-09 is a site check, which step T6 builds.
+    assert rows["TL-09"] == [
+        "maker-disclosed",
+        "mechanical, a site check",
+        "An event's page without the `maker_named` line, where the event names the company or the "
+        "system that the record file names, as a party, a source's publisher or in an "
+        "attribution, or names such an event in its `responds_to`. Since 2026-12-04 (TQ-11) it "
+        "asks nothing of an event further down a chain. It holds the page of each event that "
+        "`timeline.maker_events` names. Step T6 builds it. Its kind, and the words on an event's "
+        f"page, are the owner's answer 1, {T3_PLACE_MARK}. Until then its kind was \"mechanical\", "
+        "and it refused an event without the line",
+    ]
+    # The kind of no other check changed.
+    assert {key: row[1] for key, row in rows.items()} == {
+        "TL-01": "mechanical",
+        "TL-02": "mechanical",
+        "TL-03": "mechanical",
+        "TL-04": "review-only",
+        "TL-05": "mechanical",
+        "TL-06": "review-only",
+        "TL-07": "review-only",
+        "TL-08": "mechanical",
+        "TL-09": "mechanical, a site check",
+        "TL-10": "review-only",
+        "TL-11": "mechanical, a site check",
+        "TL-12": "mechanical, a site check",
+    }
+    # The rows of the other checks carry no mark.
+    for key, row in rows.items():
+        if key not in ("TL-01", "TL-05", "TL-08", "TL-09"):
+            assert T3_PLACE_MARK not in row[2], key
+
+
+def test_the_rows_of_steps_t3_t5_t6_and_t7_after_step_t3() -> None:
+    point_9 = subsection_body(read("SPEC.md"), "Timeline point 9: the build order")
+    rows = {row[0]: row[1:] for row in table_with_header(point_9, T3_STEPS_HEADER)}
+    assert list(rows) == ["T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"]
+    # Answers 1 and 3: step T3 built the checks that are not site checks, but
+    # for the second part of TL-08.
+    assert rows["T3"] == [
+        "The event and wave formats in the validator, with the mechanical checks below that are "
+        "not site checks, except the second part of TL-08, invented events in "
+        "`tests/fixtures/good/`, and a planted bad example for each check. No real event. The "
+        'words "that are not site checks, except the second part of TL-08" are the owner\'s '
+        f"answers 1 and 3, {T3_PLACE_MARK}",
+        "`planted` exits 0 for each new check, and `validate` exits 0",
+        "None",
+    ]
+    # Answers 3, 8 and 5: what step T5 builds beside the copied fields.
+    assert rows["T5"] == [
+        "The fetch keeps a register's copyable fields, in a file of its own beside each count "
+        "file. Tested against local files only. The step also makes a source of role `register` "
+        "name its register's key, builds the second part of TL-08 on the copied fields, makes "
+        "TL-05 refuse a `responds_to` quote of more than 15 words, and gives the good fixture an "
+        f"event in two waves. That sentence gives the owner's answers 3, 8 and 5, {T3_PLACE_MARK}",
+        "`python -m pytest` exits 0 with the network blocked",
+        "`data/`. The owner decided open question 19 for this on 2026-12-04 (TQ-3)",
+    ]
+    # Answers 1 and 4: step T6 builds TL-09 and the stub of a draft event.
+    assert rows["T6"] == [
+        'The timeline pages, the new home page and the "Counts" view, with the site checks below '
+        "and a planted bad page for each. Local only. TL-09 is one of those site checks. The "
+        "export writes a draft event as a stub, as it writes a draft entry. Those two sentences "
+        f"are the owner's answers 1 and 4, {T3_PLACE_MARK}",
+        "`build --preview`, `build --check` and `sitecheck` exit 0 on the good fixture",
+        "None",
+    ]
+    # Answer 4: step T7 comes after the stub.
+    assert rows["T7"] == [
+        "The first real events, of the period the owner chooses, as `draft` events, with their "
+        "primary sources read. It comes after step T6, so that the export writes each of them as "
+        f"a stub. That sentence is the owner's answer 4, {T3_PLACE_MARK}",
+        "`validate data` exits 0",
+        "`data/`. Leave to open the sources",
+    ]
+    # The rows of the other steps carry no mark.
+    for step in ("T2", "T4", "T8", "T9"):
+        assert T3_PLACE_MARK not in " ".join(rows[step]), step
+    # The paragraph on step T3 says how the owner answered its two questions.
+    opening = one_line(point_9.split("| Step |")[0])
+    assert (
+        "It did not build TL-09 or the second part of TL-08, and its report asks the owner about "
+        "both."
+    ) in opening
+    assert opening.endswith(
+        "The owner answered the report's questions on 2026-12-05. Step T6 builds TL-09, as a site "
+        "check, and step T5 builds the second part of TL-08. That sentence gives the owner's "
+        f"answers 1 and 3, {T3_PLACE_MARK}."
+    )

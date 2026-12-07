@@ -101,11 +101,12 @@ REFUSED_ELSEWHERE = {
 }
 
 # The checks of the timeline that step T3 built, in the order of their IDs.
-# TL-09 is mechanical as well, and step T3 did not build it: no field of an
-# event holds the `maker_named` line, and the page that prints it is step
-# T6's. TL-11 and TL-12 are site checks, which step T6 builds.
+# TL-11 and TL-12 are site checks, which step T6 builds. Until 2026-12-05 TL-09
+# was mechanical and not built: no field of an event holds the `maker_named`
+# line, and the page that prints it is step T6's. Since the owner's answer 1
+# of 2026-12-05, after step T3, it is a site check too, which step T6 builds.
 TIMELINE_BUILT = ["TL-01", "TL-02", "TL-03", "TL-05", "TL-08"]
-TIMELINE_NOT_BUILT = ["TL-09"]
+TIMELINE_NOT_BUILT: list[str] = []
 
 # The examples planted for a check that holds only for a release.
 RELEASE_ONLY = {check.id for check in CHECKS if check.release}
@@ -208,7 +209,7 @@ def test_the_checks_built_are_the_ones_the_spec_asks_of_the_steps_done() -> None
             assert check.name == asked[check.id]["name"], check.id
             assert asked[check.id]["kind"] == "mechanical", check.id
     # The timeline's checks that are mechanical and not site checks are the
-    # ones built, and TL-09.
+    # ones built. Until 2026-12-05 TL-09 was one of them too.
     timeline = {row["id"]: row for row in timeline_checks()}
     mechanical = [key for key, row in timeline.items() if row["kind"] == "mechanical"]
     assert mechanical == sorted(TIMELINE_BUILT + TIMELINE_NOT_BUILT)
