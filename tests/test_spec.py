@@ -2505,7 +2505,15 @@ MOCKUP_NAME_MAX_WORDS = 5
 # Dates other than 2031 that the proposal may give: the owner's words and the
 # decisions it quotes, and the second register's method page and its reading.
 # Since step T3, the day that step built the formats and five checks.
-TIMELINE_ISO_DATES = {"2026-11-23", "2026-11-29", "2026-12-03", "2026-12-04", "2026-12-05"}
+# Step T5 added 2026-12-07, the day it built its part of the timeline.
+TIMELINE_ISO_DATES = {
+    "2026-11-23",
+    "2026-11-29",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-07",
+}
 TIMELINE_WORDED_DATES = {"30 November 2026", "March 2026"}
 
 # Terms the proposal would add. It names them, and nothing outside it does.
@@ -3090,11 +3098,12 @@ def test_the_question_on_a_link_in_a_credit_says_what_was_decided() -> None:
     # No address field was added: the table has the fields it had before, one
     # more that the correction after step E4 added, `items_key`, and one more
     # that the correction after step E6 added, `note`. Neither is an address
-    # field.
+    # field. Step T5 added `copied`, which names columns and no address.
     assert list(rows) == [
         "key", "kind", "name", "publisher", "url", "records", "use", "left_out_on",
         "licence", "licence_url", "open_licence", "terms_url", "credit", "note",
         "fetch_allowed", "data_urls", "format", "items_key", "readings", "series",
+        "copied",
     ]
     assert E4_MARK in rows["items_key"]
     conventions = one_line(subsection_body(spec, "Conventions for every data file"))
@@ -6021,8 +6030,10 @@ def test_readme_says_what_step_e3_built_and_what_step_e5_fetched() -> None:
     # Step E6 planted four, one for each check it built, and replaced the one
     # for CK-43. Step E7 planted six: one for CK-16, two for CK-21, one for
     # CK-56, and two for the part of CK-11 it built. Step T3 planted twenty, one
-    # for each way each of the five checks it built refuses.
-    assert len(planted) == 49 and "holds forty-nine planted bad examples" in readme
+    # for each way each of the five checks it built refuses. Step T5 planted
+    # eleven: one for TL-05, five for TL-08, four for the schema check and one
+    # for CK-11.
+    assert len(planted) == 60 and "holds sixty planted bad examples" in readme
     mechanical = [check for check in checks() if check["kind"] == "mechanical"]
     built = [
         check
@@ -6685,7 +6696,15 @@ def test_the_decisions_for_the_timeline_are_marked_in_each_place_the_top_names()
         "says. Until then it holds what this row says."
     ) in site
     fetching = one_line(position_body(POSITIONS["fetching and counts"]))
-    assert "The copy itself is still not kept. Step T5 builds that. Until then only counts are kept." in fetching
+    # Since step T5 the paragraph says what step T5 built, and gives its
+    # words before that day.
+    assert "The copy itself is still not kept. Those sentences are a correction" in fetching
+    assert (
+        "Step T5 built the keeping of those fields on 2026-12-07, under \"Files of copied "
+        "fields\" below."
+    ) in fetching
+    assert "Until 2026-12-07 this paragraph said \"Step T5 builds that. Until then only "
+    "counts are kept.\"" in fetching
     assert TIMELINE_CORRECTION in fetching
     rules = numbered_items(position_body(POSITIONS["the publishing rules as checks"]))
     assert one_line(rules[9]) == (
@@ -6846,7 +6865,10 @@ def test_the_answers_after_step_t3_stand_in_the_fields_and_rules_they_settle() -
     assert fields["`sources`"] == (
         "As for an entry, each with its readings or its `not_opened` value, and one more field, "
         "`role`. From step T5, a source of role `register` also names its register's key, as a "
-        f"count file does. That sentence is the owner's answer 3, {T3_PLACE_MARK}. Step E9 names "
+        f"count file does. That sentence is the owner's answer 3, {T3_PLACE_MARK}. The "
+        "source names the key in its field `register`, which no source of another role "
+        "gives. The owner accepted that name on 2026-12-07, and step T5 built it. Step E9 "
+        "names "
         "the date field of a source's `revised`. That sentence is the owner's answer 9, "
         f"{T3_PLACE_MARK}"
     )
@@ -6934,7 +6956,7 @@ def test_the_rows_of_tl_01_tl_05_tl_08_and_tl_09_after_step_t3() -> None:
         "has more than 15 words; one that points to an event dated later, to itself, or to no "
         "event; a wave in its `wave` list that does not exist. The words \"in its `wave` list\" are "
         "of 2026-12-04 (TQ-10). The words on a quote of more than 15 words are the owner's answer "
-        f"8, {T3_PLACE_MARK}. Step T5 builds that part",
+        f"8, {T3_PLACE_MARK}. Step T5 built that part on 2026-12-07",
     ]
     # Answer 3: the publisher until step T5, the register's key from it.
     assert rows["TL-08"] == [
@@ -6945,7 +6967,9 @@ def test_the_rows_of_tl_01_tl_05_tl_08_and_tl_09_after_step_t3() -> None:
         "register a source is from is the one whose publisher is the source's `publisher`, word "
         "for word. From step T5, it is the register whose key the source names, and step T5 "
         "builds the second part, on the copied fields. Those two sentences are the owner's answer "
-        f"3, {T3_PLACE_MARK}",
+        f"3, {T3_PLACE_MARK}. Step T5 built both on 2026-12-07. It reads the second part on "
+        "the files of copied fields and on a register's `copied` table (\"Fetching and "
+        "counts\")",
     ]
     # Answer 1: TL-09 is a site check, which step T6 builds.
     assert rows["TL-09"] == [
@@ -7031,8 +7055,14 @@ def test_the_rows_of_steps_t3_t5_t6_and_t7_after_step_t3() -> None:
         "It did not build TL-09 or the second part of TL-08, and its report asks the owner about "
         "both."
     ) in opening
-    assert opening.endswith(
+    assert (
         "The owner answered the report's questions on 2026-12-05. Step T6 builds TL-09, as a site "
         "check, and step T5 builds the second part of TL-08. That sentence gives the owner's "
-        f"answers 1 and 3, {T3_PLACE_MARK}."
+        f"answers 1 and 3, {T3_PLACE_MARK}. Step T5 built its part on 2026-12-07."
+    ) in opening
+    # Since step T5 the paragraph ends with what step T5 built.
+    assert opening.endswith(
+        "It waits for the owner's approval. The words on step T5 were added on 2026-12-07, by "
+        "step T5."
     )
+    assert "The other steps are not done yet, except step T5" in opening

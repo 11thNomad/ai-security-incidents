@@ -26,6 +26,19 @@ build it", which has no column for the step that plants each example. It
 planted one example for each way each of them refuses, and added the events
 and the wave to the good fixture, and so to every example. The example for
 TL-05 that points to no event removes a file, as the example for CK-52 does.
+
+Step T5 gave the good fixture a second wave, and the key of a register in each
+source of role `register`, and so gave them to every example. It made again
+the two examples for TL-08 and the one for TL-03 that changed the files it
+changed. It planted three more: one for each new way TL-05 and TL-08 refuse,
+and one for the new way the schema check refuses.
+
+Step T5 also built the file of copied fields, which the fetch writes beside a
+count file, and a register's `copied` table. It planted eight examples for
+them: four for the second part of TL-08, three for the schema check, and one
+for CK-11. Six of them add one file of copied fields, as the example for
+CK-48 adds a module. The good fixture holds no file of copied fields, and no
+register's file in it has a `copied` table.
 """
 
 from __future__ import annotations
@@ -63,9 +76,20 @@ EXAMPLES = sorted(path.name for path in PLANTED.iterdir() if path.is_dir())
 # The build steps done so far. The step that builds more checks adds itself here.
 STEPS_DONE = {"E2", "E3", "E6", "E7"}
 
-# The one example that adds a file to the good fixture, and the file it adds.
-# CK-48 reads the package's modules, and the good fixture has none.
-ADDS_A_FILE = {"CK-48-module-imports-network": "fleetrecord/tally.py"}
+# The examples that add a file to the good fixture, and the file each adds.
+# CK-48 reads the package's modules, and the good fixture has none. Step T5
+# added six that each add a file of copied fields, and the good fixture has
+# none of those either.
+COPIED_FIELDS = "data/counts/example-incidents/2031-05-02.copied.toml"
+ADDS_A_FILE = {
+    "CK-48-module-imports-network": "fleetrecord/tally.py",
+    "CK-11-address-in-copied-field": COPIED_FIELDS,
+    "CK-27-copied-folder-not-its-register": "data/counts/example-observatory/2031-05-02.copied.toml",
+    "CK-27-copied-name-not-its-date": COPIED_FIELDS,
+    "CK-27-copied-value-not-a-string": COPIED_FIELDS,
+    "TL-08-copied-field-not-named": COPIED_FIELDS,
+    "TL-08-copied-file-of-left-out-register": "data/counts/example-watch/2031-05-02.copied.toml",
+}
 
 # The two examples that remove a file of the good fixture: the file each
 # removes, the file that says what was broken, and the file refused. The
@@ -476,15 +500,73 @@ STEP_T3_EXAMPLES = {
         'TL-05 data/events/EV-0008.toml wave[1]: names the wave "the Example Console", which has '
         "no file under `data/waves/`"
     ),
+    # Step T5 made these two again. A source of role `register` now names
+    # its register's key, and TL-08 reads the register by that key. Until
+    # then each changed the source's `publisher`, and TL-08 refused that.
     "TL-08-left-out-register": (
-        'TL-08 data/events/EV-0000.toml sources[2].publisher: is the publisher of the register '
+        'TL-08 data/events/EV-0000.toml sources[2].register: names the register '
         '"example-watch", whose `use` is `left_out`: a source of role `register` is a record of '
         "a register used for data, under an open licence"
     ),
     "TL-08-no-register": (
-        "TL-08 data/events/EV-0007.toml sources[2].publisher: names the publisher of no register "
-        "under `data/registers/`: a source of role `register` is a record of a register used for "
-        "data, under an open licence"
+        'TL-08 data/events/EV-0007.toml sources[2].register: names the register '
+        '"example-archive", which has no file under `data/registers/`: a source of role '
+        "`register` is a record of a register used for data, under an open licence"
+    ),
+}
+
+
+# The examples of step T5, each with the one line the validator prints for
+# it: a `responds_to` quote of more than 15 words, by the owner's answer 8 of
+# 2026-12-05; a source of role `register` without its register's key, by the
+# owner's answer 3; and a source of another role that names one.
+STEP_T5_EXAMPLES = {
+    "CK-27-register-key-on-secondary-source": (
+        'CK-27 data/events/EV-0008.toml sources[3].register: is not allowed here: it is allowed '
+        'only beside `role = "register"`'
+    ),
+    "TL-05-quote-too-long": (
+        "TL-05 data/events/EV-0005.toml responds_to[1].quote: holds 17 words: the words that "
+        "name an earlier event are no more than 15"
+    ),
+    "TL-08-no-register-key": (
+        "TL-08 data/events/EV-0000.toml sources[2].register: required field is missing: it is "
+        'required beside `role = "register"`'
+    ),
+    # The file of copied fields and a register's `copied` table.
+    "CK-11-address-in-copied-field": (
+        f"CK-11 {COPIED_FIELDS} record[2].kind: holds a web address with a scheme and a path, "
+        "outside an address field"
+    ),
+    "CK-27-copied-folder-not-its-register": (
+        "CK-27 data/counts/example-observatory/2031-05-02.copied.toml register: the file names "
+        "one register, and the folder it is in names another"
+    ),
+    "CK-27-copied-name-not-its-date": (
+        f"CK-27 {COPIED_FIELDS} fetched: the file's name is not this date followed by "
+        "`.copied.toml`, or by a hyphen, a number from 2 and `.copied.toml`"
+    ),
+    "CK-27-copied-value-not-a-string": (
+        f"CK-27 {COPIED_FIELDS} record[2].reported: is not a string or a list of strings"
+    ),
+    "TL-08-copied-field-not-named": (
+        f"TL-08 {COPIED_FIELDS} record[2].title: is a field that the file's `copied` table does "
+        'not name: only the fields that "Timeline point 4" lists are copied'
+    ),
+    "TL-08-copied-file-of-left-out-register": (
+        "TL-08 data/counts/example-watch/2031-05-02.copied.toml register: names a register whose "
+        "`use` is `left_out`: fields are copied only from a register used for data, under an "
+        "open licence"
+    ),
+    "TL-08-copied-key-not-listed": (
+        "TL-08 data/registers/example-incidents.toml copied.title: is not one of the things "
+        'that "Timeline point 4" lists, and no other field is copied: the keys are '
+        "`identifier`, `dates`, `precision`, `kind`, `sources` and `ai`"
+    ),
+    "TL-08-copied-table-on-left-out-register": (
+        "TL-08 data/registers/example-watch.toml copied: is given, and the register's `use` is "
+        "`left_out`: fields are copied only from a register used for data, under an open "
+        "licence"
     ),
 }
 
@@ -505,6 +587,7 @@ def test_every_example_of_steps_e2_to_e6_is_there_and_the_later_ones_say_what_th
             *STEP_E6_EXAMPLES,
             *STEP_E7_EXAMPLES,
             *STEP_T3_EXAMPLES,
+            *STEP_T5_EXAMPLES,
         ]
     )
     lines = {
@@ -514,6 +597,7 @@ def test_every_example_of_steps_e2_to_e6_is_there_and_the_later_ones_say_what_th
         **STEP_E6_EXAMPLES,
         **STEP_E7_EXAMPLES,
         **STEP_T3_EXAMPLES,
+        **STEP_T5_EXAMPLES,
     }
     for example, line in lines.items():
         assert [refusal.line() for refusal in validated(example).refusals] == [line]
@@ -534,6 +618,15 @@ def test_every_example_of_steps_e2_to_e6_is_there_and_the_later_ones_say_what_th
     assert checks_planted == {"CK-11", "CK-16", "CK-21", "CK-56"}
     checks_planted = {planted_for(example) for example in STEP_T3_EXAMPLES}
     assert checks_planted == set(TIMELINE_BUILT)
+    checks_planted = {planted_for(example) for example in STEP_T5_EXAMPLES}
+    assert checks_planted == {"CK-11", "CK-27", "TL-05", "TL-08"}
+    # TL-08 has an example for each way its second part refuses.
+    assert [example for example in STEP_T5_EXAMPLES if example.startswith("TL-08-copied-")] == [
+        "TL-08-copied-field-not-named",
+        "TL-08-copied-file-of-left-out-register",
+        "TL-08-copied-key-not-listed",
+        "TL-08-copied-table-on-left-out-register",
+    ]
     # The example for CK-52 is refused only when it is validated as a release.
     assert validate(PLANTED / "CK-52-no-comparison").refusals == []
 
@@ -778,10 +871,14 @@ def test_there_are_fixtures_and_examples_to_look_at() -> None:
     # The record file, two registers, two count files and the fetch log. Step
     # E6 added a third register, two charts, a comparison and four page texts.
     # Step E7 added the list of updates and the email's fixed words. Step T3
-    # added ten events and a wave.
-    assert len(toml_files(GOOD)) == 6 + 8 + 2 + 11 == len(all_files(GOOD))
-    assert len(toml_files(PLANTED)) == 27 * len(EXAMPLES) - len(REMOVES_A_FILE)
-    assert len(all_files(PLANTED)) == 27 * len(EXAMPLES) + len(ADDS_A_FILE) - len(REMOVES_A_FILE)
+    # added ten events and a wave. Step T5 added a second wave.
+    assert len(toml_files(GOOD)) == 6 + 8 + 2 + 12 == len(all_files(GOOD))
+    # Step T5's examples that add a file add a TOML file. The example for
+    # CK-48 adds a module.
+    added_toml = [name for name in ADDS_A_FILE.values() if name.endswith(".toml")]
+    assert len(added_toml) == len(ADDS_A_FILE) - 1 == 6
+    assert len(toml_files(PLANTED)) == 28 * len(EXAMPLES) + len(added_toml) - len(REMOVES_A_FILE)
+    assert len(all_files(PLANTED)) == 28 * len(EXAMPLES) + len(ADDS_A_FILE) - len(REMOVES_A_FILE)
 
 
 @pytest.mark.parametrize(
@@ -868,10 +965,12 @@ def test_the_package_and_its_tests_hold_no_ip_address_and_name_no_refused_party(
             "test_build.py",
             "test_sitecheck.py",
             "test_timeline.py",
+            # Since step T5.
+            "test_copied.py",
             "blocked/sitecustomize.py",
         )
     ]
-    assert len(sources) >= 38
+    assert len(sources) >= 40
     for path in sources:
         text = path.read_text(encoding="utf-8")
         assert detect.ipv4_addresses(text) == [], path.name

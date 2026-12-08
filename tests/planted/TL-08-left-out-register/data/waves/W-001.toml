@@ -1,0 +1,6 @@
+# Invented example. The wave, the group and the event in it are made up. Its one member, EV-0007, is also in W-000, so the fixture holds an event in two waves. W-001 is one of the IDs that the owner's answer 5 of 2026-12-05 reserves.
+id = "W-001"
+kind = "wave"
+title = "Intrusions that their reports tie to the Example Crew"
+sentence = "The reports on each of these intrusions name the same group, the Example Crew."
+named_as = "the Example Crew"

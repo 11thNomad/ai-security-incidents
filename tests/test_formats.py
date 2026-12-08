@@ -93,8 +93,8 @@ def test_the_good_fixture_passes_every_check() -> None:
     # The record file, two registers, two count files and the fetch log. Step
     # E6 added a third register, two charts, a comparison and four page texts.
     # Step E7 added the list of updates and the email's fixed words. Step T3
-    # added ten events and a wave.
-    assert result.files == 6 + 8 + 2 + 11
+    # added ten events and a wave. Step T5 added a second wave.
+    assert result.files == 6 + 8 + 2 + 12
     # It passes the checks that hold only for a release as well.
     assert validate(GOOD, release=True).refusals == []
 

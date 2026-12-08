@@ -151,12 +151,18 @@ def _json_items(copy: bytes, items_key: str | None) -> list[dict[str, object]]:
 
 
 def read_items(
-    copy: bytes, data_format: str, series: list[dict], items_key: str | None = None
+    copy: bytes,
+    data_format: str,
+    series: list[dict],
+    items_key: str | None = None,
+    also: list[str] | tuple[str, ...] = (),
 ) -> list[dict[str, object]]:
     """The items a copy holds, each as a table of its fields.
 
     `items_key` is the register file's `items_key`, or `None` when it gives
-    none. Only a JSON copy may have one.
+    none. Only a JSON copy may have one. `also` names more fields that a CSV
+    copy's header row must give, beside those of the series. Step T5 added
+    it, for the columns that a register's `copied` table names.
     """
     if data_format == "json":
         return _json_items(copy, items_key)
@@ -168,11 +174,14 @@ def read_items(
     header, items = _csv_items(copy)
     # In a table every item has every field, so a field the register's file
     # names and the header row lacks is a fault in one of the two.
-    for one in series:
-        wanted = [one["date_field"]] + [condition["field"] for condition in one["where"]]
-        for field in wanted:
-            if field not in header:
-                raise Uncountable(f"the copy has no field named {json.dumps(field)}")
+    wanted = [
+        field
+        for one in series
+        for field in [one["date_field"]] + [condition["field"] for condition in one["where"]]
+    ]
+    for field in [*wanted, *also]:
+        if field not in header:
+            raise Uncountable(f"the copy has no field named {json.dumps(field)}")
     return items
 
 

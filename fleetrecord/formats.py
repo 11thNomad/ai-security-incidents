@@ -42,9 +42,18 @@ readings, its parties, its attributions and its `publication` table. Step E9
 has not built the entry's format or its checks. So those parts get the
 checks that are built, CK-27 and CK-28 among them, and none of step E9's.
 
+Step T5 built one more: a file of copied fields,
+`data/counts/<register>/<name>.copied.toml`, which the fetch writes beside a
+count file of the name `<name>.toml`. It also gave a register's file one
+optional table, `copied`, which names the register's column for each thing
+that "Timeline point 4" lists, and gave a source of an event its field
+`register`. `SPEC.md` gives the file's format under "Fetching and counts", as
+step T5's reading of 2026-12-07.
+
 Written by an AI builder session (Claude) in step E2, and in step E3, and for
 the corrections after steps E3, E4 and E5, and in step E6, and for the
-correction after step E6, and in step E7, and in step E8, and in step T3.
+correction after step E6, and in step E7, and in step E8, and in step T3, and
+in step T5.
 """
 
 from __future__ import annotations
@@ -64,6 +73,7 @@ from fleetrecord.schema import (
     Named,
     Table,
     Text,
+    TextOrTexts,
     Whole,
     Written,
 )
@@ -156,6 +166,32 @@ PLAIN_KEY = Written(r"[A-Za-z0-9_-]+", "a plain key: letters, digits, hyphens an
 # words that every page naming the register shows beside its name. It is
 # optional. A file that gives it may not leave it empty, and CK-27 refuses an
 # empty one.
+#
+# `copied` was added by step T5. The orchestrator session chose it on
+# 2026-12-07, and the owner decides on it at the merge. It names the
+# register's column for each thing that "Timeline point 4" lists, and the
+# fetch copies those columns and no other. Its keys are fixed. TL-08 refuses
+# any other key, as "a copied field that "Timeline point 4" does not list".
+# `identifier` and `dates` are needed; a register may lack a column for each
+# of the others. That is step T5's reading. TL-08 refuses the table on a
+# register that is not used for data. A register used for data whose licence
+# is not marked open is CK-39's, as it is without the table.
+COPIED_COLUMNS = Table(
+    {
+        "identifier": Field(Text(), filled=True),
+        "dates": Field(ListOf(Text(), least=1)),
+        "precision": Field(Text(), needed=False, filled=True),
+        "kind": Field(Text(), needed=False, filled=True),
+        "sources": Field(ListOf(Text(), least=1), needed=False),
+        "ai": Field(Text(), needed=False, filled=True),
+    },
+    unknown="TL-08",
+    unknown_words=(
+        "is not one of the things that \"Timeline point 4\" lists, and no other field is copied: "
+        "the keys are `identifier`, `dates`, `precision`, `kind`, `sources` and `ai`"
+    ),
+)
+
 REGISTER = Format(
     name="a register's file",
     id_field="key",
@@ -210,6 +246,7 @@ REGISTER = Format(
                 ),
                 needed=("use", "data"),
             ),
+            "copied": Field(COPIED_COLUMNS, needed=False),
         }
     ),
 )
@@ -244,6 +281,38 @@ COUNTS = Format(
             "series": Field(
                 Named(Named(Whole(owner="CK-47"), written=PERIOD), refers_to="series")
             ),
+        }
+    ),
+)
+
+# `data/counts/<register>/<name>.copied.toml`: a file of copied fields. Step
+# T5 added it. The fetch writes it from the same copy as the count file
+# `<name>.toml` beside it, when the register's file gives a `copied` table.
+# Its `fetched`, `copy_bytes` and `copy_sha256` are those of the count file.
+# `credit` is the register's credit as its file gave it on the day of the
+# fetch, and `change_note` is the note of the change that TQ-3 asks for. `copied`
+# is the register's `copied` table as its file gave it then. Each `record` is
+# one item of the copy, with the columns that table names and no other.
+#
+# CK-27 holds the file's name to its `fetched` and its folder to its
+# `register`, as a name to an ID. CK-28 refuses a `register` that has no file.
+# TL-08 refuses a field of a record that the file's `copied` table does not
+# name. The columns that its `sources` names are the file's address fields,
+# and `address_fields` below adds them.
+COPIED = Format(
+    name="a file of copied fields",
+    id_field="fetched",
+    run_rule_lifted=(("copy_sha256",),),
+    table=Table(
+        {
+            "register": Field(Text(refers_to="register"), filled=True),
+            "fetched": Field(Day()),
+            "copy_bytes": Field(Whole()),
+            "copy_sha256": Field(Text(written=DIGEST)),
+            "credit": Field(Text(), filled=True),
+            "change_note": Field(Text(), filled=True),
+            "copied": Field(COPIED_COLUMNS),
+            "record": Field(ListOf(Named(TextOrTexts()))),
         }
     ),
 )
@@ -609,6 +678,13 @@ EVENT = Format(
                         {
                             **SOURCE_FIELDS,
                             "role": Field(Text(one_of=timeline.ROLES, owner="TL-01")),
+                            "register": Field(
+                                Text(),
+                                needed=False,
+                                owner="TL-08",
+                                filled=True,
+                                beside=("role", timeline.REGISTER_ROLE),
+                            ),
                         }
                     ),
                     least=1,
@@ -693,7 +769,19 @@ WAVE = Format(
     ),
 )
 
-FORMATS = (RECORD, REGISTER, COUNTS, FETCH_LOG, CHART, COMPARISON, PAGE, UPDATES, EVENT, WAVE)
+FORMATS = (
+    RECORD,
+    REGISTER,
+    COUNTS,
+    COPIED,
+    FETCH_LOG,
+    CHART,
+    COMPARISON,
+    PAGE,
+    UPDATES,
+    EVENT,
+    WAVE,
+)
 
 RECORD_PATH = "data/record.toml"
 FETCH_LOG_PATH = "data/fetches.toml"
@@ -751,6 +839,47 @@ def counts_order(name: str) -> tuple[str, int] | None:
     return named.group(1), int(named.group(2) or 1)
 
 
+# The end of the name of a file of copied fields, in place of a count file's
+# `.toml`. Step T5 added it.
+COPIED_SUFFIX = ".copied.toml"
+
+
+def copied_name(counts_file_name: str) -> str:
+    """The name of the file of copied fields beside a count file of a name."""
+    return counts_file_name.removesuffix(".toml") + COPIED_SUFFIX
+
+
+def copied_order(name: str) -> tuple[str, int] | None:
+    """What `counts_order` gives for the count file beside a file of copied
+    fields of a name. `None` for a name that is not written as such a file's
+    name."""
+    if not name.endswith(COPIED_SUFFIX):
+        return None
+    return counts_order(name.removesuffix(COPIED_SUFFIX) + ".toml")
+
+
+def address_fields(path: str, content: object) -> tuple[FieldPattern, ...]:
+    """The address fields of the file at a path, with its content.
+
+    They are the format's own. A file of copied fields adds one for each
+    column that its `copied` table names under `sources`: that column of
+    every record holds the addresses of the sources the record cites. Step T5
+    added this. A file with no format has no address field.
+    """
+    file_format = format_of(path)
+    if file_format is None:
+        return ()
+    found = file_format.address_fields
+    if file_format is COPIED and isinstance(content, dict):
+        table = content.get("copied")
+        sources = table.get("sources") if isinstance(table, dict) else None
+        if isinstance(sources, list):
+            found += tuple(
+                ("record", ANY, column) for column in sources if isinstance(column, str)
+            )
+    return found
+
+
 def format_of(path: str) -> Format | None:
     """The format of the file at a path under the root, or `None` if it has none."""
     if path == RECORD_PATH:
@@ -765,7 +894,8 @@ def format_of(path: str) -> Format | None:
     if parts[:2] == REGISTERS and len(parts) == 3:
         return REGISTER
     if parts[:2] == COUNT_FILES and len(parts) == 4:
-        return COUNTS
+        # Since step T5, a file of copied fields stands beside a count file.
+        return COPIED if parts[-1].endswith(COPIED_SUFFIX) else COUNTS
     if parts[:2] == CHARTS and len(parts) == 3:
         return CHART
     if parts[:2] == COMPARISONS and len(parts) == 3:

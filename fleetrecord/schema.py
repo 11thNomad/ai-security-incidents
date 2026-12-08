@@ -22,6 +22,12 @@ other than the schema check may own a list's fault of holding too few items;
 a whole number may have a largest value; and a field may be refused beside
 one value of another field of the same table, where until then only a
 top-level field could decide that.
+
+Step T5 added three more: a field that a table gives exactly when another
+field of the same table has one value, for a source of role `register`, which
+names its register's key where no other source does; a check other than the
+schema check may own a table's unknown fields; and a value that is a string or
+a list of strings, for the fields that the fetch copies from a register.
 """
 
 from __future__ import annotations
@@ -116,9 +122,18 @@ class ListOf:
 
 @dataclass(frozen=True)
 class Table:
-    """A table with a fixed set of fields."""
+    """A table with a fixed set of fields.
+
+    `unknown` is the check that refuses a field the table does not name, and
+    `unknown_words` what the refusal says. The check is the schema check
+    unless another check names that fault as its own. Step T5 added both:
+    TL-08 refuses "a copied field that "Timeline point 4" does not list", and
+    a `copied` table names those fields.
+    """
 
     fields: Mapping[str, Field]
+    unknown: str = "CK-27"
+    unknown_words: str = "unknown field"
 
 
 @dataclass(frozen=True)
@@ -135,7 +150,13 @@ class Named:
     refers_to: str = ""
 
 
-Value = Text | Flag | Day | Moment | Whole | ListOf | Table | Named
+@dataclass(frozen=True)
+class TextOrTexts:
+    """A string, or a list of strings. Step T5 added it, for a field that the
+    fetch copies from a register's record as the register gives it."""
+
+
+Value = Text | Flag | Day | Moment | Whole | ListOf | Table | Named | TextOrTexts
 
 
 @dataclass(frozen=True)
@@ -159,6 +180,14 @@ class Field:
     that a table may not give when another field of the same table has that
     value. The schema check refuses it there. Step T3 added it: an `ai` item
     that says a source does not mention AI "has no quote".
+
+    `beside` is a pair, such as `("role", "register")`, for a field that a
+    table gives exactly when another field of the same table has that value.
+    There it is required, and `owner` refuses its absence. Where that other
+    field has another value, the schema check refuses it. Where that other
+    field is absent, or holds a value outside its fixed list, nothing is said
+    of it: that is another fault, and one fault gives one refusal. Step T5
+    added it: a source of role `register` names its register's key.
     """
 
     value: Value
@@ -167,6 +196,7 @@ class Field:
     filled: bool = False
     only: tuple[str, str] | None = None
     not_beside: tuple[str, str] | None = None
+    beside: tuple[str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -201,12 +231,47 @@ def compare(table: Table, content: dict) -> Shape:
     return shape
 
 
+def _given_and_allowed(table: Table, value: dict, name: str) -> bool:
+    """Whether a table gives a field, with a value its format allows.
+
+    Only a string's fixed list is looked at. A value outside it is the fault
+    of that field alone, and a field that depends on it says nothing more.
+    """
+    if name not in value:
+        return False
+    spec = table.fields.get(name)
+    if spec is None or not isinstance(spec.value, Text) or not spec.value.one_of:
+        return True
+    return value[name] in spec.value.one_of
+
+
 def _compare_table(table: Table, value: dict, path: FieldPath, top: dict, shape: Shape) -> None:
     for name in value:
         if name not in table.fields:
-            shape.problems.append(Problem("CK-27", (*path, name), "unknown field"))
+            shape.problems.append(Problem(table.unknown, (*path, name), table.unknown_words))
     for name, spec in table.fields.items():
         here = (*path, name)
+        if spec.beside is not None and _given_and_allowed(table, value, spec.beside[0]):
+            other, wanted = spec.beside
+            if name not in value and value[other] == wanted:
+                shape.problems.append(
+                    Problem(
+                        spec.owner,
+                        here,
+                        f"required field is missing: it is required beside `{other} = "
+                        f"\"{wanted}\"`",
+                    )
+                )
+                continue
+            if name in value and value[other] != wanted:
+                shape.problems.append(
+                    Problem(
+                        "CK-27",
+                        here,
+                        f"is not allowed here: it is allowed only beside `{other} = \"{wanted}\"`",
+                    )
+                )
+                continue
         if name not in value:
             if spec.needed is True:
                 shape.problems.append(Problem(spec.owner, here, "required field is missing"))
@@ -268,6 +333,11 @@ def _compare_value(spec: Value, value: object, path: FieldPath, top: dict, shape
             shape.problems.append(Problem(spec.owner, path, f"is not {spec.written.words}"))
         elif spec.refers_to:
             shape.references.append((spec.refers_to, value, path))
+    elif isinstance(spec, TextOrTexts):
+        if not isinstance(value, str) and not (
+            isinstance(value, list) and all(isinstance(item, str) for item in value)
+        ):
+            shape.problems.append(Problem("CK-27", path, "is not a string or a list of strings"))
     elif isinstance(spec, Flag):
         if not isinstance(value, bool):
             shape.problems.append(Problem("CK-27", path, "is not `true` or `false`"))

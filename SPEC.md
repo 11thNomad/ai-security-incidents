@@ -1153,6 +1153,7 @@ One file per source register, `data/registers/<key>.toml`. Which registers are u
 | `items_key` | The key of the list that holds the register's items, where a JSON copy's top level is a table. Optional, and allowed only beside `format = "json"`. A plain key: letters, digits, hyphens and underscores. Without it, a JSON copy's top level is the list itself. Added on 2026-11-23, after step E4 |
 | `readings` | The readings of the licence and of the terms |
 | `series` | What is counted. Required when `use` is `data` |
+| `copied` | The register's column for each thing that "Timeline point 4" lists: a table with the keys `identifier`, `dates`, `precision`, `kind`, `sources` and `ai`. `dates` and `sources` each give a list of one or more columns, and each other key gives one column. `identifier` and `dates` are needed. A key is left out where the register has no such column. The fetch copies these columns and no other, into a file of copied fields beside each count file. Optional. TL-08 refuses any other key, and the table on a register whose `use` is not `data`. Added on 2026-12-07 by step T5, as step T5's reading. The orchestrator session chose this table that day, because no register's file named those columns. The owner decides on it at the merge of step T5 |
 
 `readings` items. The reading of a licence or of terms is recorded like any other reading: `key`, `of` (`licence` or `terms`), `by` (a reader from the record file), `on`, `how` and `covered`, with the same meanings as for a source.
 
@@ -1231,7 +1232,7 @@ A fetch is one run against one register. In this order, the command:
 2. *(withdrawn on 2026-11-23, after step E5)* refused a fetch if the fetch log showed a fetch of that register less than 24 hours ago. The owner removed that limit. The step keeps its number, so that the steps after it keep theirs;
 3. reads the robots file of the host of each address in `data_urls`, and stops if any of those files cannot be read, or does not allow the command's own user agent to fetch an address on its host. It does not stop for a host that has no robots file, which is a host whose server answers the request for that file with status 404 or 410;
 4. fetches each address in `data_urls` once, and nothing else;
-5. counts by the register file's `series`, and writes one dated count file;
+5. counts by the register file's `series`, and writes one dated count file. Since step T5, where the register's file gives a `copied` table, it also writes a file of copied fields beside the count file, from the same copy. It writes both files or neither. That is step T5's reading of 2026-12-07;
 6. appends one line to the fetch log.
 
 Step 3 was corrected on 2026-11-22, after the owner approved this revision. It first read one robots file for the register. A robots file belongs to a host, and a data address can sit on another host than the register's own page. So the command reads one robots file for each host that `data_urls` names. The fetch log's `robots_hosts` field and check CK-45 were corrected with it.
@@ -1248,7 +1249,7 @@ How a robots file that was read is understood was corrected on 2026-11-23, after
 
 Where and when the fetch runs was open question 20. The owner decided it on 2026-11-23: the fetch runs on the owner's own machine, started by the owner or by a builder session whose step says to, once before each two-weekly update. A builder session runs it only when its step says to.
 
-**The copy is not kept.** The command counts from the copy it fetched and then discards the copy. It keeps the copy's size and its SHA-256, so that anyone who fetches the same file can tell whether they hold the same bytes. Whether dated copies may be kept and republished was open question 19. The owner decided on 2026-11-23 that only counts are kept and republished. On 2026-12-04 the owner decided that, beside the counts, the fields of a register's records that "Timeline point 4" lists are kept and republished, from registers whose licence is open, with credit and a note of the change. The copy itself is still not kept. Step T5 builds that. Until then only counts are kept. Those sentences are a correction of 2026-12-04, for the timeline.
+**The copy is not kept.** The command counts from the copy it fetched and then discards the copy. It keeps the copy's size and its SHA-256, so that anyone who fetches the same file can tell whether they hold the same bytes. Whether dated copies may be kept and republished was open question 19. The owner decided on 2026-11-23 that only counts are kept and republished. On 2026-12-04 the owner decided that, beside the counts, the fields of a register's records that "Timeline point 4" lists are kept and republished, from registers whose licence is open, with credit and a note of the change. The copy itself is still not kept. Those sentences are a correction of 2026-12-04, for the timeline. Step T5 built the keeping of those fields on 2026-12-07, under "Files of copied fields" below. The fetch keeps them only for a register whose file gives a `copied` table, and no register's file under `data/` gives one yet. No page and no download shows them yet. Until 2026-12-07 this paragraph said "Step T5 builds that. Until then only counts are kept."
 
 **Count files.** `data/counts/<register>/<date>.toml`, one for each fetch, written by the command and never by hand. A second fetch of the same register on the same day writes `<date>-2.toml`, a third `<date>-3.toml`, and so on: the date, a hyphen, and the fetch's number on that day, from 2, with no leading zero. So no count file is written over, and the first fetch of a day keeps the name it always had. The two sentences before this one were added on 2026-11-23, after step E5. Until then step 2 refused a second fetch on one day, so no day had two count files.
 
@@ -1383,6 +1384,62 @@ counts_sha256 = "30c6723a505ee5a0a74116968c4efba737c92d6f426e48800a8cf18be3e2a0d
 The second line is the fetch of a second invented register, which is shown under "Charts and the page where the registers disagree". That register keeps its data on another host than its page, so the robots file read is that host's. The third line shows a fetch that stopped: the robots file no longer allowed it, so no address was fetched and no count file was written. The fourth line shows a fetch that stopped because the robots file could not be read. It was added on 2026-11-22, after step E2.
 
 The fifth line shows a fetch that went on although no robots file was read. It is a fetch of the same register as the fourth line, on the same host, two weeks later. This time the host's server answered that it has no robots file. So the line names the host under `robots_absent`, says `robots_allows = true`, and names the address it fetched. The count file it names is shown with that register, under "Charts and the page where the registers disagree". The fifth line, and the `robots_absent` field in every line, were added on 2026-11-23, after step E3. Until then the paragraph above called the fourth line the last line.
+
+**Files of copied fields.** *Step T5's reading of 2026-12-07. The orchestrator session chose the design that day. The owner decides on it at the merge of step T5.* `data/counts/<register>/<name>.copied.toml`, beside the count file `<name>.toml`. The fetch command writes it from the same copy as that count file, and never by hand. It writes one only for a register whose file gives a `copied` table. It writes the count file and this file together, or neither. A register without the table is fetched as before step T5, byte for byte.
+
+| Field | Meaning |
+| --- | --- |
+| `register` | The register's key, as in the count file |
+| `fetched` | The date of the fetch. The file's name is the count file's name, with `.copied.toml` in place of `.toml` |
+| `copy_bytes`, `copy_sha256` | As in the count file |
+| `credit` | The register's `credit`, word for word, as its file gave it on the day of the fetch |
+| `change_note` | The note of the change that TQ-3 asks for, in fixed words: "Copied by this study from the register's data. Only the fields named here are kept from each record." |
+| `copied` | The register's `copied` table, as its file gave it on the day of the fetch |
+| `record` | One table for each item of the copy, in the copy's order, with the columns that `copied` names and no other |
+
+Rules for the file:
+
+- **Only the fields named.** A record holds only the columns that `copied` names. TL-08 refuses any other field. A title or a summary is never copied.
+- **As the register gives it.** A value is kept as the copy gives it: a string, or, in a JSON copy, a list of strings. A value that is `null`, or a column that an item lacks, is left out of its record. Any other value stops the fetch, and nothing is written but the line of the fetch log.
+- **Checked before it is written.** The fetch checks the file before it writes it. If the validator would refuse the file, the fetch writes neither file. So a record that holds an IP address or a credential-shaped string stops the fetch.
+- **Addresses.** The columns that `copied` names under `sources` are the file's address fields. CK-11 refuses an address in any other column.
+- **Its name.** CK-27 holds the file's name to its `fetched`, and its folder to its `register`.
+- **Not in the fetch log.** The fetch log records the count file's hash, and not this file's. No check ties this file to a line of the log. Step T5's report asks the owner whether one should.
+
+The spec does not say where the credit and the note of the change go. Step T5 puts them in this file, so that they travel with the fields. That is step T5's reading. So are the names `change_note`, `copied` and `record`, and the words of the note. The field is not called `change`, because the change log's lines are.
+
+An invented file of copied fields, beside the invented count file under "Count files" above. Only two of its records are shown. The invented register above has no `copied` table. This file shows what the fetch writes for one that has this one.
+
+```toml
+# Invented example. The records, their dates and their addresses are made up.
+register = "example-incidents"
+fetched = 2031-05-02
+copy_bytes = 48213
+copy_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+credit = "Contains data from the Example Incident Register, Example Institute, under the Example Open Data Licence 1.0."
+change_note = "Copied by this study from the register's data. Only the fields named here are kept from each record."
+
+[copied]
+identifier = "id"
+dates = ["reported"]
+kind = "kind"
+sources = ["links"]
+ai = "tags"
+
+[[record]]
+id = "EX-0001"
+reported = "2031-04-03"
+kind = "intrusion"
+links = "https://news.example/2031/04/report-one"
+tags = "AI agent"
+
+[[record]]
+id = "EX-0002"
+reported = "2031-04-17"
+kind = "outage"
+links = ""
+tags = "other"
+```
 
 ### Charts and the page where the registers disagree
 
@@ -1962,7 +2019,7 @@ One file for each event, `data/events/EV-nnnn.toml`. The ID has four digits. `EV
 | `date_is` | `disclosed` (the day its first public source was published) or `happened` (the day it happened, as a source states it) |
 | `precision` | `day`, `month` or `year`. Where it is not `day`, `date` is the first day of the month or the year, and the page prints only the month or the year. No day is invented |
 | `date_text` | The sources' own words for the date, where they are less exact or differ. Optional |
-| `sources` | As for an entry, each with its readings or its `not_opened` value, and one more field, `role`. From step T5, a source of role `register` also names its register's key, as a count file does. That sentence is the owner's answer 3, after step T3, 2026-12-05. Step E9 names the date field of a source's `revised`. That sentence is the owner's answer 9, after step T3, 2026-12-05 |
+| `sources` | As for an entry, each with its readings or its `not_opened` value, and one more field, `role`. From step T5, a source of role `register` also names its register's key, as a count file does. That sentence is the owner's answer 3, after step T3, 2026-12-05. The source names the key in its field `register`, which no source of another role gives. The owner accepted that name on 2026-12-07, and step T5 built it. Step E9 names the date field of a source's `revised`. That sentence is the owner's answer 9, after step T3, 2026-12-05 |
 | `ai` | What each source says about AI. At least one item |
 | `ai_line` | The line the page prints about AI's part, computed from `ai`. It is stored so that the validator can compare it |
 | `responds_to` | Earlier events that a source of this event names. May be empty |
@@ -2112,7 +2169,7 @@ The issuers are the publishers of the event's source, and the event names no oth
 | Guidance or policy | The first register, records of its kind policy. The public body's own page | Each body's own terms, which differ from body to body | Links the page and quotes one short phrase. Copies nothing more. Writes its own entry |
 | Legal | The court's or the prosecutor's own page | Its own terms | Links the page. Names no person who is not a published author, as publishing rule 3 asks. Writes its own entry |
 
-From a register's record the study copies only these fields: its identifier, its dates and their precision, its kind, the addresses of the sources it cites, and the value of its field about AI. It never copies a register's titles or summaries. They name actors and victims, and they can hold working detail. A register is used for the timeline only if its licence is open, as for counts. The owner decided on 2026-12-04 that these fields are kept and republished, with credit and a note of the change (TQ-3). The fetch keeps them from step T5.
+From a register's record the study copies only these fields: its identifier, its dates and their precision, its kind, the addresses of the sources it cites, and the value of its field about AI. It never copies a register's titles or summaries. They name actors and victims, and they can hold working detail. A register is used for the timeline only if its licence is open, as for counts. The owner decided on 2026-12-04 that these fields are kept and republished, with credit and a note of the change (TQ-3). Since step T5 the fetch keeps them, for a register whose file gives a `copied` table, in a file of copied fields beside each count file ("Fetching and counts"). No page shows them yet. Until 2026-12-07 this sentence said "The fetch keeps them from step T5."
 
 What the study curates itself. It writes every event's title, sentence and AI line. It chooses every event of the kinds research, guidance and legal, and every event of the other kinds that no register lists. It chooses by inclusion rules written down, and approved by the owner, before any event is chosen. They are kept as a fixed page text, so that readers can see them. As approved on 2026-12-04, they are below. Step T4 writes them as that text, and the owner approves it before any event is chosen:
 
@@ -2193,7 +2250,7 @@ The study's AI system drafts the events, and its maker is a party to some of the
 
 ### Timeline point 9: the build order
 
-The owner approved this section on 2026-12-04, so the timeline is built in these steps. Each is small enough for one builder session, and each waits for the owner's approval. Step T2 wrote the owner's decisions in on 2026-12-04. It built nothing that a reader sees, except the second register's words. Step T3 built the formats of an event and a wave in the validator on 2026-12-05. It built five of the mechanical checks: TL-01, TL-02, TL-03, TL-05 and the first part of TL-08. It added invented events and a wave in `tests/fixtures/good/`, and a planted bad example for each way each of those checks refuses. It did not build TL-09 or the second part of TL-08, and its report asks the owner about both. It built nothing that a reader sees. The other steps are not done yet. The sentences on step T3 were added on 2026-12-05, after step T3. The owner answered the report's questions on 2026-12-05. Step T6 builds TL-09, as a site check, and step T5 builds the second part of TL-08. That sentence gives the owner's answers 1 and 3, after step T3, 2026-12-05.
+The owner approved this section on 2026-12-04, so the timeline is built in these steps. Each is small enough for one builder session, and each waits for the owner's approval. Step T2 wrote the owner's decisions in on 2026-12-04. It built nothing that a reader sees, except the second register's words. Step T3 built the formats of an event and a wave in the validator on 2026-12-05. It built five of the mechanical checks: TL-01, TL-02, TL-03, TL-05 and the first part of TL-08. It added invented events and a wave in `tests/fixtures/good/`, and a planted bad example for each way each of those checks refuses. It did not build TL-09 or the second part of TL-08, and its report asks the owner about both. It built nothing that a reader sees. The other steps are not done yet, except step T5, as the end of this paragraph says. The sentences on step T3 were added on 2026-12-05, after step T3. The owner answered the report's questions on 2026-12-05. Step T6 builds TL-09, as a site check, and step T5 builds the second part of TL-08. That sentence gives the owner's answers 1 and 3, after step T3, 2026-12-05. Step T5 built its part on 2026-12-07. The fetch writes a file of copied fields beside each count file, for a register whose file gives a `copied` table. A source of role `register` names its register's key. TL-08 has its second part, and TL-05 refuses a quote of more than 15 words. The good fixture has an event in two waves. It was tested against local files only. It fetched nothing, and the live site did not change. It waits for the owner's approval. The words on step T5 were added on 2026-12-07, by step T5.
 
 | Step | What is built | Done when | Gates |
 | --- | --- | --- | --- |
@@ -2220,10 +2277,10 @@ The owner approved this section on 2026-12-04, so the timeline is built in these
 | TL-02 | ai-part-quoted | mechanical | An `ai` item whose source is not in its event, or that nobody has read; an item other than `not_mentioned` without a quote; a quote of more than 15 words |
 | TL-03 | ai-line-computed | mechanical | A stored `ai_line` that is not the one the rule under "Timeline point 2" gives |
 | TL-04 | no-own-voice | review-only | That the title and the sentence report the sources, and never say in the study's own voice that AI did, caused or enabled anything; that each quote is the source's own words with its hedge |
-| TL-05 | link-named | mechanical | A `responds_to` item without a source of its event, a quote or a reading; one whose quote has more than 15 words; one that points to an event dated later, to itself, or to no event; a wave in its `wave` list that does not exist. The words "in its `wave` list" are of 2026-12-04 (TQ-10). The words on a quote of more than 15 words are the owner's answer 8, after step T3, 2026-12-05. Step T5 builds that part |
+| TL-05 | link-named | mechanical | A `responds_to` item without a source of its event, a quote or a reading; one whose quote has more than 15 words; one that points to an event dated later, to itself, or to no event; a wave in its `wave` list that does not exist. The words "in its `wave` list" are of 2026-12-04 (TQ-10). The words on a quote of more than 15 words are the owner's answer 8, after step T3, 2026-12-05. Step T5 built that part on 2026-12-07 |
 | TL-06 | one-act-one-event | review-only | That no two events describe one act, that each wave's members are named alike by their own sources, and that each `same_as` keeps the sources' hedge |
 | TL-07 | included-by-rule | review-only | That each event meets the rules it names, and that the rules were approved before the events were chosen |
-| TL-08 | register-fields-only | mechanical | A source of role `register` from a register whose `use` is not `data`, or whose licence is not open; a copied field that "Timeline point 4" does not list. Until step T5, the register a source is from is the one whose publisher is the source's `publisher`, word for word. From step T5, it is the register whose key the source names, and step T5 builds the second part, on the copied fields. Those two sentences are the owner's answer 3, after step T3, 2026-12-05 |
+| TL-08 | register-fields-only | mechanical | A source of role `register` from a register whose `use` is not `data`, or whose licence is not open; a copied field that "Timeline point 4" does not list. Until step T5, the register a source is from is the one whose publisher is the source's `publisher`, word for word. From step T5, it is the register whose key the source names, and step T5 builds the second part, on the copied fields. Those two sentences are the owner's answer 3, after step T3, 2026-12-05. Step T5 built both on 2026-12-07. It reads the second part on the files of copied fields and on a register's `copied` table ("Fetching and counts") |
 | TL-09 | maker-disclosed | mechanical, a site check | An event's page without the `maker_named` line, where the event names the company or the system that the record file names, as a party, a source's publisher or in an attribution, or names such an event in its `responds_to`. Since 2026-12-04 (TQ-11) it asks nothing of an event further down a chain. It holds the page of each event that `timeline.maker_events` names. Step T6 builds it. Its kind, and the words on an event's page, are the owner's answer 1, after step T3, 2026-12-05. Until then its kind was "mechanical", and it refused an event without the line |
 | TL-10 | no-count-of-our-own | review-only | That no page prints a count, a total or a ranking of events, by kind, month, wave or party |
 | TL-11 | timeline-row-complete | mechanical, a site check | A row on the timeline without its date, the words that say which date it is, its kind in words, its title or its AI line |
@@ -2327,7 +2384,7 @@ Each open question gives a recommendation and its reason, says who decides, and 
 19. **May dated copies of a register be republished, or only counts?** New on 2026-11-22.
     - Decided 2026-11-23: only counts. The fetch command keeps no copy, and keeps the size and the hash of the copy it counted. These are the words of this spec's recommendation, which the owner took as it stood.
     - Reason, as the recommendation gave it: a count is small and is plainly the register's own number. A copy republishes the register itself, and each register's licence would have to allow that.
-   - Changed 2026-12-04, for the timeline: beside the counts, the fields that "Timeline point 4" lists are kept and republished, from registers whose licence is open, with credit and a note of the change. That is the owner's answer to TQ-3, under "The timeline". The copy itself is still not kept. Step T5 builds that. Until then only counts are kept. That line is a correction of 2026-12-04, for the timeline.
+   - Changed 2026-12-04, for the timeline: beside the counts, the fields that "Timeline point 4" lists are kept and republished, from registers whose licence is open, with credit and a note of the change. That is the owner's answer to TQ-3, under "The timeline". The copy itself is still not kept. That line is a correction of 2026-12-04, for the timeline. Step T5 built the keeping of those fields on 2026-12-07, for a register whose file gives a `copied` table. Until 2026-12-07 this line said "Step T5 builds that. Until then only counts are kept."
 20. **Where and when does the fetch run?** New on 2026-11-22. The same answer sets the contact that the fetch command's user agent gives.
     - Decided 2026-11-23: on the owner's own machine, started by the owner or by a builder session whose step says to, once before each two-weekly update. No scheduled job and no hosted runner at first. These are the words of this spec's recommendation, which the owner took as it stood. The decision did not set the contact that the user agent gives. The owner chose the user agent, with its contact, on 2026-11-23, in the words "Start with these", and step E5 wrote it into `data/record.toml` as `fetch_agent`. That sentence was brought up to date on 2026-11-24, after step E6. Until then it said that the contact is not chosen, and that the fetch command needs it before the first fetch.
     - Reason, as the recommendation gave it: a fetch is the project's only act on someone else's server. Starting it by hand keeps it rare, visible and inside the once-a-day limit, and it needs no new account. The once-a-day limit that this reason names was removed on 2026-11-23, after step E5. The decision above did not change.

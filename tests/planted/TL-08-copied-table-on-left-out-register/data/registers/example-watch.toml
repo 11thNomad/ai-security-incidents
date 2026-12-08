@@ -1,0 +1,21 @@
+# Invented example. A third made-up register. It asked to be left out, so nothing of it is fetched or shown, and the registers page says so.
+# Planted bad example for TL-08 (register-fields-only). It is a copy of tests/fixtures/good with one thing broken: the register that was left out has a `copied` table.
+key = "example-watch"
+kind = "register"
+name = "Example Watch List"
+publisher = "Example Watch"
+url = "https://watch.example/"
+records = "Incidents that the Example Watch's members report, one entry for each."
+use = "left_out"
+left_out_on = 2031-05-10
+licence = "Example Watch Licence 1.0"
+licence_url = "https://watch.example/licence"
+open_licence = true
+terms_url = "none"
+credit = ""
+fetch_allowed = true
+readings = []
+
+[copied]
+identifier = "id"
+dates = ["reported"]

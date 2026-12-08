@@ -1,0 +1,82 @@
+# Invented example. Every body, product, page, date and event here is made up. The company is the maker that the invented record file names, and it is a party to this event.
+id = "EV-0000"
+kind = "vulnerability"
+title = "The maker of an AI assistant discloses and fixes a weakness in the assistant"
+sentence = "The maker's advisory says that a weakness in its AI assistant has been fixed, and that the weakness was found with the help of an AI agent."
+date = 2031-03-12
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source says AI was used. The source says an AI system was affected."
+included_by = [2, 3, 4, 5]
+responds_to = []
+same_as = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example AI Company"
+title = "Security advisory: the assistant's file tool"
+url = "https://ai-company.example/security/advisories/file-tool"
+published = 2031-03-12
+kind = "vendor_advisory"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-04-22
+how = "full_text"
+covered = "the whole advisory"
+
+[[sources]]
+key = "s2"
+publisher = "Example Observatory"
+title = "Example Observatory List, the entry on the assistant's weakness"
+url = "https://observatory.example/list/assistant-weakness"
+published = 2031-03-14
+kind = "dataset"
+role = "register"
+register = "example-observatory"
+
+[[sources.readings]]
+key = "rd2"
+by = "ai-compiler"
+on = 2031-04-22
+how = "extracts"
+covered = "the entry's dates, its field about AI and the addresses it cites"
+
+[[ai]]
+source = "s1"
+says = "used"
+quote = "found with the help of an AI agent"
+hedged = false
+rests_on = ["rd1"]
+
+[[ai]]
+source = "s1"
+says = "affected"
+quote = "a weakness in the assistant's file tool"
+hedged = false
+rests_on = ["rd1"]
+
+[[ai]]
+source = "s2"
+says = "affected"
+quote = "affected_system = AI assistant"
+hedged = false
+rests_on = ["rd2"]
+
+[[parties]]
+key = "p-maker"
+name = "Example AI Company"
+kind = "organisation"
+roles = ["vendor"]
+
+[publication]
+state = "draft"
+last_checked = 2031-04-22
+last_checked_by = "ai-compiler"
+
+[[publication.replies]]
+party = "p-maker"
+state = "not_sent"

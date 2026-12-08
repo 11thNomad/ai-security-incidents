@@ -5,7 +5,12 @@ the `maker_named` line.
 Every event, wave, body, page and name here is invented, and set in 2031. The
 tests run offline and make no model calls.
 
-Written by an AI builder session (Claude) in step T3.
+Written by an AI builder session (Claude) in step T3. Step T5 gave the good
+fixture a second wave, `W-001`, and an event in two waves, by the owner's
+answer 5 of 2026-12-05. It made a source of role `register` name its
+register's key, and TL-08 read the register by that key, by the owner's
+answer 3. It made TL-05 refuse a `responds_to` quote of more than 15 words,
+by the owner's answer 8.
 """
 
 from __future__ import annotations
@@ -57,18 +62,19 @@ def lines_of(root) -> list[str]:
 # The good fixture
 
 
-def test_the_good_fixture_has_ten_events_and_a_wave_and_validate_reads_them(tmp_path) -> None:
+def test_the_good_fixture_has_ten_events_and_two_waves_and_validate_reads_them(tmp_path) -> None:
+    # Until step T5 the fixture had one wave, and validate read 27 files.
     assert [path.name for path in sorted((GOOD / EVENTS).iterdir())] == [
         f"{key}.toml" for key in RESERVED_EVENTS
     ]
-    assert [path.name for path in sorted((GOOD / WAVES).iterdir())] == ["W-000.toml"]
+    assert [path.name for path in sorted((GOOD / WAVES).iterdir())] == ["W-000.toml", "W-001.toml"]
     result = validate(GOOD)
-    assert result.refusals == [] and result.files == 27
-    # Without the events, eleven files fewer are read: the wave is read too.
+    assert result.refusals == [] and result.files == 28
+    # Without the events, ten files fewer are read: the waves are read too.
     root = copy_good(tmp_path)
     shutil.rmtree(root / EVENTS)
     result = validate(root)
-    assert result.refusals == [] and result.files == 17
+    assert result.refusals == [] and result.files == 18
 
 
 def test_the_good_events_and_wave_use_only_the_reserved_ids() -> None:
@@ -82,10 +88,13 @@ def test_the_good_events_and_wave_use_only_the_reserved_ids() -> None:
         for item in event[part]
     }
     assert named <= set(RESERVED_EVENTS)
+    # `W-000` to `W-009` are reserved, by the owner's answer 5 of 2026-12-05.
     waves = {wave for event in events.values() for wave in event.get("wave", [])}
-    assert waves == {"W-000"}
-    wave = tomllib.loads((GOOD / WAVES / "W-000.toml").read_text(encoding="utf-8"))
-    assert wave["id"] == "W-000" and wave["kind"] == "wave"
+    assert waves == {"W-000", "W-001"}
+    assert waves <= {f"W-00{n}" for n in range(10)}
+    for key in sorted(waves):
+        wave = tomllib.loads((GOOD / WAVES / f"{key}.toml").read_text(encoding="utf-8"))
+        assert wave["id"] == key and wave["kind"] == "wave"
 
 
 def test_the_good_events_cover_each_kind_role_value_and_link() -> None:
@@ -106,9 +115,28 @@ def test_the_good_events_cover_each_kind_role_value_and_link() -> None:
     # Two events that their sources say may be one, each naming the other.
     assert [item["event"] for item in events["EV-0007"]["same_as"]] == ["EV-0008"]
     assert [item["event"] for item in events["EV-0008"]["same_as"]] == ["EV-0007"]
-    # The wave's two members.
+    # The first wave's two members, and the second wave's one. EV-0007 is in
+    # both: the fixture holds an event in two waves.
     members = [key for key, event in events.items() if "W-000" in event.get("wave", [])]
     assert members == ["EV-0007", "EV-0008"]
+    members = [key for key, event in events.items() if "W-001" in event.get("wave", [])]
+    assert members == ["EV-0007"]
+    assert events["EV-0007"]["wave"] == ["W-000", "W-001"]
+    # Each source of role `register` names its register's key.
+    keyed = {
+        key: [source["register"] for source in event["sources"] if source["role"] == "register"]
+        for key, event in events.items()
+    }
+    assert {key: found for key, found in keyed.items() if found} == {
+        "EV-0000": ["example-observatory"],
+        "EV-0007": ["example-incidents"],
+    }
+    assert all(
+        "register" not in source
+        for event in every
+        for source in event["sources"]
+        if source["role"] != "register"
+    )
     # A source nobody opened.
     assert events["EV-0008"]["sources"][2]["readings"] == []
 
@@ -438,11 +466,37 @@ def test_an_event_may_name_one_whose_month_holds_its_own_date(tmp_path) -> None:
 
 
 def test_each_wave_in_an_events_list_is_looked_at(tmp_path) -> None:
-    # Only `W-000` is reserved for invented waves, so the good fixture has no
-    # event in two waves. Here an event names two, and the second has no file.
+    # Since step T5 the good fixture has an event in two waves. Here it names
+    # a third, which has no file. Until step T5 only `W-000` was reserved, and
+    # this test gave the event a second wave.
     root = copy_good(tmp_path)
-    change(root, event_file(7), 'wave = ["W-000"]', 'wave = ["W-000", "the Example Console"]')
-    assert refused(validate(root)) == {("TL-05", event_file(7), "wave[2]")}
+    change(
+        root,
+        event_file(7),
+        'wave = ["W-000", "W-001"]',
+        'wave = ["W-000", "W-001", "the Example Console"]',
+    )
+    assert refused(validate(root)) == {("TL-05", event_file(7), "wave[3]")}
+    # A wave reserved for invented examples that has no file is refused too.
+    change(root, event_file(7), '"the Example Console"', '"W-002"')
+    assert refused(validate(root)) == {("TL-05", event_file(7), "wave[3]")}
+
+
+def test_a_responds_to_quote_of_fifteen_words_passes_and_one_of_sixteen_is_refused(tmp_path) -> None:
+    # Step T5 built this clause, by the owner's answer 8 of 2026-12-05.
+    root = copy_good(tmp_path)
+    quote = 'quote = "the joint statement of 5 March"'
+    fifteen = " ".join(["word"] * 15)
+    change(root, event_file(5), quote, f'quote = "{fifteen}"')
+    assert validate(root).refusals == []
+    change(root, event_file(5), f'quote = "{fifteen}"', f'quote = "{fifteen} more"')
+    assert lines_of(root) == [
+        "TL-05 data/events/EV-0005.toml responds_to[1].quote: holds 16 words: the words that "
+        "name an earlier event are no more than 15"
+    ]
+    # Words are runs of characters between spaces, as TL-02 counts them.
+    change(root, event_file(5), f'quote = "{fifteen} more"', f'quote = "{fifteen}  "')
+    assert validate(root).refusals == []
 
 
 def test_a_same_as_item_is_held_to_the_cross_reference_check(tmp_path) -> None:
@@ -470,7 +524,7 @@ def test_a_register_no_longer_used_for_data_is_refused_in_the_events_that_use_it
     root = copy_good(tmp_path)
     change(root, OBSERVATORY, 'use = "data"', 'use = "linked_only"')
     in_events = {found for found in refused(validate(root)) if found[1].startswith(EVENTS)}
-    assert in_events == {("TL-08", event_file(0), "sources[2].publisher")}
+    assert in_events == {("TL-08", event_file(0), "sources[2].register")}
 
 
 def test_a_register_used_for_data_whose_licence_is_not_open_is_refused_once(tmp_path) -> None:
@@ -487,10 +541,80 @@ def test_only_a_source_of_role_register_is_held_to_tl_08(tmp_path) -> None:
     assert validate(root).refusals == []
 
 
-def test_a_register_source_is_matched_to_its_register_by_the_publisher_word_for_word(tmp_path) -> None:
+def test_a_register_source_is_matched_to_its_register_by_the_key_it_names(tmp_path) -> None:
+    # Since step T5 the key decides, and not the publisher. Until then this
+    # test changed the publisher's case and was refused.
     root = copy_good(tmp_path)
     change(root, event_file(0), 'publisher = "Example Observatory"', 'publisher = "example observatory"')
-    assert refused(validate(root)) == {("TL-08", event_file(0), "sources[2].publisher")}
+    assert validate(root).refusals == []
+    change(root, event_file(0), 'register = "example-observatory"', 'register = "Example-Observatory"')
+    assert lines_of(root) == [
+        'TL-08 data/events/EV-0000.toml sources[2].register: names the register '
+        '"Example-Observatory", which has no file under `data/registers/`: a source of role '
+        "`register` is a record of a register used for data, under an open licence"
+    ]
+    # A key of the other register used for data passes.
+    change(root, event_file(0), 'register = "Example-Observatory"', 'register = "example-incidents"')
+    assert validate(root).refusals == []
+
+
+KEY_CASES = [
+    (
+        "no key beside the role register",
+        0,
+        'role = "register"\nregister = "example-observatory"\n',
+        'role = "register"\n',
+        ("TL-08", "sources[2].register"),
+    ),
+    (
+        "an empty key",
+        0,
+        'register = "example-observatory"',
+        'register = " "',
+        ("TL-08", "sources[2].register"),
+    ),
+    (
+        "a key that is not a string",
+        0,
+        'register = "example-observatory"',
+        'register = ["example-observatory"]',
+        ("CK-27", "sources[2].register"),
+    ),
+    (
+        "a key beside the role primary",
+        0,
+        'kind = "vendor_advisory"\nrole = "primary"\n',
+        'kind = "vendor_advisory"\nrole = "primary"\nregister = "example-observatory"\n',
+        ("CK-27", "sources[1].register"),
+    ),
+    (
+        "a key beside a role outside the list",
+        0,
+        'role = "register"\nregister',
+        'role = "registry"\nregister',
+        ("TL-01", "sources[2].role"),
+    ),
+]
+
+
+@pytest.mark.parametrize(
+    ("number", "old", "new", "refusal"),
+    [row[1:] for row in KEY_CASES],
+    ids=[row[0] for row in KEY_CASES],
+)
+def test_a_register_key_of_the_wrong_shape_is_refused_once(tmp_path, number, old, new, refusal) -> None:
+    root = copy_good(tmp_path)
+    change(root, event_file(number), old, new)
+    check, field = refusal
+    assert refused(validate(root)) == {(check, event_file(number), field)}
+
+
+def test_a_register_key_beside_no_role_is_left_to_the_missing_role(tmp_path) -> None:
+    # The role's absence is the schema check's. The key beside it is not
+    # refused again.
+    root = copy_good(tmp_path)
+    change(root, event_file(0), 'role = "register"\nregister', "register")
+    assert refused(validate(root)) == {("CK-27", event_file(0), "sources[2].role")}
 
 
 # TL-09 is not built. What it would read is worked out.
@@ -520,6 +644,13 @@ def test_the_maker_and_the_system_are_read_from_the_record_file() -> None:
     for name in ("timeline.py", "checks.py", "formats.py"):
         text = (REPO_ROOT / "fleetrecord" / name).read_text(encoding="utf-8")
         assert compiled_with["maker"] not in text and compiled_with["system"] not in text
+
+
+def test_tl_08_reads_no_publisher(tmp_path) -> None:
+    # Two register sources that name one register and two publishers pass.
+    root = copy_good(tmp_path)
+    change(root, event_file(7), 'publisher = "Example Institute"', 'publisher = "Example Observatory"')
+    assert validate(root).refusals == []
 
 
 def test_the_checks_of_the_timeline_that_are_not_built_are_not_made() -> None:

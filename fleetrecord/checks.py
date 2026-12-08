@@ -52,9 +52,15 @@ site checks, for step T6. The step also taught CK-28 the references that an
 event holds, as it holds them for an entry: a source, a reading, a party, a
 response and another event.
 
+Step T5 built the second part of TL-08, on the files of copied fields that
+the fetch now writes beside each count file, and its first part on the key
+that a source of role `register` names. It added the clause on a quote of
+more than 15 words to TL-05. It also taught CK-10 and CK-11 the address
+fields of a file of copied fields, and CK-27 its name.
+
 Written by an AI builder session (Claude) in step E2, and in step E3, and for
 the corrections after steps E3, E4 and E5, and in step E6 and step E7, and in
-step T3.
+step T3, and in step T5.
 """
 
 from __future__ import annotations
@@ -64,7 +70,7 @@ import json
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 
-from fleetrecord import detect, fields, formats, imports, timeline
+from fleetrecord import copied, detect, fields, formats, imports, timeline
 from fleetrecord.hashing import content_hash
 from fleetrecord.registers import (
     first_read_in_full,
@@ -183,12 +189,13 @@ def _in_one_of(path: fields.FieldPath, listed: tuple[fields.FieldPattern, ...]) 
 
 
 def _in_address_field(file: File, path: fields.FieldPath) -> bool:
-    """Whether a path is in one of the address fields of the file's format.
+    """Whether a path is in one of the address fields of the file.
 
-    A file with no format has no address field.
+    A file with no format has no address field. Since step T5, a file of
+    copied fields has one for each column its `copied` table names under
+    `sources`, as `formats.address_fields` gives them.
     """
-    file_format = formats.format_of(file.path)
-    return _in_one_of(path, file_format.address_fields) if file_format else False
+    return _in_one_of(path, formats.address_fields(file.path, file.content))
 
 
 def _run_rule_lifted(file: File, path: fields.FieldPath) -> bool:
@@ -196,7 +203,8 @@ def _run_rule_lifted(file: File, path: fields.FieldPath) -> bool:
     file_format = formats.format_of(file.path)
     if file_format is None:
         return False
-    return _in_one_of(path, file_format.address_fields + file_format.run_rule_lifted)
+    listed = formats.address_fields(file.path, file.content) + file_format.run_rule_lifted
+    return _in_one_of(path, listed)
 
 
 def _line_field(position: int, *names: str | int) -> str:
@@ -242,6 +250,11 @@ def credential_shaped(tree: Tree) -> Iterator[Refusal]:
 
     The spec also lifts the run rule for a source's `url` and for the `hash`
     and `signed_hash` fields. No format built so far has one of those.
+
+    Since step T5, a file of copied fields is read as a count file is: the
+    rule is lifted in its `copy_sha256`, and in its address fields, which are
+    the columns of the addresses of the sources each record cites. It applies
+    in every other column of a record.
     """
     for file in tree.readable():
         for path, text in fields.strings(file.content):
@@ -269,6 +282,10 @@ def address_only_in_sources(tree: Tree) -> Iterator[Refusal]:
     `[words](address)` taken out, so an address outside a link is still
     refused. In any other file, a link is refused, and its address is not
     refused a second time.
+
+    Since step T5, a file of copied fields has an address field for each
+    column that its `copied` table names under `sources`. An address in any
+    other column of a record is refused.
     """
     for file in tree.readable():
         in_pages = file.path.startswith(f"{formats.PAGES[0]}/")
@@ -310,6 +327,11 @@ def schema(tree: Tree) -> Iterator[Refusal]:
     name as an ID is. Since the correction after step E5, a count file's name
     may also be that date followed by a hyphen and a number from 2: the name
     of a later fetch of the same register on the same day.
+
+    Since step T5, a file of copied fields is named as the count file beside
+    it, with `.copied.toml` in place of `.toml`. Its date is held to its name
+    in the same way, and the register it names to the folder it is in. For a
+    count file, the second is CK-47's, which the spec names for it.
     """
     for file in tree.files:
         if file.unreadable is not None:
@@ -339,6 +361,25 @@ def schema(tree: Tree) -> Iterator[Refusal]:
                     "fetched",
                     "the file's name is not this date followed by `.toml`, or by a hyphen, a "
                     "number from 2 and `.toml`",
+                )
+        elif file_format is formats.COPIED:
+            fetched = file.content.get("fetched")
+            order = formats.copied_order(file.path.rsplit("/", 1)[-1])
+            if type(fetched) is datetime.date and (order is None or order[0] != fetched.isoformat()):
+                yield Refusal(
+                    file.path,
+                    "CK-27",
+                    "fetched",
+                    "the file's name is not this date followed by `.copied.toml`, or by a "
+                    "hyphen, a number from 2 and `.copied.toml`",
+                )
+            named = file.content.get("register")
+            if is_written(named) and named != file.path.split("/")[2]:
+                yield Refusal(
+                    file.path,
+                    "CK-27",
+                    "register",
+                    "the file names one register, and the folder it is in names another",
                 )
         elif file_format.id_field:
             own_id = file.content.get(file_format.id_field)
@@ -1386,11 +1427,16 @@ def ai_line_computed(tree: Tree) -> Iterator[Refusal]:
 
 def link_named(tree: Tree) -> Iterator[Refusal]:
     """A `responds_to` item without a source of its event, a quote or a
-    reading; one that points to an event dated later, to itself, or to no
-    event; a wave in its `wave` list that does not exist.
+    reading; one whose quote has more than 15 words; one that points to an
+    event dated later, to itself, or to no event; a wave in its `wave` list
+    that does not exist.
 
     The format names this check as the owner of an item's `event`, `source`,
     `quote` and `rests_on` when one is absent or empty.
+
+    Step T5 built the clause on a quote of more than 15 words, by the owner's
+    answer 8 of 2026-12-05. A quote's words are counted as TL-02 counts them:
+    the runs of characters between spaces.
 
     An item is "without a reading" when its `rests_on` names no reading of
     the item's own source, the source whose words name the earlier event. A
@@ -1422,6 +1468,13 @@ def link_named(tree: Tree) -> Iterator[Refusal]:
                 yield refuse(
                     f"names the source {json.dumps(source)}, which is not a source of this event",
                     "source",
+                )
+            quote = item.get("quote")
+            if isinstance(quote, str) and len(quote.split()) > timeline.QUOTE_WORDS:
+                yield refuse(
+                    f"holds {len(quote.split())} words: the words that name an earlier event are "
+                    f"no more than {timeline.QUOTE_WORDS}",
+                    "quote",
                 )
             rests_on = item.get("rests_on")
             if (
@@ -1474,12 +1527,16 @@ def register_fields_only(tree: Tree) -> Iterator[Refusal]:
     """A source of role `register` from a register whose `use` is not `data`,
     or whose licence is not open.
 
-    The spec does not say how a source shows which register it is from. Step
-    T3 reads it from the source's `publisher`: a source of role `register` is
-    from each register whose file gives the same `publisher`, word for word.
-    One that names the publisher of no register under `data/registers/` is
-    refused as well, because no file shows that its register is used for data
-    under an open licence. Step T3's report puts that reading to the owner.
+    Since step T5, a source of role `register` names its register's key in
+    its field `register`, as a count file does. That is the owner's answer 3
+    of 2026-12-05, and the owner accepted the field's name on 2026-12-07. The
+    source is from the register whose file has that key. Until step T5, this
+    check read the register from the source's `publisher`, word for word. The
+    format names this check as the owner of the field's absence beside `role
+    = "register"`, and of an empty one. A key that names no register under
+    `data/registers/` is refused as well, because no file shows that its
+    register is used for data under an open licence. A source of another role
+    that gives the field is CK-27's.
 
     One fault gives one refusal. A register used for data whose licence is not
     marked open is refused by CK-39, and one whose `use` or `open_licence` is
@@ -1490,39 +1547,94 @@ def register_fields_only(tree: Tree) -> Iterator[Refusal]:
     licence that is not marked open.
 
     The second part of the check, "a copied field that "Timeline point 4"
-    does not list", is not built. An event's file has no field for copied
-    fields. Step T5 keeps them, in a file of its own beside each count file.
-    Step T3's report puts that to the owner.
+    does not list", is read on the files that step T5's fetch writes beside
+    each count file, and on the `copied` table that names their fields.
+    `register_fields_kept` below builds it.
     """
-    registers = [
-        file for file in tree.of_format(formats.REGISTER) if isinstance(file.content, dict)
-    ]
+    yield from tree.problems("TL-08")
+    yield from register_fields_kept(tree)
     for file in _event_files(tree):
         for position, source in _items(file.content, "sources"):
-            publisher = source.get("publisher")
-            if source.get("role") != "register" or not isinstance(publisher, str):
+            key = source.get("register")
+            if source.get("role") != timeline.REGISTER_ROLE or not is_written(key):
                 continue
-            where = fields.show(("sources", position, "publisher"))
-            matched = [one for one in registers if one.content.get("publisher") == publisher]
-            if not matched:
+            where = fields.show(("sources", position, "register"))
+            register = tree.register(key)
+            if register is None:
                 yield Refusal(
                     file.path,
                     "TL-08",
                     where,
-                    "names the publisher of no register under `data/registers/`: a source of "
+                    f"names the register {json.dumps(key)}, which has no file under "
+                    "`data/registers/`: a source of role `register` is a record of a register "
+                    "used for data, under an open licence",
+                )
+                continue
+            use = register.content.get("use")
+            if use in NOT_FOR_DATA:
+                yield Refusal(
+                    file.path,
+                    "TL-08",
+                    where,
+                    f"names the register {json.dumps(key)}, whose `use` is `{use}`: a source of "
                     "role `register` is a record of a register used for data, under an open "
                     "licence",
                 )
-            for register in matched:
-                use = register.content.get("use")
-                if use in NOT_FOR_DATA:
+
+
+USED_FOR_DATA_ONLY = "fields are copied only from a register used for data, under an open licence"
+
+
+def register_fields_kept(tree: Tree) -> Iterator[Refusal]:
+    """The second part of TL-08, built in step T5: a copied field that
+    "Timeline point 4" does not list.
+
+    Step T5 reads it in three places. A key of a `copied` table, in a
+    register's file or in a file of copied fields, that is not one of the
+    things "Timeline point 4" lists: the table's format names this check as
+    the owner of an unknown key. A field of a record, in a file of copied
+    fields, that the file's `copied` table does not name. And a `copied`
+    table, or a file of copied fields, of a register whose `use` is
+    `linked_only` or `left_out`, from which no field is copied at all.
+
+    One fault gives one refusal. A column that a key of the table names is
+    not refused again in the records, even when the key is refused: the key
+    is the fault. A register used for data whose licence is not marked open
+    is CK-39's, with or without the table, as in the first part of this
+    check.
+    """
+    for file in tree.of_format(formats.REGISTER):
+        use = file.content.get("use")
+        if "copied" in file.content and use in NOT_FOR_DATA:
+            yield Refusal(
+                file.path,
+                "TL-08",
+                "copied",
+                f"is given, and the register's `use` is `{use}`: {USED_FOR_DATA_ONLY}",
+            )
+    for file in tree.of_format(formats.COPIED):
+        register = tree.register(file.content.get("register"))
+        use = register.content.get("use") if register else None
+        if use in NOT_FOR_DATA:
+            yield Refusal(
+                file.path,
+                "TL-08",
+                "register",
+                f"names a register whose `use` is `{use}`: {USED_FOR_DATA_ONLY}",
+            )
+        table = file.content.get("copied")
+        if not isinstance(table, dict):
+            continue
+        named = set(copied.columns(table, keys=None))
+        for position, record in _items(file.content, "record"):
+            for column in record:
+                if column not in named:
                     yield Refusal(
                         file.path,
                         "TL-08",
-                        where,
-                        f"is the publisher of the register {json.dumps(_own_name(register))}, "
-                        f"whose `use` is `{use}`: a source of role `register` is a record of a "
-                        "register used for data, under an open licence",
+                        fields.show(("record", position, column)),
+                        "is a field that the file's `copied` table does not name: only the "
+                        "fields that \"Timeline point 4\" lists are copied",
                     )
 
 

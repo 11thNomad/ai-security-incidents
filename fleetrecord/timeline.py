@@ -31,7 +31,9 @@ and the line is printed on the event's page, which step T6 builds. So this
 module works out which events need the line, and no check refuses one that
 lacks it yet. Step T3's report puts that to the owner.
 
-Written by an AI builder session (Claude) in step T3.
+Written by an AI builder session (Claude) in step T3. Step T5 added the role
+whose sources name a register's key, and the note on the length of a
+`responds_to` quote.
 """
 
 from __future__ import annotations
@@ -50,6 +52,10 @@ PRECISIONS = ("day", "month", "year")
 # "Timeline point 1": who is speaking in a source.
 ROLES = ("primary", "register", "secondary")
 PRIMARY = "primary"
+# Since step T5, a source of this role names its register's key in a field of
+# its own, `register`. That is the owner's answer 3 of 2026-12-05. The owner
+# accepted the field's name on 2026-12-07.
+REGISTER_ROLE = "register"
 
 # "Timeline point 2": what a source says about AI.
 SAYS = ("used", "affected", "reason", "not_mentioned")
@@ -61,8 +67,9 @@ FIRST_RULE = 1
 LAST_RULE = 7
 
 # "Timeline point 2": a quote is "at most one short phrase of no more than 15
-# words". "Timeline point 3" gives a `responds_to` quote the same limit, and
-# no check refuses a longer one there.
+# words". "Timeline point 3" gives a `responds_to` quote the same limit. TL-02
+# refuses a longer `ai` quote. Since step T5, TL-05 refuses a longer
+# `responds_to` quote, by the owner's answer 8 of 2026-12-05.
 QUOTE_WORDS = 15
 
 # The lines of rule 1, in the order the rule gives them: what a source says,

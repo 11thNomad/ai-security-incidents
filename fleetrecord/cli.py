@@ -114,7 +114,9 @@ def parser() -> argparse.ArgumentParser:
             "404 or 410, which says it has no robots file. Count by the register's series, write "
             "one dated count file under data/counts/, and append one line to data/fetches.toml. "
             "A later fetch on the same day writes a count file of its own, and never writes "
-            "over one. Keep no copy. This is the only command that touches "
+            "over one. Where the register's file gives a copied table, write beside the count "
+            "file the fields of each record that the table names, and no other. Keep no "
+            "copy. This is the only command that touches "
             "the network. A builder session runs it only when its step says to. Exit 0 only "
             "when a count file was written."
         ),

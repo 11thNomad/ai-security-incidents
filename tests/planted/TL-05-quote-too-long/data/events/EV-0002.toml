@@ -1,0 +1,43 @@
+# Invented example. Every body, page, date and event here is made up. It is EV-0002 of the invented chain under "Timeline point 3". Its publisher is the maker that the invented record file names.
+id = "EV-0002"
+kind = "research"
+title = "A model maker publishes papers on what its AI system found about a widely used cipher"
+sentence = "The maker of an AI system says in two papers that its system found weaknesses in a widely used cipher, which its researchers then checked."
+date = 2031-03-03
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source says AI was used."
+included_by = [2, 3, 4]
+responds_to = []
+same_as = []
+parties = []
+attributions = []
+
+[[sources]]
+key = "s1"
+publisher = "Example AI Company"
+title = "What our system found in a widely used cipher"
+url = "https://ai-company.example/research/cipher-papers"
+published = 2031-03-03
+kind = "first_report"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-03-06
+how = "extracts"
+covered = "the passages on what the system found and on how the researchers checked it"
+
+[[ai]]
+source = "s1"
+says = "used"
+quote = "our system found weaknesses that our researchers then checked"
+hedged = false
+rests_on = ["rd1"]
+
+[publication]
+state = "draft"
+last_checked = 2031-03-06
+last_checked_by = "ai-compiler"
+replies = []

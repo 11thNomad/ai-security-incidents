@@ -1,0 +1,141 @@
+# Invented example. Every body, product, page, date and event here is made up. It is the spec's invented case of one event with several sources, under "Timeline point 1". Its attribution names the AI system that the invented record file names. It is in two waves, W-000 and W-001.
+id = "EV-0007"
+kind = "incident"
+title = "A threat team reports an intrusion into a university's imaging server"
+sentence = "The Example Cloud threat team says that an attacker's AI agents appear to have found a new weakness in the Example Imaging Server and used it on one university's server."
+date = 2031-03-10
+date_is = "disclosed"
+precision = "day"
+ai_line = "The source says, with a hedge, that AI was used."
+wave = ["W-000", "W-001"]
+included_by = [2, 3, 4, 5]
+responds_to = []
+
+[[sources]]
+key = "s1"
+publisher = "Example Cloud"
+title = "Agents in a university's imaging server"
+url = "https://cloud.example/threat-reports/imaging-server"
+published = 2031-03-10
+kind = "first_report"
+role = "primary"
+
+[[sources.readings]]
+key = "rd1"
+by = "ai-compiler"
+on = 2031-04-22
+how = "extracts"
+covered = "the passages on the dates, on the agents, on the console they used, on the group it names and on the model they appear to have run on"
+
+[[sources]]
+key = "s2"
+publisher = "Example Institute"
+title = "Example Incident Register, the record of the intrusion"
+url = "https://register.example/records/imaging-server-intrusion"
+published = 2031-03-13
+kind = "dataset"
+role = "register"
+register = "example-incidents"
+
+[[sources.readings]]
+key = "rd2"
+by = "ai-compiler"
+on = 2031-04-22
+how = "full_text"
+covered = "the whole record"
+
+[[sources]]
+key = "s3"
+publisher = "The Example Imaging Server maintainers"
+title = "Advisory: a weakness in the Example Imaging Server"
+url = "https://imaging-server.example/advisories/march-2031"
+published = 2031-03-17
+kind = "vendor_advisory"
+role = "primary"
+
+[[sources.readings]]
+key = "rd3"
+by = "ai-compiler"
+on = 2031-04-22
+how = "full_text"
+covered = "the whole advisory"
+
+[[sources]]
+key = "s4"
+publisher = "Example Daily"
+title = "Two university intrusions may be one"
+url = "https://daily.example/news/university-intrusions"
+published = 2031-03-18
+kind = "press"
+role = "secondary"
+
+[[sources.readings]]
+key = "rd4"
+by = "ai-compiler"
+on = 2031-04-22
+how = "tool_summary"
+covered = "the tool's account of what the report says about the two intrusions"
+
+[[ai]]
+source = "s1"
+says = "used"
+quote = "the attacker's agents appear to have found and used the weakness"
+hedged = true
+rests_on = ["rd1"]
+
+[[ai]]
+source = "s2"
+says = "not_mentioned"
+hedged = false
+rests_on = ["rd2"]
+
+[[ai]]
+source = "s3"
+says = "not_mentioned"
+hedged = false
+rests_on = ["rd3"]
+
+[[same_as]]
+event = "EV-0008"
+source = "s4"
+quote = "may be the same intrusion that the university reported"
+rests_on = ["rd4"]
+
+[[parties]]
+key = "p-cloud"
+name = "Example Cloud"
+kind = "organisation"
+roles = ["finder"]
+
+[[parties]]
+key = "p-maintainers"
+name = "The Example Imaging Server maintainers"
+kind = "organisation"
+roles = ["vendor"]
+
+[[attributions]]
+key = "at1"
+kind = "model"
+named = true
+model = "Example Assistant"
+basis = "finders_hedged_words"
+quote = "the agents appear to have run on Example Assistant"
+scope = "the agents in the intrusion"
+sources = ["s1"]
+rests_on = ["rd1"]
+read = "first_hand"
+evidence = ["content"]
+hosting_only = false
+
+[publication]
+state = "draft"
+last_checked = 2031-04-22
+last_checked_by = "ai-compiler"
+
+[[publication.replies]]
+party = "p-cloud"
+state = "not_sent"
+
+[[publication.replies]]
+party = "p-maintainers"
+state = "not_sent"

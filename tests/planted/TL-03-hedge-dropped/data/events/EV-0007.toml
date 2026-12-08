@@ -1,4 +1,4 @@
-# Invented example. Every body, product, page, date and event here is made up. It is the spec's invented case of one event with several sources, under "Timeline point 1". Its attribution names the AI system that the invented record file names.
+# Invented example. Every body, product, page, date and event here is made up. It is the spec's invented case of one event with several sources, under "Timeline point 1". Its attribution names the AI system that the invented record file names. It is in two waves, W-000 and W-001.
 # Planted bad example for TL-03 (ai-line-computed). It is a copy of tests/fixtures/good with one thing broken: the stored AI line drops the hedge of the source's words.
 id = "EV-0007"
 kind = "incident"
@@ -8,7 +8,7 @@ date = 2031-03-10
 date_is = "disclosed"
 precision = "day"
 ai_line = "The source says AI was used."
-wave = ["W-000"]
+wave = ["W-000", "W-001"]
 included_by = [2, 3, 4, 5]
 responds_to = []
 
@@ -26,7 +26,7 @@ key = "rd1"
 by = "ai-compiler"
 on = 2031-04-22
 how = "extracts"
-covered = "the passages on the dates, on the agents, on the console they used and on the model they appear to have run on"
+covered = "the passages on the dates, on the agents, on the console they used, on the group it names and on the model they appear to have run on"
 
 [[sources]]
 key = "s2"
@@ -36,6 +36,7 @@ url = "https://register.example/records/imaging-server-intrusion"
 published = 2031-03-13
 kind = "dataset"
 role = "register"
+register = "example-incidents"
 
 [[sources.readings]]
 key = "rd2"

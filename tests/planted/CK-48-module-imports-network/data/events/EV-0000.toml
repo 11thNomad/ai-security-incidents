@@ -36,6 +36,7 @@ url = "https://observatory.example/list/assistant-weakness"
 published = 2031-03-14
 kind = "dataset"
 role = "register"
+register = "example-observatory"
 
 [[sources.readings]]
 key = "rd2"

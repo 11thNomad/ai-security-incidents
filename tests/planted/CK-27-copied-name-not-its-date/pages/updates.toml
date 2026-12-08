@@ -1,0 +1,7 @@
+# Invented example. Every word here is made up for the tests. None of it is the owner's wording, and step E7 drafts the real updates page.
+title = "Updates"
+
+[[sections]]
+id = "sign-up"
+heading = "Email"
+paragraphs = ["Invented text: there is no email sign-up yet."]

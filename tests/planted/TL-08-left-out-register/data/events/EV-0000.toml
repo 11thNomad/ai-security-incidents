@@ -1,5 +1,5 @@
 # Invented example. Every body, product, page, date and event here is made up. The company is the maker that the invented record file names, and it is a party to this event.
-# Planted bad example for TL-08 (register-fields-only). It is a copy of tests/fixtures/good with one thing broken: a source of role `register` names the publisher of the register that was left out.
+# Planted bad example for TL-08 (register-fields-only). It is a copy of tests/fixtures/good with one thing broken: a source of role `register` names the key of the register that was left out.
 id = "EV-0000"
 kind = "vulnerability"
 title = "The maker of an AI assistant discloses and fixes a weakness in the assistant"
@@ -31,12 +31,13 @@ covered = "the whole advisory"
 
 [[sources]]
 key = "s2"
-publisher = "Example Watch"
+publisher = "Example Observatory"
 title = "Example Observatory List, the entry on the assistant's weakness"
 url = "https://observatory.example/list/assistant-weakness"
 published = 2031-03-14
 kind = "dataset"
 role = "register"
+register = "example-watch"
 
 [[sources.readings]]
 key = "rd2"

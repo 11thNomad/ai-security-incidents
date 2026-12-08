@@ -1,0 +1,26 @@
+# Invented example. A made-up file of copied fields, beside the count file of the same name. Its records, their dates and their addresses are made up.
+# Planted bad example for CK-27 (schema). It is a copy of tests/fixtures/good with one thing broken: a file of copied fields is dated a day after the date its name gives.
+register = "example-incidents"
+fetched = 2031-05-03
+copy_bytes = 48213
+copy_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+credit = "Contains data from the Example Incident Register, Example Institute, under the Example Open Data Licence 1.0."
+change_note = "Copied by this study from the register's data. Only the fields named here are kept from each record."
+
+[copied]
+identifier = "id"
+dates = ["reported"]
+kind = "kind"
+sources = ["links"]
+
+[[record]]
+id = "EX-0001"
+reported = "2031-04-03"
+kind = "intrusion"
+links = "https://news.example/2031/04/report-one"
+
+[[record]]
+id = "EX-0002"
+reported = "2031-04-17"
+kind = "outage"
+links = "https://news.example/2031/04/report-two"

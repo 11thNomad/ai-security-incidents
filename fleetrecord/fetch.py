@@ -19,7 +19,10 @@ A fetch is one run against one register. In this order, the command:
    for a host that has no robots file, which is a host whose server answers
    the request for that file with status 404 or 410;
 4. fetches each address in `data_urls` once, and nothing else;
-5. counts by the register file's `series`, and writes one dated count file;
+5. counts by the register file's `series`, and writes one dated count file.
+   Since step T5, where the register's file gives a `copied` table, it also
+   writes the fields of each record that the table names, in a file of
+   copied fields beside the count file. It writes both or neither;
 6. appends one line to the fetch log.
 
 A count file is named by the date of its fetch. A second fetch of the same
@@ -62,7 +65,8 @@ step E3 changed step 3: until then the command also stopped for a host that
 has no robots file. The correction after step E4 added the second reading of
 a robots file, and the key of the list in a JSON copy. The correction after
 step E5 withdrew step 2, and gave a later fetch on the same day a count file
-of its own.
+of its own. Step T5 added the file of copied fields. The copy itself is
+still written nowhere.
 """
 
 from __future__ import annotations
@@ -79,8 +83,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from fleetrecord import counts, fetchlog, formats, robots
-from fleetrecord.checks import Tree
+from fleetrecord import copied, counts, fetchlog, formats, robots
+from fleetrecord.checks import CHECKS, Refusal, Tree
 from fleetrecord.hashing import content_hash
 from fleetrecord.registers import (
     first_read_in_full,
@@ -91,7 +95,7 @@ from fleetrecord.registers import (
     texts,
     to_read_in_full,
 )
-from fleetrecord.tree import read_tree
+from fleetrecord.tree import File, read_tree
 from fleetrecord.validator import validate
 
 # How long the command waits for a server, in seconds.
@@ -455,6 +459,9 @@ def run(
     # Step 5. The copy is counted and then let go. It is written nowhere.
     counts_name = next_counts_name(root, key, at.date())
     counts_file = root / formats.counts_path(key, counts_name)
+    not_written = (
+        f"fetch: no count file was written. Line {number} of the fetch log records the try."
+    )
     try:
         counted = counts.count_file(
             key,
@@ -468,22 +475,53 @@ def run(
         counts_text = counts.written(counted)
     except (counts.Uncountable, ValueError) as error:
         _append(log_path, log_text, line)
-        return Outcome(
-            1,
-            [
-                f"fetch: failed: the copy could not be counted: {error}",
-                f"fetch: no count file was written. Line {number} of the fetch log records "
-                "the try.",
-            ],
-        )
-    if counts_file.exists():
+        return Outcome(1, [f"fetch: failed: the copy could not be counted: {error}", not_written])
+
+    # Since step T5: the fields of each record that the register's `copied`
+    # table names, from the same copy, in a file beside the count file. A
+    # register whose file gives no `copied` table gets no such file, and its
+    # fetch is what it was before step T5. The two files are written
+    # together or not at all.
+    copied_path = formats.counts_path(key, formats.copied_name(counts_name))
+    copied_text = None
+    if "copied" in content:
+        try:
+            kept = copied.copied_file(
+                key,
+                content["copied"],
+                content["credit"],
+                content["format"],
+                copy,
+                line["copy_sha256"],
+                at.date(),
+                items_key=content.get("items_key"),
+            )
+            copied_text = copied.written(kept)
+        except (counts.Uncountable, ValueError) as error:
+            _append(log_path, log_text, line)
+            return Outcome(
+                1, [f"fetch: failed: the register's fields could not be copied: {error}", not_written]
+            )
+        # A field of the register's records is held to the checks before it
+        # is written, so that a file the validator refuses is never written.
+        faults = refused_before_writing(tree, copied_path, kept)
+        if faults:
+            _append(log_path, log_text, line)
+            return Outcome(
+                1,
+                [
+                    "fetch: failed: the validator refuses the register's fields as copied",
+                    *(refusal.line() for refusal in faults),
+                    not_written,
+                ],
+            )
+    if counts_file.exists() or (copied_text is not None and (root / copied_path).exists()):
         _append(log_path, log_text, line)
         return Outcome(
             1,
             [
                 "fetch: failed: a count file of the same name appeared while the command ran",
-                f"fetch: no count file was written. Line {number} of the fetch log records "
-                "the try.",
+                not_written,
             ],
         )
 
@@ -496,9 +534,13 @@ def run(
     counts_file.parent.mkdir(parents=True, exist_ok=True)
     with open(counts_file, "x", encoding="utf-8", newline="\n") as file:
         file.write(counts_text)
+    written = {formats.FETCH_LOG_PATH, formats.counts_path(key, counts_name)}
+    if copied_text is not None:
+        with open(root / copied_path, "x", encoding="utf-8", newline="\n") as file:
+            file.write(copied_text)
+        written.add(copied_path)
 
     # What the command wrote is held to the same checks as any file.
-    written = {formats.FETCH_LOG_PATH, formats.counts_path(key, counts_name)}
     faults = [refusal for refusal in validate(root).refusals if refusal.file in written]
     if faults:
         return Outcome(
@@ -508,8 +550,34 @@ def run(
                 *(refusal.line() for refusal in faults),
             ],
         )
+    if copied_text is None:
+        return Outcome(0, [f"fetch: wrote `{under_data}` and line {number} of the fetch log"])
     return Outcome(
-        0, [f"fetch: wrote `{under_data}` and line {number} of the fetch log"]
+        0,
+        [
+            f"fetch: wrote `{under_data}`, `{copied_path.removeprefix('data/')}` and line "
+            f"{number} of the fetch log"
+        ],
+    )
+
+
+def refused_before_writing(tree: Tree, path: str, content: dict) -> list[Refusal]:
+    """What the validator would refuse in a file of copied fields, before it
+    is written.
+
+    The file is checked beside the files of the tree as they were read at the
+    start of the run. Added by step T5: a count file holds only numbers, and
+    a file of copied fields holds what the register gives.
+    """
+    beside = Tree([*tree.files, File(path, content)])
+    return sorted(
+        {
+            refusal
+            for check in CHECKS
+            if not check.release
+            for refusal in check.run(beside)
+            if refusal.file == path
+        }
     )
 
 
